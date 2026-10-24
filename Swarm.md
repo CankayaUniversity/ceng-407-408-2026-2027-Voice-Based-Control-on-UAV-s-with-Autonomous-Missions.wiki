@@ -21,12 +21,13 @@ $$
 The position controller of PX4 is used for the deriving velocity from position differences. To produce velocity setpoint, PX4 uses proportinal-based controller. The block diagram of the position controller can be seen below;
 
 <p align="center">
-<img width=700 alt="PX4-Multicopter-Position-Controller" src="https://github.com/user-attachments/assets/310f8df1-5630-4b62-96cc-bb3f9148e170" />
+<img width=600 alt="PX4-Multicopter-Position-Controller" src="https://github.com/user-attachments/assets/310f8df1-5630-4b62-96cc-bb3f9148e170" />
 </p>
 
 $$
 \begin{array}{ll c ll}
-X_{sp} \to \text{Position Setpoint}      & \qquad \qquad & X_{current} \to \text{Current Position}
+X_{sp} \to \text{Position Setpoint}      & \qquad \qquad & X_{current} \to \text{Current Position} \\
+V_{sp} \to \text{Velocity Setpoint}
 \end{array}
 $$
 
@@ -40,5 +41,28 @@ The velocity that produces by controller is saturated at the end of the controll
 * **MPC_XY_VEL_MAX:** Adjust the maximum horizontal speed. All velocity outputs is saturated with this value.
 * **MPC_XY_CRUISE:** Adjust the maximum horizontal speed on autonomous modes. If it is higher than MPC_XY_VEL_MAX, MPC_XY_VEL_MAX will be max.
 * **MPC_VEL_MANUAL:** Adjust the maximum horizontal speed on manuel modes. If it is higher than MPC_XY_VEL_MAX, MPC_XY_VEL_MAX will be max.
+
+#### Velocity Controller
+The velocity controller of PX4 is used for the deriving acceleration from velocity differences. To produce velocity setpoint, PX4 uses PID-based controller. The block diagram of the position controller can be seen below;
+
+<p align="center">
+<img width=600 alt="PX4-Multicopter-Velocity-Controller drawio" src="https://github.com/user-attachments/assets/159947bd-a1be-4d8a-bc64-bdd04b341355" />
+</p>
+
+$$
+\begin{array}{ll c ll}
+V_{sp} \to \text{Velocity Setpoint}      & \qquad \qquad & V_{current} \to \text{Current Velocity} \\
+A_{sp} \to \text{Acceleration Setpoint}
+\end{array}
+$$
+
+The velocity controller takes velocity differences and transform it using by PID-based controller. The controller's gains can be adjusted by below parameters;
+
+* **MPC_XY_VEL_P_ACC:** Adjusts Horizontal P Gain.
+* **MPC_XY_VEL_I_ACC:** Adjust Horizontal I Gain.
+* **MPC_XY_VEL_D_ACC:** Adjust Horizontal D Gain.
+* **MPC_Z_VEL_P_ACC:** Adjust Vertical P Gain.
+* **MPC_Z_VEL_I_ACC:** Adjust Vertical I Gain.
+* **MPC_Z_VEL_D_ACC:** Adjust Vertical D Gain.
 
 ## Swarm Mode Management
