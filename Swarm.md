@@ -1,21 +1,43 @@
 ## Swarm Controller
 
-### PX4 Multicopter Controller
+### PX4 Controller Architecture
 In our architecture, we will be use PX4 controller as a inner-loop controller. PX4 controller architecture changes by their frame selection. As we are going to use multicopter frames. Below we can see the general visualization of multicopter controller blocks.
 
-<img alt="Px4_Multicopter_Controller_Architecture drawio" src="https://github.com/user-attachments/assets/01df994d-1bfd-48f8-aef7-5542c788f60d" />
-<br><br>
-In this block diagram, symbols meaning is represented below.
+<img alt="Px4_Multicopter_Controller_Architecture" src="https://github.com/user-attachments/assets/15b0a0b5-82f8-4e52-afbe-7dd0c81e6f71" />
 <br><br>
 
 $$
 \begin{array}{ll c ll}
-X_{sp} \to \text{Position Setpoint}     & \qquad \qquad & q_{sp} \to \text{Angle Setpoint} \\
-V_{sp} \to \text{Velocity Setpoint}     & \qquad \qquad & \Omega_{sp} \to \text{Angle Rate Setpoint} \\
-A_{sp} \to \text{Acceleration Setpoint} & \qquad \qquad & \delta A_{sp} \to \text{Aileron Setpoint} \\
-Yaw_{sp} \to \text{Yaw Setpoint}         & \qquad \qquad & \delta E_{sp} \to \text{Elevator Setpoint}
+X_{sp} \to \text{Position Setpoint}      & \qquad \qquad & q_{sp} \to \text{Angle Setpoint} \\
+V_{sp} \to \text{Velocity Setpoint}      & \qquad \qquad & \Omega_{sp} \to \text{Angle Rate Setpoint} \\
+A_{sp} \to \text{Acceleration Setpoint}  & \qquad \qquad & \delta A_{sp} \to \text{Aileron Setpoint} \\
+Yaw_{sp} \to \text{Yaw Setpoint}         & \qquad \qquad & \delta E_{sp} \to \text{Elevator Setpoint} \\
+\delta R_{sp} \to \text{Rudder Setpoint} & \qquad \qquad & \delta T_{sp} \to \text{Thrust Setpoint} \\
+T_{sp} \to \text{Thrust}
 \end{array}
 $$
 
+#### Position Controller
+The position controller of PX4 is used for the deriving velocity from position differences. To produce velocity setpoint, PX4 uses proportinal-based controller. The block diagram of the position controller can be seen below;
 
+<p align="center">
+<img width=700 alt="PX4-Multicopter-Position-Controller" src="https://github.com/user-attachments/assets/310f8df1-5630-4b62-96cc-bb3f9148e170" />
+</p>
+
+$$
+\begin{array}{ll c ll}
+X_{sp} \to \text{Position Setpoint}      & \qquad \qquad & X_{current} \to \text{Current Position}
+\end{array}
+$$
+
+The position controller takes position differences and transform it using by proportional based controller. The controller's gains can be adjusted by below parameters;
+
+* **MPC_XY_P:** Adjusts Horizontal P Gain.
+* **MPC_Z_P:** Adjust Vertical P Gain.
+
+The velocity that produces by controller is saturated at the end of the controller by limiter. The limiter settings can be adjusted by below parameters;
+
+* **MPC_XY_VEL_MAX:** Adjust the maximum horizontal speed. All velocity outputs is saturated with this value.
+* **MPC_XY_CRUISE:** Adjust the maximum horizontal speed on autonomous modes. If it is higher than **MPC_XY_VEL_MAX:**, **MPC_XY_VEL_MAX:** will be max.
+* **MPC_VEL_MANUAL:** Adjust the maximum horizontal speed on manuel modes. If it is higher than **MPC_XY_VEL_MAX:**, **MPC_XY_VEL_MAX:** will be max.
 ## Swarm Mode Management
