@@ -1,4 +1,7 @@
 ## Swarm Controller
+Swarm controller is the controller that responsible for controlling swarm member and ensures collision avoidance, obstacle avoidance, formation and etc. Swarm controller consecutively takes positions, velocities, accelerations of itself and other drones. With respect to these outputs and its mode, it gives control output to control drone.
+
+In our architecture, we will be use double loop control pattern. In the inner loop, we will be using PX4's own controller. In the outer loop, we will design our own swarm controller. We selected this pattern, because attitude and thrust control of multicopters are complex field in the control theory. PX4 is already handled attitude and thrust control and we our focusing field is swarm control, not control theory. To focus much more on swarm field. We are going to utilize PX4 for attitude and thrust controlling.
 
 ### PX4 Controller Architecture
 In our architecture, we will be use PX4 controller as a inner-loop controller. PX4 controller architecture changes by their frame selection. As we are going to use multicopter frames. Below we can see the general visualization of multicopter controller blocks.
