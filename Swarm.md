@@ -38,6 +38,7 @@ The position controller takes position differences and transform it using by pro
 The velocity that produces by controller is saturated at the end of the controller by limiter. The limiter settings can be adjusted by below parameters;
 
 * **MPC_XY_VEL_MAX:** Adjust the maximum horizontal speed. All velocity outputs is saturated with this value.
-* **MPC_XY_CRUISE:** Adjust the maximum horizontal speed on autonomous modes. If it is higher than **MPC_XY_VEL_MAX:**, **MPC_XY_VEL_MAX:** will be max.
-* **MPC_VEL_MANUAL:** Adjust the maximum horizontal speed on manuel modes. If it is higher than **MPC_XY_VEL_MAX:**, **MPC_XY_VEL_MAX:** will be max.
+* **MPC_XY_CRUISE:** Adjust the maximum horizontal speed on autonomous modes. If it is higher than MPC_XY_VEL_MAX, MPC_XY_VEL_MAX will be max.
+* **MPC_VEL_MANUAL:** Adjust the maximum horizontal speed on manuel modes. If it is higher than MPC_XY_VEL_MAX, MPC_XY_VEL_MAX will be max.
+
 ## Swarm Mode Management
