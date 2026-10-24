@@ -65,4 +65,12 @@ The velocity controller takes velocity differences and transform it using by PID
 * **MPC_Z_VEL_I_ACC:** Adjust Vertical I Gain.
 * **MPC_Z_VEL_D_ACC:** Adjust Vertical D Gain.
 
+#### Combined Position and Velocity Controller
+While combining velocity and position controller, acceleration and velocity feed-forward values are added between them. The feed-forward values are used to setting setpoint velocity controller and accelerator controller externally. The combined diagram can be shown below;
+
+<img alt="PX4-Multicopter-Position-Velocity-Controller drawio" src="https://github.com/user-attachments/assets/48bfe019-82a3-4b37-9c90-570a1b1463da" />
+
+#### Other Controllers
+After velocity controller, PX4 has acceleration, attitude, angular rate and mixer controller. These controllers are essential but has complex control theory in it. We going to control PX4 with velocity and acceleration setpoints. Because of that other controllers architecture is not much essential for us.
+
 ## Swarm Mode Management
