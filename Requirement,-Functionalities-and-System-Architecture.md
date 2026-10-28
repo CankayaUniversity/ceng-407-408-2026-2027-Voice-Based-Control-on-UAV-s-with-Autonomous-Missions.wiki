@@ -139,9 +139,6 @@
 **REQ-CORE-022** <br>
 **Tanım:** Yer Kontrol İstasyonu, komut veya komut dizisi başarılı olursa operatöre *TBD* uyarısı verilir.
 
-**REQ-CORE-023** <br>
-**Tanım:** Yer Kontrol İstasyonu, komut veya komut dizisi başarılı olursa operatöre *TBD* uyarısı verilir.
-
 ### Sürü
 -
 
