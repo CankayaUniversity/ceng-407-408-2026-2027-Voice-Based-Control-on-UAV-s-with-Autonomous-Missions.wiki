@@ -139,7 +139,12 @@
 **REQ-CORE-022** <br>
 **Tanım:** Yer Kontrol İstasyonu, komut veya komut dizisi başarılı olursa operatöre *TBD* uyarısı verilir.
 
+<p align="center">
+<img width="400" alt="Voice_State_Diagram" src="https://github.com/user-attachments/assets/a7b8d6d2-d212-4e85-8735-f432c7b4d16e" />
+</p>
+
 ### Sürü
 -
 
 ### Hedef Takip
+
