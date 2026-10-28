@@ -49,73 +49,73 @@
 **TBD** -> Daha sonra belirlenecek
 
 ### Sesli Komut
-**REQ-CORE-001**
+**REQ-CORE-001** <br>
 **Tanım:** Yer Kontrol İstasyonu, arayüz üzerinde yer alan bir buton üzerinden operatörün sesli komut verebilmesini sağlamalıdır.
 
-**REQ-CORE-002**
+**REQ-CORE-002** <br>
 **Tanım:** Operatör, sesli komut tuşuna bastığında ses kaydı başlamalı, tuşu basmayı bıraktığında ses kaydı durmalıdır.
 
-**REQ-CORE-003**
+**REQ-CORE-003** <br>
 **Tanım:** Yer Kontrol İstasyonu, operatörün verdiği sesli komutu *TBD* formatta geçici olarak kayıt edebilmelidir.
 
-**REQ-CORE-004**
+**REQ-CORE-004** <br>
 **Tanım:** Yer Kontrol İstasyonu, *TBD* süresinden kısa olan ses kayıtlarında operatöre *TBD* uyarısı vermelidir.
 
-**REQ-CORE-005**
+**REQ-CORE-005** <br>
 **Tanım:** Yer Kontrol İstasyonu, *TBD* süresinden uzun olan ses kayıtlarının başı ve sonunda yer alan sessiz bölümler kırpılmalıdır.
 
-**REQ-CORE-006**
+**REQ-CORE-006** <br>
 **Tanım:** Yer Kontrol İstasyonu, *TBD* süresinden uzun olan ses kayıtlarını metine dönüştürebilmelidir.
 
-**REQ-CORE-007**
+**REQ-CORE-007** <br>
 **Tanım:** Yer Kontrol İstasyonu, başarısız sonuçlanan sesten metine dönüşümlerinde operatöre *TBD* uyarısı vermelidir.
 
-**REQ-CORE-008**
+**REQ-CORE-008** <br>
 **Tanım:** Yer Kontrol İstasyonu, sesli komuttan elde edilen metin üzerinden komut veya komut dizisi eşleşmesi yapmalıdır.
 
-**REQ-CORE-009**
+**REQ-CORE-009** <br>
 **Tanım:** Yer Kontrol İstasyonu, başarısız metin-komut eşleşmesinde operatöre *TBD* uyarısını vermelidir.
 
-**REQ-CORE-010**
+**REQ-CORE-010** <br>
 **Tanım:** Yer Kontrol İstasyonu, başarılı metin-komut eşleşmesinde operatöre eşleşen komut veya komut dizisini gösterecek bir pop-up menüsü çıkarmalıdır.
 
-**REQ-CORE-011**
+**REQ-CORE-011** <br>
 **Tanım:** Operatör, başarılı metin-komut eşleşmesinde kendisine gösterilen pop-up menüsü üzerinden eşleşmeye onay veya red verebilmelidir.
 
-**REQ-CORE-012**
+**REQ-CORE-012** <br>
 **Tanım:** Komutlar, uygulanması için belirli ön koşullara sahip olabilmelidir.
 
-**REQ-CORE-013**
+**REQ-CORE-013** <br>
 **Tanım:** Komutlar, başarılı veya başarısız sonuçlanabilmelidir.
 
-**REQ-CORE-014**
+**REQ-CORE-014** <br>
 **Tanım:** Komutlar, başarı durumlarını kontrol etmek için son koşullara sahip olabilmelidir.
 
-**REQ-CORE-015**
+**REQ-CORE-015** <br>
 **Tanım:** Yer Kontrol İstasyonu, son koşula sahip olmayan komutların kontrol edilen araca iletilmesini başarılı olarak kabul etmelidir.
 
-**REQ-CORE-016**
+**REQ-CORE-016** <br>
 **Tanım:** Yer Kontrol İstasyonu, son koşula sahip olan komutların son koşul kontrolü *TBD* süreyi aşarsa başarısız kabul etmelidir.
 
-**REQ-CORE-017**
+**REQ-CORE-017** <br>
 **Tanım:** Yer Kontrol İstasyonu, onaylanan metin-komut eşleşmesinde yer alan komutların ön koşullarını kontrol etmelidir.
 
-**REQ-CORE-018**
+**REQ-CORE-018** <br>
 **Tanım:** Yer Kontrol İstasyonu, onaylanan metin-komut eşleşmesinde yer alan komutların ön koşullarının karşılanmaması durumunda operatöre *TBD* uyarısı vermelidir.
 
-**REQ-CORE-019**
+**REQ-CORE-019** <br>
 **Tanım:** Yer Kontrol İstasyonu, onaylanan metin-komut eşleşmesinde yer alan komutların ön koşulları karşılaması durumunda komutları sırayla uygulamalıdır.
 
-**REQ-CORE-020**
+**REQ-CORE-020** <br>
 **Tanım:** Yer Kontrol İstasyonu, komut dizisi uygulanırken bir komut başarısız sonuçlanırsa geri kalan komutların uygulanmasını iptal eder.
 
-**REQ-CORE-021**
+**REQ-CORE-021** <br>
 **Tanım:** Yer Kontrol İstasyonu, komut dizisi uygulanırken bir komut başarısız sonuçlanırsa operatöre *TBD* uyarısı verilir.
 
-**REQ-CORE-022**
+**REQ-CORE-022** <br>
 **Tanım:** Yer Kontrol İstasyonu, komut veya komut dizisi başarılı olursa operatöre *TBD* uyarısı verilir.
 
-**REQ-CORE-023**
+**REQ-CORE-023** <br>
 **Tanım:** Yer Kontrol İstasyonu, komut veya komut dizisi başarılı olursa operatöre *TBD* uyarısı verilir.
 
 ### Sürü
