@@ -12,6 +12,7 @@
 - Yer Kontrol istasyonu, her eşleşen komut veya komut dizisini operatör onayına sunmalıdır.
 - Yer Kontrol istasyonu, eşleşen komutları ilgili araçlara göndermelidir.
 - Yer Kontrol istasyonu, eşleşen komutlar hafızaya kayıt edilmeli ve sonraki kullanımlarda doğruluğu arttırmak için kullanılabilmelidir.
+- Yer Kontrol istasyonu, üzerinden haritada plan yapılabilmelidir.
 
 <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;" />
 
