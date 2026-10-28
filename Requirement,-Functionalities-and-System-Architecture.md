@@ -39,10 +39,34 @@
 - Dinamik veya statik nesneli ortamlar desteklenmelidir.
 
 ### Desteklenen Komutlar
-
+- Arm/Disarm - Aracı aktifleştirme/deaktifleştirme
+- Takeoff - Araca kalkış yaptırma
+- Land - Araca iniş yaptırma
+- RTL - Aracı eve döndürme
+- Hold - Aracı hold moduna alma
+- Orbit - Araca orbit yaptırma
+- Emergency Stop - Motorları durdurur
+- Change Altitude - İrtifayı değiştirme
+- Move Position - Anlık konuma göre ileri sağa belirli mesafede gitme
+- Move Speed - Belirli bir yönde verilen hızda ilerleme
+- Heading - Heading yönünü değiştirme
+- Selected Waypoint - Eklenmiş bir waypoint'e gitme
+- Set Formation - Sürü formasyon ayarlama
+- Set Swarm Mode -  Sürü modunu ayarlama
+- Split Swarm - Sürü alt gruba ayırma
+- Merge Swarm - Sürüleri birleştirme
+- Geofence - Geofence alanı belirleme
+- ScanArea - Belirli bir alanı tarama
+- Add waypoint - İstenen noktaya waypoint ekleme
+- Add Yasaklı Alan - Haritaya Yasaklı alan ekleme
 
 ### Desteklenen Formasyonlar
-
+- Kama
+- Yatay Düz Çizgi
+- Dikey Düz Çizgi
+- Kare
+- Yuvarlak
+- Yay
 
 ## Gereksinimler
 
