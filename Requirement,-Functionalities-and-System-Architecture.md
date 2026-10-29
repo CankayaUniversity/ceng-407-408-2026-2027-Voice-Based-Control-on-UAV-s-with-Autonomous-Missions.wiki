@@ -13,6 +13,8 @@
 - Yer Kontrol istasyonu, eşleşen komutları ilgili araçlara göndermelidir.
 - Yer Kontrol istasyonu, eşleşen komutlar hafızaya kayıt edilmeli ve sonraki kullanımlarda doğruluğu arttırmak için kullanılabilmelidir.
 - Yer Kontrol istasyonu, üzerinden haritada plan yapılabilmelidir.
+- Yer Kontrol istasyonu, çoklu görevleri destekleyebilmelidir.
+- Yer Kontrol istasyonu, çoklu görevleri sırasıyla gerçekleştirebilmelidir.
 
 <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;" />
 
