@@ -142,12 +142,112 @@
 **REQ-CORE-022** <br>
 **Tanım:** Yer Kontrol İstasyonu, komut veya komut dizisi başarılı olursa operatöre *TBD* uyarısı verilir.
 
+
 <p align="center">
 <img width="400" alt="Voice_State_Diagram" src="https://github.com/user-attachments/assets/a7b8d6d2-d212-4e85-8735-f432c7b4d16e" />
 </p>
 
+
 ### Sürü
--
+**REQ-CORE-023** <br>
+**Tanım:** Sürü, kendi içinde kendi sürü liderine karar vermelidir.
+
+**REQ-CORE-024** <br>
+**Tanım:** Sürü üyeleri, aynı anda yalnızca bir sürü liderini geçerli kabul etmelidir.
+
+**REQ-CORE-025** <br>
+**Tanım:** Sürü lideri seçimi, aday üyelerin liderliğe uygunluğunu belirleyen *TBD* ölçütlerine göre gerçekleştirilmelidir.
+
+**REQ-CORE-026** <br>
+**Tanım:** Sürü liderinin sürüden ayrılması, fail-safe durumuna geçmesi veya liderle haberleşmenin *TBD* süre boyunca kesilmesi durumunda sürü, lider seçimini yeniden başlatmalıdır.
+
+**REQ-CORE-027** <br>
+**Tanım:** Sürü, lider seçimini başlatıldığı andan itibaren en fazla *TBD* süre içerisinde tamamlamalıdır.
+
+**REQ-CORE-028** <br>
+**Tanım:** Seçilen sürü liderinin kimliği, tüm sürü üyelerine iletilmeli ve üyelerin lider bilgisi en fazla *TBD* süre içerisinde senkronlanmalıdır.
+
+**REQ-CORE-029** <br>
+**Tanım:** Sürü liderinin seçilememesi durumunda sürü üyeleri, önceden yapılandırılmış *TBD* güvenli durum davranışını uygulamalıdır.
+
+**REQ-CORE-030** <br>
+**Tanım:** Sürü üyeleri, birbirleriyle çarpışmayı önlemek amacıyla aralarında en az *TBD* güvenli ayırma mesafesini korumalıdır.
+
+**REQ-CORE-031** <br>
+**Tanım:** Sürü üyeleri, algılanan veya harita üzerinde tanımlanmış engellerle çarpışmayı önlemek amacıyla engellerden en az *TBD* güvenli uzaklığı korumalıdır.
+
+**REQ-CORE-032** <br>
+**Tanım:** Sürü; kama, yatay düz çizgi, dikey düz çizgi, kare, yuvarlak ve yay formasyonlarında hareket edebilmelidir.
+
+**REQ-CORE-033** <br>
+**Tanım:** Yer Kontrol İstasyonu, operatörün seçilen sürünün formasyonunu desteklenen formasyon tiplerinden biriyle değiştirebilmesini sağlamalıdır.
+
+**REQ-CORE-034** <br>
+**Tanım:** Sürü üyeleri, formasyon oluşturma ve formasyon değiştirme sırasında üyeler arası ve engellere karşı tanımlanmış güvenli mesafeleri korumalıdır.
+
+**REQ-CORE-035** <br>
+**Tanım:** Sürü, belirli bir formasyon uygulamadan, üyeler arası mesafeyi *TBD* alt ve üst sınırları içerisinde tutarak birlikte hareket edebilmelidir.
+
+**REQ-CORE-036** <br>
+**Tanım:** Yer Kontrol İstasyonu, operatörün joystick üzerinden seçilen sürünün hareketini kontrol edebilmesini sağlamalıdır.
+
+**REQ-CORE-037** <br>
+**Tanım:** Yer Kontrol İstasyonu, operatörün harita üzerinde waypoint ekleyerek seçilen sürü için sıralı bir yol planı oluşturabilmesini sağlamalıdır.
+
+**REQ-CORE-038** <br>
+**Tanım:** Sürü, kendisine iletilen yol planındaki waypointleri tanımlanan sırayla takip edebilmelidir.
+
+**REQ-CORE-039** <br>
+**Tanım:** Her sürü, o sürünün çalışma davranışını belirleyen tek bir aktif sürü moduna sahip olmalıdır.
+
+**REQ-CORE-040** <br>
+**Tanım:** Yer Kontrol İstasyonu, operatörün seçilen sürünün aktif modunu desteklenen *TBD* sürü modlarından biriyle değiştirebilmesini sağlamalıdır.
+
+**REQ-CORE-041** <br>
+**Tanım:** Sürü modu değiştirildiğinde, fail-safe durumunda olmayan tüm sürü üyeleri yeni moda en fazla *TBD* süre içerisinde senkronlanmalıdır.
+
+**REQ-CORE-042** <br>
+**Tanım:** Yer Kontrol İstasyonu, operatörün seçilen sürünün üyelerini belirleyerek sürüyü iki veya daha fazla alt sürüye ayırabilmesini sağlamalıdır.
+
+**REQ-CORE-043** <br>
+**Tanım:** Ayrılma sonucunda oluşan her alt sürü, kendi liderini seçmeli ve bağımsız olarak yönetilebilmelidir.
+
+**REQ-CORE-044** <br>
+**Tanım:** Yer Kontrol İstasyonu, operatörün seçilen iki veya daha fazla sürüyü tek bir sürü altında birleştirebilmesini sağlamalıdır.
+
+**REQ-CORE-045** <br>
+**Tanım:** Birleştirme sonucunda oluşan sürü, lider seçimi kurallarına uygun olarak tek bir sürü lideri belirlemelidir.
+
+**REQ-CORE-046** <br>
+**Tanım:** Yer Kontrol İstasyonu, operatörün harita üzerinde bir tarama alanı tanımlayabilmesini ve bu alanı seçilen sürüye görev olarak atayabilmesini sağlamalıdır.
+
+**REQ-CORE-047** <br>
+**Tanım:** Sürü, kendisine atanan tarama alanını, görev için uygun üyeleri arasında *TBD* iş bölümü ölçütlerine göre paylaştırabilmelidir.
+
+**REQ-CORE-048** <br>
+**Tanım:** Sürü üyeleri, kendilerine atanan tarama bölgelerini *TBD* kapsama ve tamamlanma ölçütlerine uygun şekilde tarayabilmelidir.
+
+**REQ-CORE-049** <br>
+**Tanım:** Yer Kontrol İstasyonu, sürüleri ve bu sürülere ait üyelerin konumlarını harita üzerinde, sürü aidiyetleri ayırt edilebilir şekilde görüntülemelidir.
+
+**REQ-CORE-050** <br>
+**Tanım:** Yer Kontrol İstasyonu, seçilen sürünün liderini, üyelerini, aktif modunu, formasyonunu ve görev durumunu operatöre gösterebilmelidir.
+
+**REQ-CORE-051** <br>
+**Tanım:** Yer Kontrol İstasyonu, seçilen sürü üyelerinin konum, irtifa, hız, batarya ve haberleşme durumu verilerini en fazla *TBD* güncelleme aralığıyla görüntüleyebilmelidir.
+
+**REQ-CORE-052** <br>
+**Tanım:** Fail-safe durumuna geçen bir sürü üyesi, diğer üyelerle çarpışmayı önleyen ve kendi fail-safe davranışıyla uyumlu olan *TBD* ayrılma prosedürünü uygulamalıdır.
+
+**REQ-CORE-053** <br>
+**Tanım:** Bir üyenin sürüden ayrılması durumunda sürü, üyelik bilgisini en fazla *TBD* süre içerisinde güncellemeli ve formasyon ile görev dağılımını kalan üyelere göre yeniden düzenlemelidir.
+
+**REQ-CORE-054** <br>
+**Tanım:** Sürü, Yer Kontrol İstasyonu ile haberleşmenin *TBD* süre boyunca sağlanamaması durumunu bağlantı kaybı olarak algılamalıdır.
+
+**REQ-CORE-055** <br>
+**Tanım:** Yer Kontrol İstasyonu ile bağlantı kaybı algılandığında sürü üyeleri, bağlantı kaybı için önceden yapılandırılmış fail-safe davranışını uygulamalıdır.
+
 
 ### Hedef Takip
 
