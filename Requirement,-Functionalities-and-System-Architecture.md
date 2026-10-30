@@ -41,6 +41,17 @@
 - Simülasyon üzerinden yapay arızalar oluşturulabilmelidir.
 - Dinamik veya statik nesneli ortamlar desteklenmelidir.
 
+### Hedef Takip
+- Yer Kontrol istasyonu, takip edilecek hedef sınıfını seçebilmelidir.
+- Drone, kamera görüntüsünde seçilen sınıftaki nesneleri tespit edebilmelidir.
+- Drone, tespit edilen hedefi kareler arasında izleyebilmelidir.
+- Yer Kontrol istasyonu, takibi başlatma komutunu operatör onayına sunmalıdır.
+- Drone, hedefi görüntü merkezinde tutarak belirlenen mesafe ve irtifada takip edebilmelidir.
+- Drone, hedefi kaybettiğinde arama davranışına geçebilmelidir.
+- Operatör, takibi istediği an durdurabilmelidir.
+- Yer Kontrol istasyonu, kamera görüntüsünü tespit kutusu, sınıf adı ve skoruyla gösterebilmelidir.
+- Yer Kontrol istasyonu, takip durumunu operatöre gösterebilmelidir.
+
 ### Desteklenen Komutlar
 - Arm/Disarm - Aracı aktifleştirme/deaktifleştirme
 - Takeoff - Araca kalkış yaptırma
@@ -61,7 +72,12 @@
 - Geofence - Geofence alanı belirleme
 - ScanArea - Belirli bir alanı tarama
 - Add waypoint - İstenen noktaya waypoint ekleme
-- Add Yasaklı Alan - Haritaya Yasaklı alan ekleme
+- Add Restricted Area - Haritaya Yasaklı alan ekleme
+- Start Tracking - Hedef takibini başlatma
+- Stop Tracking - Hedef takibini durdurma
+- Set Target Class - Takip edilecek sınıfı seçme
+- Set Follow Distance - Takip mesafesini ayarlama
+- Set Follow Altitude - Takip irtifasını ayarlama
 
 ### Desteklenen Formasyonlar
 - Kama
@@ -250,4 +266,48 @@
 
 
 ### Hedef Takip
+**REQ-CORE-056** <br>
+**Tanım:** Yer Kontrol İstasyonu, operatörün takip edilecek hedef sınıfını desteklenen sınıflar arasından seçebilmesini sağlamalıdır.
+
+**REQ-CORE-057** <br>
+**Tanım:** Drone, kamera görüntüsünde seçilen sınıfa ait nesneleri TBD güven eşiğinin üzerinde tespit edebilmelidir.
+
+**REQ-CORE-058** <br>
+**Tanım:** Tespit işlemi en az TBD kare/saniye hızında çalışmalıdır.
+
+**REQ-CORE-059** <br>
+**Tanım:** Operatör, Start Tracking komutuyla takibi başlatabilmelidir.
+
+**REQ-CORE-060** <br>
+**Tanım:** Yer Kontrol İstasyonu, Start Tracking komutunu uygulamadan önce operatör onayına sunmalıdır.
+
+**REQ-CORE-061** <br>
+**Tanım:** Takip sırasında drone, hedefi görüntü merkezinde tutacak şekilde yönelmeli ve hedefle TBD mesafeyi ve TBD irtifayı korumalıdır.
+
+**REQ-CORE-062** <br>
+**Tanım:** Takip sırasındaki hız ve dönüş komutları TBD üst sınırlarla sınırlandırılmalıdır.
+
+**REQ-CORE-063** <br>
+**Tanım:** Hedef TBD süre boyunca görülmezse drone arama davranışına geçmelidir.
+
+**REQ-CORE-064** <br>
+**Tanım:** Arama TBD süre içinde sonuçlanmazsa drone Hold moduna geçmeli ve operatöre TBD uyarısı vermelidir.
+
+**REQ-CORE-065** <br>
+**Tanım:** Operatör, Stop Tracking komutuyla takibi istediği an durdurabilmelidir.
+
+**REQ-CORE-066** <br>
+**Tanım:** Operatör modu Hold veya başka bir moda aldığında takip komutlarının gönderimi derhal durmalıdır.
+
+**REQ-CORE-067** <br>
+**Tanım:** Yer Kontrol İstasyonu, kamera görüntüsü üzerinde tespit kutusunu, sınıf adını ve skoru göstermeli, takip edilen hedefi ayırt edilebilir şekilde işaretlemelidir.
+
+**REQ-CORE-068** <br>
+**Tanım:** Yer Kontrol İstasyonu, takip durumunu (BEKLEMEDE, ARAMA, TAKİP, KAYIP) operatöre göstermelidir.
+
+**REQ-CORE-069** <br>
+**Tanım:** Hedef takip, SITL ortamında hareketli bir hedefle test edilebilmeli, hedefin hızı ve yol tipi yapılandırılabilmelidir.
+
+**REQ-CORE-070** <br>
+**Tanım:** Takip modülünün komut akışı TBD süreden uzun kesilirse sistem, PX4'ün Offboard kaybı fail-safe davranışını uygulamalıdır.
 
