@@ -6,78 +6,82 @@
 
 ## Fonksiyonellikler
 ### Sesli Komut
-- Yer Kontrol istasyonu, sesli komutu kayıt edebilmelidir.
-- Yer Kontrol istasyonu, sesi metne dönüştürebilmelidir.
-- Yer Kontrol istasyonu, metni desteklenenen komutlar ile eşleyebilmelidir.
-- Yer Kontrol istasyonu, her eşleşen komut veya komut dizisini operatör onayına sunmalıdır.
-- Yer Kontrol istasyonu, eşleşen komutları ilgili araçlara göndermelidir.
-- Yer Kontrol istasyonu, eşleşen komutlar hafızaya kayıt edilmeli ve sonraki kullanımlarda doğruluğu arttırmak için kullanılabilmelidir.
-- Yer Kontrol istasyonu, üzerinden haritada plan yapılabilmelidir.
-- Yer Kontrol istasyonu, çoklu görevleri destekleyebilmelidir.
-- Yer Kontrol istasyonu, çoklu görevleri sırasıyla gerçekleştirebilmelidir.
+- Yer Kontrol istasyonu, amaç çıkarımı yapabilmelidir. [S]
+- Yer Kontrol istasyonu, sesli komutu kayıt edebilmelidir. [M]
+- Yer Kontrol istasyonu, kayıtlı sesleri görültü azaltma, kırpma ve benzeri ön işleme yapabilecektir. [M]
+- Yer Kontrol istasyonu, sesi metne dönüştürebilmelidir. [M]
+- Yer Kontrol istasyonu, metni desteklenenen komutlar ile eşleyebilmelidir. [M]
+- Yer Kontrol istasyonu, her eşleşen komut veya komut dizisini operatör onayına sunmalıdır. [M]
+- Yer Kontrol istasyonu, eşleşen komutları ilgili araçlara göndermelidir. [M]
+- Yer Kontrol istasyonu, eşleşen komutlar hafızaya kayıt edilmeli ve sonraki kullanımlarda doğruluğu arttırmak için kullanılabilmelidir. [C]
+- Yer Kontrol istasyonu, üzerinden haritada plan yapılabilmelidir. [C]
+- Yer Kontrol istasyonu, sesli komut üzerinden kendi ayarlarını değiştirebilmelidir. [C]
+- Yer Kontrol istasyonu, sesli komutları veren kişiyi ayırt edebilmelidir. [C]
+- Yer Kontrol istasyonu, tek sesli komut ile birden çok komut eşleşmesini destekleyebilmelidir. [S]
+- Yer Kontrol istasyonu, tek sesli komut ile birden çok komut eşleşmesini sırasıyla gerçekleştirebilmelidir. [S]
 
 <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;" />
 
 ### Sürü
-- Sürü Dronelar birbiriyle çarpışmayı önlemelidir.
-- Sürü Dronelar engeller ile çarpışmayı önlemelidir.
-- Sürü Dronelar desteklenen formasyon tiplerini uygulayarak hareket edebilmelidir.
-- Sürü Dronelar herhangi bir formasyon tipi olmadan yakınlık koruyarak hareket edebilmelidir.
-- Sürü Dronelar joystick ile hareket ettirilebilmelidir.
-- Sürü Dronelar waypointler üzerinden bir yol planı belirleyebilir ve onu takip edebilmelidir.
-- Sürü bir moda sahip olmalıdır ve üyelerin hepsi bu moda senkronlanmalıdır.
-- Sürü Dronelar alt gruplara ayrılabilmelidir.
-- Sürü Dronelar alan tarama yapabilmelidir.
-- Yer Kontrol istasyonu, sürüleri harita üzerinde görüntüleyebilmelidir.
-- Yer Kontrol istasyonu, sürü modunu değiştirebilmelidir.
-- Yer Kontrol istasyonu, sürü formasyonunu değiştirebilmelidir.
-- Yer Kontrol istasyonu, sürünün durumunu ve verilerini inceleyebilmelidir.
-- Sürü üyesi fail-safe durumuna geçince güvenli şekilde sürüden ayrılabilmelidir.
-- Sürü yer kontrol istasyonu ile bağlantı kopması durumunda ayarlanan fail-safe'i çalıştırabilmelidir.
+- Sürü Dronelar birbiriyle çarpışmayı önlemelidir. [S]
+- Sürü Dronelar engeller ile çarpışmayı önlemelidir. [S]
+- Sürü Dronelar desteklenen formasyon tiplerini uygulayarak hareket edebilmelidir. [S]
+- Sürü Dronelar herhangi bir formasyon tipi olmadan yakınlık koruyarak hareket edebilmelidir. [S]
+- Sürü Dronelar joystick ile hareket ettirilebilmelidir. [S]
+- Sürü Dronelar waypointler üzerinden bir yol planı belirleyebilir ve onu takip edebilmelidir. [S]
+- Sürü bir moda sahip olmalıdır ve üyelerin hepsi bu moda senkronlanmalıdır. [S]
+- Sürü Dronelar alt gruplara ayrılabilmelidir. [C]
+- Sürü Dronelar alan tarama yapabilmelidir. [C]
+- Yer Kontrol istasyonu, sürüleri harita üzerinde görüntüleyebilmelidir. [S]
+- Yer Kontrol istasyonu, sürü modunu değiştirebilmelidir. [S]
+- Yer Kontrol istasyonu, sürü formasyonunu değiştirebilmelidir. [S]
+- Yer Kontrol istasyonu, sürünün durumunu ve verilerini inceleyebilmelidir. [S]
+- Sürü üyesi fail-safe durumuna geçince güvenli şekilde sürüden ayrılabilmelidir. [C]
+- Sürü yer kontrol istasyonu ile bağlantı kopması durumunda ayarlanan fail-safe'i çalıştırabilmelidir. [C]
 
 ### Simülasyon
-- Tüm sistem, simülasyon ortamında SITL ile çalışabilmelidir.
-- Farklı şehir içi/şehir dışı simülasyon ortamları desteklenmelidir.
-- Simülasyon üzerinden yapay arızalar oluşturulabilmelidir.
-- Dinamik veya statik nesneli ortamlar desteklenmelidir.
+- Tüm sistem, simülasyon ortamında SITL ile çalışabilmelidir. [M]
+- Farklı şehir içi/şehir dışı simülasyon ortamları desteklenmelidir. [C]
+- Simülasyon üzerinden yapay arızalar oluşturulabilmelidir. [C]
+- Dinamik veya statik nesneli ortamlar desteklenmelidir. [S]
 
 ### Hedef Takip
-- Yer Kontrol istasyonu, takip edilecek hedef sınıfını seçebilmelidir.
-- Drone, kamera görüntüsünde seçilen sınıftaki nesneleri tespit edebilmelidir.
-- Drone, tespit edilen hedefi kareler arasında izleyebilmelidir.
-- Yer Kontrol istasyonu, takibi başlatma komutunu operatör onayına sunmalıdır.
-- Drone, hedefi görüntü merkezinde tutarak belirlenen mesafe ve irtifada takip edebilmelidir.
-- Drone, hedefi kaybettiğinde arama davranışına geçebilmelidir.
-- Operatör, takibi istediği an durdurabilmelidir.
-- Yer Kontrol istasyonu, kamera görüntüsünü tespit kutusu, sınıf adı ve skoruyla gösterebilmelidir.
-- Yer Kontrol istasyonu, takip durumunu operatöre gösterebilmelidir.
+- Yer Kontrol istasyonu, takip edilecek hedef sınıfını seçebilmelidir. [C]
+- Drone, kamera görüntüsünde seçilen sınıftaki nesneleri tespit edebilmelidir. [C]
+- Drone, tespit edilen hedefi kareler arasında izleyebilmelidir. [C]
+- Yer Kontrol istasyonu, takibi başlatma komutunu operatör onayına sunmalıdır. [C]
+- Drone, hedefi görüntü merkezinde tutarak belirlenen mesafe ve irtifada takip edebilmelidir. [C]
+- Drone, hedefi kaybettiğinde arama davranışına geçebilmelidir. [C]
+- Operatör, takibi istediği an durdurabilmelidir. [C]
+- Yer Kontrol istasyonu, kamera görüntüsünü tespit kutusu, sınıf adı ve skoruyla gösterebilmelidir. [C]
+- Yer Kontrol istasyonu, takip durumunu operatöre gösterebilmelidir. [C]
 
 ### Desteklenen Komutlar
-- Arm/Disarm - Aracı aktifleştirme/deaktifleştirme
-- Takeoff - Araca kalkış yaptırma
-- Land - Araca iniş yaptırma
-- RTL - Aracı eve döndürme
-- Hold - Aracı hold moduna alma
-- Orbit - Araca orbit yaptırma
-- Emergency Stop - Motorları durdurur
-- Change Altitude - İrtifayı değiştirme
-- Move Position - Anlık konuma göre ileri sağa belirli mesafede gitme
-- Move Speed - Belirli bir yönde verilen hızda ilerleme
-- Heading - Heading yönünü değiştirme
-- Selected Waypoint - Eklenmiş bir waypoint'e gitme
-- Set Formation - Sürü formasyon ayarlama
-- Set Swarm Mode -  Sürü modunu ayarlama
-- Split Swarm - Sürü alt gruba ayırma
-- Merge Swarm - Sürüleri birleştirme
-- Geofence - Geofence alanı belirleme
-- ScanArea - Belirli bir alanı tarama
-- Add waypoint - İstenen noktaya waypoint ekleme
-- Add Restricted Area - Haritaya Yasaklı alan ekleme
-- Start Tracking - Hedef takibini başlatma
-- Stop Tracking - Hedef takibini durdurma
-- Set Target Class - Takip edilecek sınıfı seçme
-- Set Follow Distance - Takip mesafesini ayarlama
-- Set Follow Altitude - Takip irtifasını ayarlama
+- Arm/Disarm - Aracı aktifleştirme/deaktifleştirme [M]
+- Takeoff - Araca kalkış yaptırma [M]
+- Land - Araca iniş yaptırma [M]
+- RTL - Aracı eve döndürme [M]
+- Hold - Aracı hold moduna alma [M]
+- Orbit - Araca orbit yaptırma [S]
+- Emergency Stop - Motorları durdurur [S]
+- Change Altitude - İrtifayı değiştirme [M]
+- Move Position - Anlık konuma göre ileri sağa belirli mesafede gitme [M]
+- Move Speed - Belirli bir yönde verilen hızda ilerleme [M]
+- Heading - Heading yönünü değiştirme [M]
+- Selected Waypoint - Eklenmiş bir waypoint'e gitme [S]
+- Set Formation - Sürü formasyon ayarlama [S]
+- Set Swarm Mode -  Sürü modunu ayarlama [S]
+- Split Swarm - Sürü alt gruba ayırma [C]
+- Merge Swarm - Sürüleri birleştirme [C]
+- Geofence - Geofence alanı belirleme [C]
+- ScanArea - Belirli bir alanı tarama [C]
+- Add waypoint - İstenen noktaya waypoint ekleme [C]
+- Add Restricted Area - Haritaya Yasaklı alan ekleme [C]
+- Start Tracking - Hedef takibini başlatma [C]
+- Stop Tracking - Hedef takibini durdurma [C]
+- Set Target Class - Takip edilecek sınıfı seçme [C]
+- Set Follow Distance - Takip mesafesini ayarlama [C]
+- Set Follow Altitude - Takip irtifasını ayarlama [C]
 
 ### Desteklenen Formasyonlar
 - Kama
