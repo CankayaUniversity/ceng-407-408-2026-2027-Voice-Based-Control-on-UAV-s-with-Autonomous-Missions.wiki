@@ -103,25 +103,25 @@
 **Tanım:** Operatör, sesli komut tuşuna bastığında ses kaydı başlamalı, tuşu basmayı bıraktığında ses kaydı durmalıdır.
 
 **REQ-CORE-003** <br>
-**Tanım:** Yer Kontrol İstasyonu, operatörün verdiği sesli komutu *TBD* formatta geçici olarak kayıt edebilmelidir.
+**Tanım:** Yer Kontrol İstasyonu, operatörün verdiği sesli komutu 16 kHz, 16-bit Mono PCM formatta geçici olarak kayıt edebilmelidir.
 
 **REQ-CORE-004** <br>
-**Tanım:** Yer Kontrol İstasyonu, *TBD* süresinden kısa olan ses kayıtlarında operatöre *TBD* uyarısı vermelidir.
+**Tanım:** Yer Kontrol İstasyonu, 500 milisaniyeden kısa olan ses kayıtlarında operatöre "Voice Command is too short to recognize" uyarısı vermelidir.
 
 **REQ-CORE-005** <br>
-**Tanım:** Yer Kontrol İstasyonu, *TBD* süresinden uzun olan ses kayıtlarının başı ve sonunda yer alan sessiz bölümler kırpılmalıdır.
+**Tanım:** Yer Kontrol İstasyonu, 500 milisaniyeden uzun olan ses kayıtlarının başı ve sonunda yer alan sessiz bölümler kırpılmalıdır. Sessiz bölüm eşiği -40 dBFS olarak ayarlanmalıdır.
 
 **REQ-CORE-006** <br>
-**Tanım:** Yer Kontrol İstasyonu, *TBD* süresinden uzun olan ses kayıtlarını metine dönüştürebilmelidir.
+**Tanım:** Yer Kontrol İstasyonu, 500 milisaniyeden uzun olan ses kayıtlarını metine dönüştürebilmelidir.
 
 **REQ-CORE-007** <br>
-**Tanım:** Yer Kontrol İstasyonu, başarısız sonuçlanan sesten metine dönüşümlerinde operatöre *TBD* uyarısı vermelidir.
+**Tanım:** Yer Kontrol İstasyonu, başarısız sonuçlanan sesten metine dönüşümlerinde operatöre "Voice Command is Failed" uyarısı vermelidir.
 
 **REQ-CORE-008** <br>
 **Tanım:** Yer Kontrol İstasyonu, sesli komuttan elde edilen metin üzerinden komut veya komut dizisi eşleşmesi yapmalıdır.
 
 **REQ-CORE-009** <br>
-**Tanım:** Yer Kontrol İstasyonu, başarısız metin-komut eşleşmesinde operatöre *TBD* uyarısını vermelidir.
+**Tanım:** Yer Kontrol İstasyonu, başarısız metin-komut eşleşmesinde operatöre "Voice Command is Failed" uyarısını vermelidir.
 
 **REQ-CORE-010** <br>
 **Tanım:** Yer Kontrol İstasyonu, başarılı metin-komut eşleşmesinde operatöre eşleşen komut veya komut dizisini gösterecek bir pop-up menüsü çıkarmalıdır.
@@ -142,25 +142,25 @@
 **Tanım:** Yer Kontrol İstasyonu, son koşula sahip olmayan komutların kontrol edilen araca iletilmesini başarılı olarak kabul etmelidir.
 
 **REQ-CORE-016** <br>
-**Tanım:** Yer Kontrol İstasyonu, son koşula sahip olan komutların son koşul kontrolü *TBD* süreyi aşarsa başarısız kabul etmelidir.
+**Tanım:** Yer Kontrol İstasyonu, son koşula sahip olan komutların son koşul kontrolü 3000 milisaniyeyi aşarsa başarısız kabul etmelidir.
 
 **REQ-CORE-017** <br>
 **Tanım:** Yer Kontrol İstasyonu, onaylanan metin-komut eşleşmesinde yer alan komutların ön koşullarını kontrol etmelidir.
 
 **REQ-CORE-018** <br>
-**Tanım:** Yer Kontrol İstasyonu, onaylanan metin-komut eşleşmesinde yer alan komutların ön koşullarının karşılanmaması durumunda operatöre *TBD* uyarısı vermelidir.
+**Tanım:** Yer Kontrol İstasyonu, onaylanan metin-komut eşleşmesinde yer alan komutların ön koşullarının karşılanmaması durumunda operatöre "Pre-condition of the command is not satisfied" uyarısı vermelidir.
 
 **REQ-CORE-019** <br>
 **Tanım:** Yer Kontrol İstasyonu, onaylanan metin-komut eşleşmesinde yer alan komutların ön koşulları karşılaması durumunda komutları sırayla uygulamalıdır.
 
 **REQ-CORE-020** <br>
-**Tanım:** Yer Kontrol İstasyonu, komut dizisi uygulanırken bir komut başarısız sonuçlanırsa geri kalan komutların uygulanmasını iptal eder.
+**Tanım:** Yer Kontrol İstasyonu, komut dizisi uygulanırken bir komut başarısız sonuçlanırsa geri kalan komutların uygulanmasını iptal etmelidir.
 
 **REQ-CORE-021** <br>
-**Tanım:** Yer Kontrol İstasyonu, komut dizisi uygulanırken bir komut başarısız sonuçlanırsa operatöre *TBD* uyarısı verilir.
+**Tanım:** Yer Kontrol İstasyonu, komut dizisi uygulanırken bir komut başarısız sonuçlanırsa operatöre "{X} command is failed while executing" uyarısı vermelidir.
 
 **REQ-CORE-022** <br>
-**Tanım:** Yer Kontrol İstasyonu, komut veya komut dizisi başarılı olursa operatöre *TBD* uyarısı verilir.
+**Tanım:** Yer Kontrol İstasyonu, komut veya komut dizisi başarılı olursa operatöre "Voice command applied" uyarısı vermelidir.
 
 
 <p align="center">
