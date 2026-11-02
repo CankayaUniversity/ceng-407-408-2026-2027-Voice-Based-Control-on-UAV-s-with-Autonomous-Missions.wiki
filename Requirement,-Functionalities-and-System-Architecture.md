@@ -19,6 +19,9 @@
 - Yer Kontrol istasyonu, sesli komutları veren kişiyi ayırt edebilmelidir. [C]
 - Yer Kontrol istasyonu, tek sesli komut ile birden çok komut eşleşmesini destekleyebilmelidir. [S]
 - Yer Kontrol istasyonu, tek sesli komut ile birden çok komut eşleşmesini sırasıyla gerçekleştirebilmelidir. [S]
+- Yer Kontrol istasyonu, işletim sistemindeki mikrofonları listeleyebilmeli ve operatörün mikrofon seçebilmesini sağlamalıdır. [S]
+- Yer Kontrol istasyonu, yakalanan ses verilerine ayarlanabilir parametre ile gürültü filtreleme uygulayabilmelidir. [S]
+- Yer Kontrol istasyonu, sesli komut oturumu açık unutulduğunda belirlenen maksimum süre sonunda kaydı otomatik durdurmalı ve operatöre uyarı vermelidir. [S]
 
 <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;" />
 
@@ -161,6 +164,21 @@
 
 **REQ-CORE-022** <br>
 **Tanım:** Yer Kontrol İstasyonu, komut veya komut dizisi başarılı olursa operatöre "Voice command applied" uyarısı vermelidir.
+
+**REQ-CORE-071** <br>
+**Tanım:** Yer Kontrol İstasyonu, Ayarlar arayüzü üzerinden işletim sisteminde algılanan mikrofonları listelemeli ve operatörün sesli komutlar için kullanılacak mikrofonu seçebilmesini sağlamalıdır.
+
+**REQ-CORE-072** <br>
+**Tanım:** Yer Kontrol İstasyonu, mikrofondan alınan ses verilerine gürültü bastırma filtresi uygulamalı ve filtre şiddetinin Ayarlar arayüzü üzerinden (%0 - %100) ayarlanabilmesini sağlamalıdır.
+
+**REQ-CORE-073** <br>
+**Tanım:** Yer Kontrol İstasyonu, canlı ses akışını (streaming) anlık olarak harici dinleyicilere/modüllere yayınlayabilmeli ve gerektiğinde durdurabilmelidir.
+
+**REQ-CORE-074** <br>
+**Tanım:** Yer Kontrol İstasyonu, sesli komut oturum kaydı (PTT) açık kaldığında belirlenen maksimum süre (varsayılan 15 saniye) dolduğunda kaydı otomatik olarak durdurmalı, operatöre zaman aşımı uyarısı vermeli ve bu sürenin Ayarlar arayüzü üzerinden (5, 10, 15, 20, 30 saniye) yapılandırılmasına izin vermelidir.
+
+**REQ-CORE-075** <br>
+**Tanım:** Yer Kontrol İstasyonu, ses yakalama motoru seviyesinde bellek taşmasını önlemek amacıyla 60 saniyelik bir bellek güvenliği tavanı uygulamalı ve bu süre aşıldığında donanımsal ses kaydını otomatik olarak durdurmalıdır.
 
 
 <p align="center">
