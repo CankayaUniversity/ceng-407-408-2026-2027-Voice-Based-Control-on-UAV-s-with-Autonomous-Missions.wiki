@@ -112,7 +112,7 @@
 **Tanım:** Yer Kontrol İstasyonu, 500 milisaniyeden kısa olan ses kayıtlarında operatöre "Voice Command is too short to recognize" uyarısı vermelidir.
 
 **REQ-CORE-005** <br>
-**Tanım:** Yer Kontrol İstasyonu, 500 milisaniyeden uzun olan ses kayıtlarının başı ve sonunda yer alan sessiz bölümler kırpılmalıdır. Sessiz bölüm eşiği -40 dBFS olarak ayarlanmalıdır.
+**Tanım:** Yer Kontrol İstasyonu, ses kayıtlarına ve yakalanan ses verilerine dijital sinyal işleme (DSP) tabanlı gürültü filtreleme uygulamalıdır. Filtreleme yöntemi; alçak frekanslı mekanik ve rüzgar uğultularını bastırmak amacıyla 80 Hz yüksek geçiren filtre (High-Pass Biquad Filter) ile konuşma harici arka plan gürültüleri ve sessiz bölümleri sönümlemek amacıyla adaptif gürültü kapısı (Noise Gate / Downward Expander) içermelidir. Filtreleme şiddeti operatör tarafından %0 (filtre devre dışı/bypass) ile %100 (maksimum bastırma) arasında ayarlanabilmelidir.
 
 **REQ-CORE-006** <br>
 **Tanım:** Yer Kontrol İstasyonu, 500 milisaniyeden uzun olan ses kayıtlarını metine dönüştürebilmelidir.
