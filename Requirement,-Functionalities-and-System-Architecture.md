@@ -20,7 +20,7 @@
 - Yer Kontrol istasyonu, tek sesli komut ile birden çok komut eşleşmesini destekleyebilmelidir. [S]
 - Yer Kontrol istasyonu, tek sesli komut ile birden çok komut eşleşmesini sırasıyla gerçekleştirebilmelidir. [S]
 - Yer Kontrol istasyonu, işletim sistemindeki mikrofonları listeleyebilmeli ve operatörün mikrofon seçebilmesini sağlamalıdır. [S]
-- Yer Kontrol istasyonu, yakalanan ses verilerine ayarlanabilir parametre ile gürültü filtreleme uygulayabilmelidir. [S]
+- Yer Kontrol istasyonu, yakalanan ses verilerine açılıp kapatılabilen ve seviyesi (Düşük / Orta / Yüksek) seçilebilen gürültü filtreleme uygulayabilmelidir. [S]
 - Yer Kontrol istasyonu, sesli komut oturumu açık unutulduğunda belirlenen maksimum süre sonunda kaydı otomatik durdurmalı ve operatöre uyarı vermelidir. [S]
 
 <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;" />
@@ -112,7 +112,7 @@
 **Tanım:** Yer Kontrol İstasyonu, 500 milisaniyeden kısa olan ses kayıtlarında operatöre "Voice Command is too short to recognize" uyarısı vermelidir.
 
 **REQ-CORE-005** <br>
-**Tanım:** Yer Kontrol İstasyonu, ses kayıtlarına ve yakalanan ses verilerine dijital sinyal işleme (DSP) tabanlı gürültü filtreleme uygulamalıdır. Filtreleme yöntemi; alçak frekanslı mekanik ve rüzgar uğultularını bastırmak amacıyla 80 Hz yüksek geçiren filtre (High-Pass Biquad Filter) ile konuşma harici arka plan gürültüleri ve sessiz bölümleri sönümlemek amacıyla adaptif gürültü kapısı (Noise Gate / Downward Expander) içermelidir. Filtreleme şiddeti operatör tarafından %0 (filtre devre dışı/bypass) ile %100 (maksimum bastırma) arasında ayarlanabilmelidir.
+**Tanım:** Yer Kontrol İstasyonu, ses kayıtlarına ve yakalanan ses verilerine modüler bir arayüz (Interface) üzerinden gerçek zamanlı gürültü filtreleme uygulayabilmelidir. Varsayılan filtreleme; alçak frekanslı mekanik ve rüzgar uğultularını bastıran yüksek geçiren filtre (High-Pass Biquad Filter) ile konuşma harici arka plan gürültülerini sönümleyen adaptif gürültü kapısı (Noise Gate) içermelidir ve yeni filtreleme algoritmalarının tak-çıkar entegrasyonunu desteklemelidir. Filtreleme operatör tarafından açılıp kapatılabilmeli ve seçilen bastırma seviyesine (Düşük, Orta, Yüksek) göre uygulanmalıdır.
 
 **REQ-CORE-006** <br>
 **Tanım:** Yer Kontrol İstasyonu, 500 milisaniyeden uzun olan ses kayıtlarını metine dönüştürebilmelidir.
@@ -169,7 +169,7 @@
 **Tanım:** Yer Kontrol İstasyonu, Ayarlar arayüzü üzerinden işletim sisteminde algılanan mikrofonları listelemeli ve operatörün sesli komutlar için kullanılacak mikrofonu seçebilmesini sağlamalıdır.
 
 **REQ-CORE-072** <br>
-**Tanım:** Yer Kontrol İstasyonu, mikrofondan alınan ses verilerine gürültü bastırma filtresi uygulamalı ve filtre şiddetinin Ayarlar arayüzü üzerinden (%0 - %100) ayarlanabilmesini sağlamalıdır.
+**Tanım:** Yer Kontrol İstasyonu, Ayarlar arayüzü üzerinden gürültü bastırma filtresinin açılıp kapatılabilmesini (On/Off toggle) ve filtre açıkken bastırma seviyesinin (Düşük, Orta, Yüksek) seçilebilmesini sağlamalıdır.
 
 **REQ-CORE-073** <br>
 **Tanım:** Yer Kontrol İstasyonu, canlı ses akışını (streaming) anlık olarak harici dinleyicilere/modüllere yayınlayabilmeli ve gerektiğinde durdurabilmelidir.
