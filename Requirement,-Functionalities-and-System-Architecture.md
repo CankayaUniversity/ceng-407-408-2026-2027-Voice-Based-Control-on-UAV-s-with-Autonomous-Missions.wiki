@@ -22,6 +22,10 @@
 - Yer Kontrol istasyonu, işletim sistemindeki mikrofonları listeleyebilmeli ve operatörün mikrofon seçebilmesini sağlamalıdır. [S]
 - Yer Kontrol istasyonu, yakalanan ses verilerine açılıp kapatılabilen ve seviyesi (Düşük / Orta / Yüksek) seçilebilen gürültü filtreleme uygulayabilmelidir. [S]
 - Yer Kontrol istasyonu, sesli komut oturumu açık unutulduğunda belirlenen maksimum süre sonunda kaydı otomatik durdurmalı ve operatöre uyarı vermelidir. [S]
+- Yer Kontrol istasyonu, donanım mikrofonunun örnekleme oranı ve kanal sayısından bağımsız olarak ses verilerini yakalama anında otomatik olarak 16 kHz Mono PCM formatına dönüştürebilmelidir. [M]
+- Yer Kontrol istasyonu, canlı ses akışı devam ederken sesli komut kaydı başlatıldığında akışı öncelikli kayıt lehine otomatik sonlandırmalı ve operatöre bildirim vermelidir. [S]
+- Yer Kontrol istasyonu ses yakalama modülü, fiziksel ses kartı bulunmayan test ortamlarında sentetik ses akışları ile doğrulanabilmelidir. [S]
+
 
 <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;" />
 
@@ -109,7 +113,8 @@
 **Tanım:** Yer Kontrol İstasyonu, operatörün verdiği sesli komutu 16 kHz, 16-bit Mono PCM formatta geçici olarak kayıt edebilmelidir.
 
 **REQ-CORE-004** <br>
-**Tanım:** Yer Kontrol İstasyonu, 500 milisaniyeden kısa olan ses kayıtlarında operatöre "Voice Command is too short to recognize" uyarısı vermelidir.
+**Tanım:** Yer Kontrol İstasyonu Ses Komut Yöneticisi (`VoiceManager`), 500 milisaniyeden kısa olan sesli komut kayıtlarını konuşma tanıma motoruna göndermeden önce ayıklamalı ve operatöre "Voice Command is too short to recognize" uyarısı vermelidir.
+
 
 **REQ-CORE-005** <br>
 **Tanım:** Yer Kontrol İstasyonu, ses kayıtlarına ve yakalanan ses verilerine modüler bir arayüz (Interface) üzerinden gerçek zamanlı gürültü filtreleme uygulayabilmelidir. Varsayılan filtreleme; alçak frekanslı mekanik ve rüzgar uğultularını bastıran yüksek geçiren filtre (High-Pass Biquad Filter) ile konuşma harici arka plan gürültülerini sönümleyen adaptif gürültü kapısı (Noise Gate) içermelidir ve yeni filtreleme algoritmalarının tak-çıkar entegrasyonunu desteklemelidir. Filtreleme operatör tarafından açılıp kapatılabilmeli ve seçilen bastırma seviyesine (Düşük, Orta, Yüksek) göre uygulanmalıdır.
@@ -179,6 +184,16 @@
 
 **REQ-CORE-075** <br>
 **Tanım:** Yer Kontrol İstasyonu, ses yakalama motoru seviyesinde bellek taşmasını önlemek amacıyla 60 saniyelik bir bellek güvenliği tavanı uygulamalı ve bu süre aşıldığında donanımsal ses kaydını otomatik olarak durdurmalıdır.
+
+**REQ-CORE-076** <br>
+**Tanım:** Yer Kontrol İstasyonu, donanım mikrofonunun tercih edilen formatı veya örnekleme oranı farklı olsa dahi (ör. 44.1 kHz, 48 kHz, stereo), yakalanan tüm ses verilerini yakalama katmanında otomatik olarak 16 kHz, 16-bit Mono PCM formatına dönüştürmeli, gürültü filtreleme ve tüm tüketici modüllere standart kanonik formatta aktarmalıdır.
+
+**REQ-CORE-077** <br>
+**Tanım:** Yer Kontrol İstasyonu, canlı ses akışı (streaming / mikrofon testi) devam ederken sesli komut kaydı (Push-to-Talk) başlatıldığında, ses akışını öncelikli ses kaydı lehine otomatik olarak durdurmalı, operatöre akışın kesildiğine dair bilgilendirici uyarı bildirimi yayınlamalı ve sesli komut kaydını başlatmalıdır.
+
+**REQ-CORE-078** <br>
+**Tanım:** Yer Kontrol İstasyonu ses yakalama modülü, fiziksel ses kartı bulunmayan ortamlarda (ör. başsız CI test sunucuları) sentetik PCM veya WAV ses akışlarını girdi olarak kabul edebilen bir test arayüzü sağlamalıdır.
+
 
 
 <p align="center">
