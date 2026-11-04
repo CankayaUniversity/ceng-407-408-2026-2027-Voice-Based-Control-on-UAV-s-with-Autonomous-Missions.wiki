@@ -25,6 +25,8 @@
 - Yer Kontrol istasyonu, donanım mikrofonunun örnekleme oranı ve kanal sayısından bağımsız olarak ses verilerini yakalama anında otomatik olarak 16 kHz Mono PCM formatına dönüştürebilmelidir. [M]
 - Yer Kontrol istasyonu, canlı ses akışı devam ederken sesli komut kaydı başlatıldığında akışı öncelikli kayıt lehine otomatik sonlandırmalı ve operatöre bildirim vermelidir. [S]
 - Yer Kontrol istasyonu ses yakalama modülü, fiziksel ses kartı bulunmayan test ortamlarında sentetik ses akışları ile doğrulanabilmelidir. [S]
+- Yer Kontrol istasyonu, Push-to-Talk (PTT) sesli komut butonunu yalnızca geçerli bir mikrofon aygıtı mevcut olduğunda arayüzde göstermelidir. [M]
+- Yer Kontrol istasyonu, sesli komut kaydını klavye üzerinden basılı tutularak (press-and-hold) tetiklenen ve Ayarlar üzerinden konfigüre edilebilen bir kısayol tuşu (varsayılan: 'P') ile başlatıp durdurabilmelidir. [M]
 
 
 <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;" />
@@ -193,6 +195,12 @@
 
 **REQ-CORE-078** <br>
 **Tanım:** Yer Kontrol İstasyonu ses yakalama modülü, fiziksel ses kartı bulunmayan ortamlarda (ör. başsız CI test sunucuları) sentetik PCM veya WAV ses akışlarını girdi olarak kabul edebilen bir test arayüzü sağlamalıdır.
+
+**REQ-CORE-079** <br>
+**Tanım:** Yer Kontrol İstasyonu, Push-to-Talk (PTT) sesli komut butonunu yalnızca sistemde geçerli ve aktif bir mikrofon aygıtı (`AudioDeviceManager`) algılandığında arayüzde görünür kılmalı; mikrofon bulunmadığında veya erişilemez olduğunda butonu otomatik olarak gizlemelidir.
+
+**REQ-CORE-080** <br>
+**Tanım:** Yer Kontrol İstasyonu, Push-to-Talk (PTT) ses kaydının fiziksel bir klavye tuşuna (varsayılan: 'P' tuşu) basılı tutularak (press-and-hold) başlatılmasını ve tuş bırakıldığında durdurulmasını desteklemeli; bu kısayol tuşunun Ayarlar arayüzü üzerinden operatör tarafından değiştirilebilmesini sağlamalıdır.
 
 
 
