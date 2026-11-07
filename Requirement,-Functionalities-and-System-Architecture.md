@@ -20,16 +20,15 @@
 - Yer Kontrol istasyonu, tek sesli komut ile birden çok komut eşleşmesini destekleyebilmelidir. [S]
 - Yer Kontrol istasyonu, tek sesli komut ile birden çok komut eşleşmesini sırasıyla gerçekleştirebilmelidir. [S]
 - Yer Kontrol istasyonu, işletim sistemindeki mikrofonları listeleyebilmeli ve operatörün mikrofon seçebilmesini sağlamalıdır. [S]
-- Yer Kontrol istasyonu, yakalanan ses verilerine açılıp kapatılabilen ve seviyesi (Düşük / Orta / Yüksek) seçilebilen gürültü filtreleme uygulayabilmelidir. [S]
+- Yer Kontrol istasyonu, yakalanan ses verilerine açılıp kapatılabilen ve seviyesi seçilebilen gürültü filtreleme uygulayabilmelidir. [S]
 - Yer Kontrol istasyonu, sesli komut oturumu açık unutulduğunda belirlenen maksimum süre sonunda kaydı otomatik durdurmalı ve operatöre uyarı vermelidir. [S]
-- Yer Kontrol istasyonu, donanım mikrofonunun örnekleme oranı ve kanal sayısından bağımsız olarak ses verilerini yakalama anında otomatik olarak 16 kHz Mono PCM formatına dönüştürebilmelidir. [M]
-- Yer Kontrol istasyonu, canlı ses akışı devam ederken sesli komut kaydı başlatıldığında akışı öncelikli kayıt lehine otomatik sonlandırmalı ve operatöre bildirim vermelidir. [S]
-- Yer Kontrol istasyonu ses yakalama modülü, fiziksel ses kartı bulunmayan test ortamlarında sentetik ses akışları ile doğrulanabilmelidir. [S]
-- Yer Kontrol istasyonu, Push-to-Talk (PTT) sesli komut butonunu yalnızca geçerli bir mikrofon aygıtı mevcut olduğunda arayüzde göstermelidir. [M]
-- Yer Kontrol istasyonu, sesli komut kaydını klavye üzerinden basılı tutularak (press-and-hold) tetiklenen ve Ayarlar üzerinden konfigüre edilebilen bir kısayol tuşu (varsayılan: 'P') ile başlatıp durdurabilmelidir. [M]
-- Yer Kontrol istasyonu, konuşma tanıma (STT) modellerini soyut bir arayüz (`SpeechToTextInterface`) ve model odaklı fabrika (`SttEngineFactory`) üzerinden yönetmeli; operatörden çalışma zamanı motor tipini (Whisper, ONNX vb.) soyutlayarak seçilen modele uygun motoru otomatik başlatmalıdır. [M]
-- Yer Kontrol istasyonu, STT modelini Push-to-Talk kaydı başladığında arka planda belleğe ön-yüklemeli (pre-warm) ve yapılandırılabilir bir boşta kalma süresi (idle timeout) sonunda bellekten otomatik boşaltabilmelidir. [S]
-- Yer Kontrol istasyonu, STT model dosyalarını hem Linux hem Windows üzerinde, kurulu (Release) ve doğrudan derleme dizininden çalıştırılan (Debug/IDE) modlarda çok kademeli yol çözümleyici (`SttModelResolver`) ile otomatik bulmalıdır. [M]
+- Yer Kontrol istasyonu, mikrofonun donanım formatından bağımsız olarak ses verilerini otomatik olarak 16 kHz Mono PCM formatına dönüştürebilmelidir. [M]
+- Yer Kontrol istasyonu, mikrofon testi devam ederken sesli komut kaydı başlatıldığında testi otomatik sonlandırmalı ve operatöre bildirim vermelidir. [S]
+- Yer Kontrol istasyonu, fiziksel mikrofon bulunmayan ortamlarda yapay ses verileri ile test edilebilmelidir. [S]
+- Yer Kontrol istasyonu, sesli komut butonunu yalnızca geçerli bir mikrofon algılandığında arayüzde göstermeli ve bağlı araç ya da konuşma modeli olmadığında pasif tutmalıdır. [M]
+- Yer Kontrol istasyonu, sesli komut kaydını klavye üzerinden basılı tutularak kullanılan ve değiştirilebilen bir kısayol tuşu ile başlatıp durdurabilmelidir. [M]
+- Yer Kontrol istasyonu, model dizinindeki konuşma tanıma modellerini otomatik algılamalı ve seçilen modele uygun motoru otomatik çalıştırmalıdır. [M]
+- Yer Kontrol istasyonu, konuşma tanıma modelini kayıt başladığında belleğe hazırlamalı ve boşta kaldığında bellekten otomatik kaldırabilmelidir. [S]
 
 
 <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;" />
@@ -118,20 +117,19 @@
 **Tanım:** Yer Kontrol İstasyonu, operatörün verdiği sesli komutu 16 kHz, 16-bit Mono PCM formatta geçici olarak kayıt edebilmelidir.
 
 **REQ-CORE-004** <br>
-**Tanım:** Yer Kontrol İstasyonu Ses Komut Yöneticisi (`VoiceCommandManager`), 500 milisaniyeden kısa olan sesli komut kayıtlarını konuşma tanıma motoruna göndermeden önce ayıklamalı ve operatöre "Voice Command is too short to recognize" uyarısı vermelidir.
-
+**Tanım:** Yer Kontrol İstasyonu, 500 milisaniyeden kısa olan sesli komut kayıtlarını sesten metine dönüştürme işlemine sokmamalı ve operatöre "Voice Command is too short to recognize" uyarısı vermelidir.
 
 **REQ-CORE-005** <br>
-**Tanım:** Yer Kontrol İstasyonu, ses kayıtlarına ve yakalanan ses verilerine modüler bir arayüz (Interface) üzerinden gerçek zamanlı gürültü filtreleme uygulayabilmelidir. Varsayılan filtreleme; alçak frekanslı mekanik ve rüzgar uğultularını bastıran yüksek geçiren filtre (High-Pass Biquad Filter) ile konuşma harici arka plan gürültülerini sönümleyen adaptif gürültü kapısı (Noise Gate) içermelidir ve yeni filtreleme algoritmalarının tak-çıkar entegrasyonunu desteklemelidir. Filtreleme operatör tarafından açılıp kapatılabilmeli ve seçilen bastırma seviyesine (Düşük, Orta, Yüksek) göre uygulanmalıdır.
+**Tanım:** Yer Kontrol İstasyonu, kaydedilen ses verilerine arka plan gürültüsünü azaltmak için gerçek zamanlı gürültü filtreleme uygulayabilmelidir.
 
 **REQ-CORE-006** <br>
-**Tanım:** Yer Kontrol İstasyonu, 500 milisaniyeden uzun olan ses kayıtlarını arka plan iş parçacığında (`QThread`) çalışan soyut konuşma tanıma arayüzü (`SpeechToTextInterface`) üzerinden tek seferde (batch) metine dönüştürebilmelidir.
+**Tanım:** Yer Kontrol İstasyonu, 500 milisaniyeden uzun olan ses kayıtlarını sesten metine dönüştürebilmelidir.
 
 **REQ-CORE-007** <br>
 **Tanım:** Yer Kontrol İstasyonu, başarısız sonuçlanan sesten metine dönüşümlerinde operatöre "Voice Command is Failed" uyarısı vermelidir.
 
 **REQ-CORE-008** <br>
-**Tanım:** Yer Kontrol İstasyonu, sesli komuttan elde edilen metin ve aracın anlık durum bilgisi (`VehicleStateSnapshot`) üzerinden soyut ayrıştırıcı arayüzü (`IntentParserInterface`) aracılığıyla komut veya sıralı komut dizisi (`Command Sequence` / `QList<MissionIntent>`) eşleşmesi yapmalıdır. Doğrudan atomik komutlar tekil olarak eşlenirken, yüksek seviyeli görev niyetleri aracın mevcut durumuna göre hazırlık adımlarını (ör. `ARM` -> `TAKEOFF`) içerecek şekilde sıralı komut dizisine genişletilebilmelidir.
+**Tanım:** Yer Kontrol İstasyonu, sesli komuttan elde edilen metin üzerinden aracın anlık durumunu dikkate alarak tekil komut veya sıralı komut dizisi eşleşmesi yapabilmelidir.
 
 **REQ-CORE-009** <br>
 **Tanım:** Yer Kontrol İstasyonu, başarısız metin-komut eşleşmesinde operatöre "Voice Command is Failed" uyarısını vermelidir.
@@ -155,10 +153,10 @@
 **Tanım:** Yer Kontrol İstasyonu, son koşula sahip olmayan komutların kontrol edilen araca iletilmesini başarılı olarak kabul etmelidir.
 
 **REQ-CORE-016** <br>
-**Tanım:** Yer Kontrol İstasyonu, son koşula sahip olan komutların otopilot tarafından kabul edilip hedef durum/uçuş moduna geçişini doğrulayan son koşul kontrolü 3000 milisaniyeyi aşarsa komutu başarısız kabul etmelidir.
+**Tanım:** Yer Kontrol İstasyonu, son koşula sahip olan komutların son koşul kontrolü 3000 milisaniyeyi aşarsa komutu başarısız kabul etmelidir.
 
 **REQ-CORE-017** <br>
-**Tanım:** Yer Kontrol İstasyonu, onaylanan metin-komut eşleşmesinde yer alan her bir komutun ön koşullarını, ilgili komut çalıştırılmadan hemen önce (önceki komutun son koşulu tamamlandıktan sonra adım-adım / just-in-time olarak) kontrol etmelidir.
+**Tanım:** Yer Kontrol İstasyonu, onaylanan metin-komut eşleşmesinde yer alan her bir komutun ön koşullarını, ilgili komut çalıştırılmadan hemen önce kontrol etmelidir.
 
 **REQ-CORE-018** <br>
 **Tanım:** Yer Kontrol İstasyonu, onaylanan metin-komut eşleşmesinde yer alan komutların ön koşullarının karşılanmaması durumunda operatöre "Pre-condition of the command is not satisfied" uyarısı vermelidir.
@@ -176,46 +174,64 @@
 **Tanım:** Yer Kontrol İstasyonu, komut veya komut dizisi başarılı olursa operatöre "Voice command applied" uyarısı vermelidir.
 
 **REQ-CORE-071** <br>
-**Tanım:** Yer Kontrol İstasyonu, Ayarlar arayüzü üzerinden işletim sisteminde algılanan mikrofonları listelemeli ve operatörün sesli komutlar için kullanılacak mikrofonu seçebilmesini sağlamalıdır.
+**Tanım:** Yer Kontrol İstasyonu, işletim sisteminde algılanan mikrofonları listelemeli ve operatörün sesli komutlar için kullanılacak mikrofonu seçebilmesini sağlamalıdır.
 
 **REQ-CORE-072** <br>
-**Tanım:** Yer Kontrol İstasyonu, Ayarlar arayüzü üzerinden gürültü bastırma filtresinin açılıp kapatılabilmesini (On/Off toggle) ve filtre açıkken bastırma seviyesinin (Düşük, Orta, Yüksek) seçilebilmesini sağlamalıdır.
+**Tanım:** Yer Kontrol İstasyonu, gürültü filtrelemenin açılıp kapatılabilmesini ve filtre açıkken filtreleme seviyesinin (Düşük, Orta, Yüksek) seçilebilmesini sağlamalıdır.
 
 **REQ-CORE-073** <br>
-**Tanım:** Yer Kontrol İstasyonu, canlı ses akışını (streaming) anlık olarak harici dinleyicilere/modüllere yayınlayabilmeli ve gerektiğinde durdurabilmelidir.
+**Tanım:** Yer Kontrol İstasyonu, canlı ses akışını anlık olarak dinleyicilere aktarabilmeli ve gerektiğinde durdurabilmelidir.
 
 **REQ-CORE-074** <br>
-**Tanım:** Yer Kontrol İstasyonu, sesli komut oturum kaydı (PTT) açık kaldığında belirlenen maksimum süre (varsayılan 15 saniye) dolduğunda kaydı otomatik olarak durdurmalı, operatöre zaman aşımı uyarısı vermeli ve bu sürenin Ayarlar arayüzü üzerinden (5, 10, 15, 20, 30 saniye) yapılandırılmasına izin vermelidir.
+**Tanım:** Yer Kontrol İstasyonu, sesli komut kaydı belirlenen maksimum süreyi (varsayılan 15 saniye) aştığında kaydı otomatik olarak durdurmalı, operatöre zaman aşımı uyarısı vermeli ve bu sürenin (5, 10, 15, 20, 30 saniye) yapılandırılmasına izin vermelidir.
 
 **REQ-CORE-075** <br>
-**Tanım:** Yer Kontrol İstasyonu, ses yakalama motoru seviyesinde bellek taşmasını önlemek amacıyla 60 saniyelik bir bellek güvenliği tavanı uygulamalı ve bu süre aşıldığında donanımsal ses kaydını otomatik olarak durdurmalıdır.
+**Tanım:** Yer Kontrol İstasyonu, bellek taşmasını önlemek amacıyla ses kaydı 60 saniyeye ulaştığında kaydı otomatik olarak sonlandırmalıdır.
 
 **REQ-CORE-076** <br>
-**Tanım:** Yer Kontrol İstasyonu, donanım mikrofonunun tercih edilen formatı veya örnekleme oranı farklı olsa dahi (ör. 44.1 kHz, 48 kHz, stereo), yakalanan tüm ses verilerini yakalama katmanında otomatik olarak 16 kHz, 16-bit Mono PCM formatına dönüştürmeli, gürültü filtreleme ve tüm tüketici modüllere standart kanonik formatta aktarmalıdır.
+**Tanım:** Yer Kontrol İstasyonu, mikrofonun donanım formatından bağımsız olarak yakalanan tüm ses verilerini otomatik olarak 16 kHz, 16-bit Mono PCM formatına dönüştürmelidir.
 
 **REQ-CORE-077** <br>
-**Tanım:** Yer Kontrol İstasyonu, canlı ses akışı (streaming / mikrofon testi) devam ederken sesli komut kaydı (Push-to-Talk) başlatıldığında, ses akışını öncelikli ses kaydı lehine otomatik olarak durdurmalı, operatöre akışın kesildiğine dair bilgilendirici uyarı bildirimi yayınlamalı ve sesli komut kaydını başlatmalıdır.
+**Tanım:** Yer Kontrol İstasyonu, mikrofon testi devam ederken sesli komut kaydı başlatıldığında testi otomatik olarak durdurmalı, operatöre uyarı vermeli ve sesli komut kaydını başlatmalıdır.
 
 **REQ-CORE-078** <br>
-**Tanım:** Yer Kontrol İstasyonu ses yakalama modülü, fiziksel ses kartı bulunmayan ortamlarda (ör. başsız CI test sunucuları) sentetik PCM veya WAV ses akışlarını girdi olarak kabul edebilen bir test arayüzü sağlamalıdır.
+**Tanım:** Yer Kontrol İstasyonu, fiziksel mikrofon bulunmayan ortamlarda yapay ses verilerini girdi olarak kabul edebilmelidir.
 
 **REQ-CORE-079** <br>
-**Tanım:** Yer Kontrol İstasyonu, Push-to-Talk (PTT) sesli komut butonunu yalnızca sistemde geçerli ve aktif bir mikrofon aygıtı (`AudioDeviceManager`) algılandığında arayüzde görünür kılmalıdır. Yer Kontrol İstasyonuna bağlı aktif bir İHA (drone) bulunmadığında (`activeVehicleAvailable == false`), PTT butonu ve sesli komut tetikleyicileri pasif (devre dışı/etkisiz) durumda tutulmalı ve ses kaydı başlatılmamalıdır.
+**Tanım:** Yer Kontrol İstasyonu, sesli komut butonunu yalnızca sistemde aktif bir mikrofon algılandığında arayüzde görünür kılmalı ve bağlı aktif bir araç bulunmadığında pasif tutmalıdır.
 
 **REQ-CORE-080** <br>
-**Tanım:** Yer Kontrol İstasyonu, Push-to-Talk (PTT) ses kaydının fiziksel bir klavye tuşuna (varsayılan: 'P' tuşu) basılı tutularak (press-and-hold) başlatılmasını ve tuş bırakıldığında durdurulmasını desteklemelidir. Fiziksel tuş tetikleyicisi de UI butonuyla aynı şekilde bağlı aktif bir İHA bulunmadığında pasif kalmalı ve ses kaydını tetiklememelidir. Bu kısayol tuşu Ayarlar arayüzü üzerinden operatör tarafından değiştirilebilmelidir.
+**Tanım:** Yer Kontrol İstasyonu, klavye üzerindeki değiştirilebilir bir kısayol tuşuna (varsayılan: 'P') basılı tutularak ses kaydının başlatılmasını ve tuş bırakıldığında durdurulmasını desteklemelidir.
 
 **REQ-CORE-081** <br>
-**Tanım:** Yer Kontrol İstasyonu, konuşma tanıma (STT) motorlarını soyut bir arayüz (`SpeechToTextInterface`) ve model odaklı fabrika (`SttEngineFactory`) üzerinden yönetmelidir. Operatör Ayarlar arayüzünden yalnızca konuşma dilini (`en` / `tr`) ve konuşma modelini seçmeli; seçilen modelin gerektirdiği çıkarım motoru (`WhisperEngine`, `OnnxEngine` vb.) kullanıcıdan soyutlanarak otomatik eşlenmelidir.
+**Tanım:** Operatör, konuşma tanıma dilini (İngilizce veya Türkçe) seçebilmelidir.
 
 **REQ-CORE-082** <br>
-**Tanım:** Yer Kontrol İstasyonu, STT model dosyalarını hem Linux hem Windows işletim sistemlerinde ve hem kurulu (Release) hem de derleme dizininden doğrudan çalıştırılan (Debug/IDE) ortamlarda çok kademeli yol çözümleyici (`SttModelResolver`: özel kullanıcı yolu -> `QGC_STT_MODEL_DIR` ortam değişkeni -> çalıştırılabilir dosya yanı -> kaynak/build ağacı `models/stt/` -> işletim sistemi uygulama veri dizini) ile otomatik olarak bulmalıdır.
+**Tanım:** Yer Kontrol İstasyonu, model dizininde bulunan konuşma tanıma modellerini otomatik olarak tarayarak operatörün seçimine sunmalıdır.
 
 **REQ-CORE-083** <br>
-**Tanım:** Yer Kontrol İstasyonu, STT modelini Push-to-Talk tuşuna basıldığı anda (`startRecording`) arka plan iş parçacığında otomatik olarak belleğe ön-yüklemeli (pre-warm), ardışık komutlarda gecikmesiz yanıt için bellekte hazır tutmalı ve yapılandırılabilir bir boşta kalma süresi (idle unload timeout) sonunda bellekten otomatik olarak boşaltabilmelidir.
+**Tanım:** Yer Kontrol İstasyonu, seçilen konuşma tanıma modeline uygun çalıştırma motorunu operatör müdahalesi gerektirmeden otomatik olarak belirlemelidir.
 
 **REQ-CORE-084** <br>
-**Tanım:** Yer Kontrol İstasyonu, STT çıkarımını varsayılan olarak çoklu iş parçacığı sınırlandırılmış CPU SIMD optimizasyonlarıyla çalıştırmalı ve Ayarlar üzerinden isteğe bağlı GPU hızlandırma (`useGpu`, başarısızlık durumunda otomatik CPU geri dönüşlü) seçeneği sunmalıdır.
+**Tanım:** Yer Kontrol İstasyonu, kullanılabilir herhangi bir konuşma tanıma modeli bulunamadığında sesli komut butonunu pasif duruma getirmelidir.
+
+**REQ-CORE-085** <br>
+**Tanım:** Yer Kontrol İstasyonu, kullanılabilir herhangi bir konuşma tanıma modeli bulunamadığında sesli komut tetiklenirse operatöre "Model for voice recognition is not found" uyarısı vermelidir.
+
+**REQ-CORE-086** <br>
+**Tanım:** Yer Kontrol İstasyonu, sesli komut tuşuna basıldığı anda konuşma tanıma modelini arka planda belleğe hazırlamalıdır.
+
+**REQ-CORE-087** <br>
+**Tanım:** Yer Kontrol İstasyonu, belirlenen boşta kalma süresi dolduğunda konuşma tanıma modelini bellekten otomatik olarak kaldırabilmelidir.
+
+**REQ-CORE-088** <br>
+**Tanım:** Operatör, konuşma tanıma modelinin bellekte tutulma süresini yapılandırabilmelidir.
+
+**REQ-CORE-089** <br>
+**Tanım:** Operatör, konuşma tanıma işlemi için donanım hızlandırma (GPU) kullanımını açıp kapatabilmelidir.
+
+**REQ-CORE-090** <br>
+**Tanım:** Yer Kontrol İstasyonu, donanım hızlandırma kullanılamadığında konuşma tanıma işlemini otomatik olarak işlemci (CPU) üzerinden sürdürmelidir.
 
 
 
