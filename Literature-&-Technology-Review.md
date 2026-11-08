@@ -56,11 +56,11 @@ The system has two parts, a voice/intent layer and a vehicle control layer, join
 ## 3.1 Literature Review
 
 ### 3.1.1 Swarm Architecture and Topology
-Swarm architecture defines how UAVs exchange telemetry and coordinate flight trajectories [1], [2]. The literature divides multi-UAV networks into centralized, leader-follower, and fully distributed configurations.
+A swarm's architecture sets how UAVs share telemetry and coordinate their flight paths [1], [2]. Multi-UAV networks generally fall into three layouts: centralized, leader-follower, and fully distributed.
 
 #### Centralized Systems
 
-Early swarm implementations relied on a central coordinator, typically a Ground Control Station (GCS) or a designated master aircraft acting as an airborne hub. The central node aggregates telemetry from all agents, computes global path trajectories, and dispatches waypoints to each vehicle. While centralized computation can solve for globally optimal routes, it introduces a single point of failure (SPOF) and saturates radio channels as fleet sizes grow [2], [3]. Packet drops, RF interference, or base-station outages can disrupt coordination across the entire fleet.
+Early swarms relied on one central coordinator, usually a Ground Control Station (GCS) or an airborne hub aircraft. That node gathers telemetry from the whole fleet to compute global paths and send waypoints to each drone. Centralized planning can find globally optimal routes, but it creates a single point of failure (SPOF) and crowds radio channels as the fleet grows [2], [3]. If the GCS goes offline, the entire swarm loses coordination.
 
 <p align="center">
   <img src="images/swarm_centralized.png" alt="Swarm Centralized Architecture" width="700" />
@@ -68,7 +68,7 @@ Early swarm implementations relied on a central coordinator, typically a Ground 
 
 #### Leader-Follower Systems
 
-To reduce dependence on ground infrastructure, many designs adopt a leader-follower hierarchy [4], [5], [6]. A designated leader tracks the primary flight path, while follower aircraft regulate velocity and heading to maintain target bearings and separation offsets [7]. This setup keeps local calculations lightweight on follower drones. However, coordination remains vulnerable to leader degradation: if the leader fails or loses link, followers must either hold position or execute leader-election routines to establish a replacement.
+To decrease problems of centralized system, leader-follower system came on to table. Many designs use a leader-follower hierarchy [4], [5], [6]. One designated leader follows the primary flight path while the other drones adjust their velocity and heading to keep target bearings and separation offsets [7]. That keeps local computation light for the followers, though the swarm still hinges on a single aircraft. If the leader fails or loses its link, the followers must either hold position or run a leader-election routine to pick a replacement.
 
 <p align="center">
   <img src="images/swarm_leader_member.png" alt="Swarm Leader-Follower Architecture" width="700" />
@@ -76,7 +76,7 @@ To reduce dependence on ground infrastructure, many designs adopt a leader-follo
 
 #### Fully Distributed & Consensus-Based Systems
 
-Recent research prioritizes peer-to-peer (P2P) mesh networks governed by consensus theory [2], [7]. Each aircraft computes its own trajectory using onboard sensor data and periodic state broadcasts from neighboring drones. Vehicles do not require complete fleet telemetry. When an agent disconnects or fails, neighboring nodes drop that node from their local interaction lists and continue mission execution [1], [7]. This topology eliminates single points of failure and tolerates intermittent packet loss.
+Recent work favors peer-to-peer mesh networks based on consensus theory [2], [7]. Each drone computes its own trajectory from onboard sensors and periodic state broadcasts from neighbors, without needing full telemetry from the rest of the fleet. When a drone disconnects or fails, its neighbors remove it from their local interaction lists and continue the mission [1], [7]. Removing central coordination eliminates single points of failure and lets the swarm tolerate packet loss.
 
 <p align="center">
   <img src="images/swarm_distributed.png" alt="Swarm Distributed Architecture" width="700" />
@@ -84,15 +84,15 @@ Recent research prioritizes peer-to-peer (P2P) mesh networks governed by consens
 
 ### 3.1.2 Distributed Task Allocation
 
-Task allocation distributes mission waypoints, search sectors, and formation slots across the fleet [1], [3]. In multi-UAV operations, this assignment partitions into spatial allocation and temporal scheduling:
+Task allocation assigns mission waypoints, search sectors, and formation slots across the fleet [1], [3]. In multi-UAV missions, it has two parts. One is spatial assignment and other one is temporal scheduling.
 
-1. **Spatial task allocation (slot and target assignment):** Assigns specific vehicles to spatial coordinates. During formation transitions or area surveillance, vehicles select target slots that minimize overall transit distance and prevent intersecting flight paths.
+Spatial allocation (slot and target assignment) pairs each drone with a specific target coordinate. When the swarm changes formation or surveys an area, drones choose slots that keep total travel distance low and prevent flight paths from crossing.
 
 <p align="center">
   <img src="images/swarm_slot_allocation.png" alt="Swarm Spatial Slot Allocation" width="700" />
 </p>
 
-2. **Temporal task allocation (timing and synchronization):** Synchronizes collective flight actions across the swarm. Because network transmissions exhibit variable latency, drones cannot initiate maneuvers immediately upon packet arrival without losing synchronization. Instead, temporal coordination introduces an execution barrier ($T_{sync} = T_{broadcast} + \Delta T$). Drones synchronize system clocks and execute simultaneous climbs or transitions at $T_{sync}$.
+Temporal allocation (timing and synchronization) coordinates when commands begin. Because network transmissions have variable latency, drones will drift out of step if each one starts to apply command the moment a packet arrives. Instead, they set a shared execution barrier ($T_{sync} = T_{broadcast} + \Delta T$), then start climbs or transitions together at $T_{sync}$.
 
 <p align="center">
   <img src="images/swarm_timing_allocation.png" alt="Swarm Temporal Takeoff Synchronization" width="700" />
@@ -100,23 +100,23 @@ Task allocation distributes mission waypoints, search sectors, and formation slo
 
 #### The Hungarian Algorithm (Centralized Benchmark)
 
-Centralized systems often model task assignment as bipartite matching, solved via the Hungarian algorithm [2]. The algorithm produces a one-to-one assignment that minimizes total flight distance or energy consumption. However, it requires a complete global cost matrix on a single node. Transmitting all drone states to a central computer introduces telemetry latency and retains a single point of failure [2], [8].
+Centralized setups often frame task assignment as a bipartite matching problem and solve it with the Hungarian algorithm [2]. This produces a one to one assignment that minimizes total flight distance or energy use, but it requires building a full global cost matrix on one computer. Sending every drone's state to that central node adds telemetry latency and keeps a single point of failure [2], [8].
 
 #### Gossip-Based Auctioning and Slot Matching
 
-Market-based auction algorithms allow UAVs to bid locally on tasks or formation coordinates based on remaining battery life and proximity [1]. Drones compute individual travel costs to available slots and broadcast bids over gossip protocols. While auction methods converge rapidly with minimal computational overhead, transmission delays can generate conflicting allocations that require consensus resolution [3].
+Market-based auction algorithms let UAVs bid locally on tasks or formation slots based on remaining battery life and proximity [1]. Each drone calculates its travel cost to available slots and broadcasts bids over gossip protocols. Auctions converge quickly at low compute cost, though transmission delays can still cause conflicting assignments that require consensus resolution [3].
 
 #### Consensus-Based Bundle Algorithm (CBBA)
 
-For missions involving complex multi-task assignments, the Consensus-Based Bundle Algorithm (CBBA) provides a decentralized allocation mechanism [1], [2]. CBBA iterates between two phases: an auction phase where each drone builds a local bundle of tasks ordered by score improvement, and a consensus phase where agents exchange bid lists with immediate neighbors to resolve assignment conflicts deterministically. This approach avoids duplicate assignments even over lossy or dynamic communication topologies.
+For multi task missions, the Consensus-Based Bundle Algorithm handles assignment without a central coordinator [1], [2]. It alternates between two phases: an auction phase, where each drone builds a local bundle of tasks ranked by score improvement, and a consensus phase, where immediate neighbors exchange bid lists to settle conflicts deterministically. CBBA avoids duplicate assignments even when communication links are lossy or the topology changes.
 
 ### 3.1.3 Swarm Formation Control
 
-Formation control regulates relative spatial geometries among multirotor UAVs during transit and hovering. Multi-UAV formation strategies broadly fall into three paradigms based on constraint formulations [1], [2]: rigid virtual structures, graph-based distributed networks, and loose cohesive swarming.
+Formation control keeps multirotor UAVs in desired relative positions while flying or hovering. Multi-UAV formation strategies generally take one of three forms based on how constraints are defined [1], [2]. These are rigid virtual structures, graph based distributed networks, and loose cohesive swarming.
 
 #### Virtual Structure Approaches
 
-The virtual structure method treats the swarm as a single rigid body traversing three-dimensional space [9], [10]. Drones track designated coordinates on this virtual frame as though physically coupled. Li and Liu [9] developed synchronized position controllers for virtual structure formations, minimizing cross-coupling errors between aircraft. Wen et al. [10] used rotating reference frames attached to a moving virtual leader to maintain asymptotic stability during complex 3D maneuvers. Tracking points tied directly to a rigid frame ensures high geometric fidelity. The main limitation is rigidity: if one vehicle encounters a local obstacle or severe gust, the entire virtual geometry must translate, rotate, or re-scale, increasing control effort in confined spaces.
+The virtual structure approach treats the swarm as a single rigid body moving through 3D space, with each drone tracking a fixed coordinate on that virtual frame as though physically coupled [9], [10]. Li and Liu [9] designed synchronized position controllers for these formations that minimize cross-coupling errors between aircraft. Wen et al. [10] attached rotating reference frames to a moving virtual leader to maintain asymptotic stability during complex 3D maneuvers. Tracking points on a rigid frame keeps the formation geometry accurate. That rigidity becomes a drawback in confined spaces. If one drone encounters a local obstacle or severe gust, the whole virtual frame must translate, rotate, or rescale, which increases control effort.
 
 <p align="center">
   <img src="images/swarm_virtual_formation.png" alt="Swarm Virtual Structure Formation" width="700" />
@@ -124,7 +124,7 @@ The virtual structure method treats the swarm as a single rigid body traversing 
 
 #### Graph-Based Approaches
 
-Graph-based methods replace global rigid frames with an interaction graph where nodes represent UAVs and edges represent communication or sensing links. These methods divide into structural formulations and dynamic consensus protocols:
+Graph-based methods replace rigid global frames with an interaction graph, where nodes are UAVs and edges are communication or sensing links. These methods split into structural formulations and dynamic consensus protocols.
 
 <p align="center">
   <img src="images/swarm_graph_formation.png" alt="Swarm Graph-Based Formation" width="700" />
@@ -132,17 +132,17 @@ Graph-based methods replace global rigid frames with an interaction graph where 
 
 ##### Structural and Constraint-Based Graphs
 
-Structural graph formulations treat network topology as a set of static distance constraints, avoiding iterative consensus cycles. In persistent formation control, the interaction topology is framed as a minimally weighted persistent graph [11], [12]. Each drone enforces edge weights as fixed inter-vehicle distances directly inside its local controller or Model Predictive Control (MPC) constraints. Solving these spatial constraints locally without multi-round consensus messages prevents network convergence delays and chattering on lossy links.
+Structural graph methods treat the network topology as static distance constraints, without iterative consensus rounds. Persistent formation control, for example, models the interaction topology as a minimally weighted persistent graph [11], [12]. Each drone enforces those edge weights directly inside its local controller or Model Predictive Control (MPC) constraints as fixed neighbor distances. Because it solves those constraints locally without multi-round consensus messages, the swarm avoids convergence delays and chattering on lossy links.
 
 ##### Consensus-Based Dynamic Graphs
 
-Consensus-based graph methods coordinate vehicles dynamically by exchanging position, velocity, and formation offsets over active communication links [5], [7], [13], [14]. Each vehicle runs a distributed feedback law that continuously reduces tracking errors relative to its neighbors.
+Consensus-based graph methods coordinate drones dynamically by sharing position, velocity, and formation offsets over active communication links [5], [7], [13], [14]. Each UAV runs a distributed feedback law that keeps reducing tracking error relative to its neighbors.
 
-Liu et al. [13] demonstrated that consensus protocols over fixed graphs guarantee stability and velocity convergence during formation changes. When packet drops or range limits cause time-varying topologies, Dong et al. [7], [14] proved that formation tracking remains stable as long as the communication graph stays connected over time. Han et al. [5] showed that directed containment graphs keep follower drones within the safe boundary spanned by moving leaders. Consensus allows individual drones to deform around obstacles and recover spacing without a central computer, though it requires enough bandwidth to converge within control loop deadlines.
+Liu et al. [13] showed that consensus protocols over fixed graphs guarantee stability and velocity convergence during formation changes. When packet drops or range limits cause time-varying topologies, Dong et al. [7], [14] proved that formation tracking remains stable as long as the communication graph stays connected over time. Han et al. [5] showed that directed containment graphs keep follower drones inside the safe boundary spanned by moving leaders. Consensus lets the formation deform around obstacles and recover spacing without a central computer, provided the network has enough bandwidth to converge within control loop deadlines.
 
 #### Loose Formation Approaches
 
-For operations where exact geometric slots are unnecessary (such as open-field transit, wide-area search, or loitering), swarms use loose formation control [6], [12]. Decentralized cohesive controllers keep inter-vehicle distances within a safe minimum and maximum range instead of fixed coordinate offsets. Bayezit and Fidan [12] implemented cohesive controllers using smooth switching functions and virtual target tracking, preserving group cohesion without constant high-frequency corrections. Hafez et al. [6] integrated Reynolds flocking rules (separation, cohesion, and alignment) into a predictive control framework, allowing multirotor swarms to deform around obstacles like a fluid. Loose formations lower actuator wear, save battery, and avoid slot-reassignment overhead when turbulence or obstacles disrupt the swarm.
+When exact geometric slots are not needed, such as during open-field transit, wide-area search, or loitering, swarms use loose formation control [6], [12]. Decentralized cohesive controllers keep distances between UAVs within a safe minimum and maximum range, with no fixed coordinate offsets. Bayezit and Fidan [12] implemented cohesive controllers with smooth switching functions and virtual target tracking to hold the group together without constant high-frequency adjustments. Hafez et al. [6] combined Reynolds flocking rules (separation, cohesion, and alignment) with predictive control so multirotor swarms can deform around obstacles. Loose formations lower actuator wear, save battery, and skip slot reassignment when turbulence or obstacles disrupt the swarm.
 
 <p align="center">
   <img src="images/swarm_loose_formation.png" alt="Swarm Loose Cohesive Formation" width="700" />
@@ -150,25 +150,25 @@ For operations where exact geometric slots are unnecessary (such as open-field t
 
 ### 3.1.4 Swarm Movement Controller Architectures
 
-Trajectory tracking for multirotor swarms generally relies on three control strategies [15]:
+Trajectory tracking in multirotor swarms generally uses one of three control strategies [15].
 
 #### Classical Cascaded Linear Tracking (PID and LQR)
 
-Cascaded PID and LQR architectures decouple translational tracking from attitude dynamics [15]. Although computationally light, they depend on near-hover assumptions and struggle with aerodynamic drag and inter-axis coupling during fast maneuvers. Because linear controllers do not enforce hard state and actuation boundaries, rapid setpoint changes risk actuator saturation and trajectory overshoots in close formations.
+Cascaded PID and LQR architectures separate translational tracking from attitude dynamics [15]. They are light to compute, but they rely on near-hover assumptions and handle aerodynamic drag and inter-axis coupling poorly during fast maneuvers. Since linear controllers do not enforce hard limits on states or actuators, rapid setpoint changes risk actuator saturation and trajectory overshoot in close formations.
 
 #### Nonlinear and Robust Controllers (SMC and Backstepping)
 
-Nonlinear schemes such as Sliding Mode Control (SMC) and backstepping directly account for 6-DOF airframe dynamics and reject wind disturbances [15], [16]. These approaches are reactive, can cause high-frequency actuator chattering, and provide no built-in way to enforce velocity, acceleration, or separation limits over a future horizon.
+Nonlinear schemes like Sliding Mode Control (SMC) and backstepping model 6-DOF airframe dynamics directly and reject wind disturbances [15], [16]. However, they are reactive, can cause high-frequency actuator chattering, and lack a built-in way to enforce velocity, acceleration, or separation limits over a future horizon.
 
 #### Distributed Model Predictive Control (DMPC)
 
-Distributed Model Predictive Control (DMPC) solves a constrained quadratic optimization problem over a receding horizon locally on each vehicle, avoiding central processing bottlenecks [6], [17]:
+Distributed Model Predictive Control (DMPC) avoids central processing bottlenecks by having each drone solve a constrained quadratic optimization problem locally over a receding horizon [6], [17]:
 
 ```math
 \min_{\mathbf{u}_i} \sum_{k=0}^{N_p} \left( \|\mathbf{x}_i(k) - \mathbf{x}_{ref,i}(k)\|_{\mathbf{Q}}^2 + \|\mathbf{u}_i(k)\|_{\mathbf{R}}^2 \right) \quad \text{s.t.} \quad \mathbf{x}_{min} \le \mathbf{x}_i \le \mathbf{x}_{max}, \quad \mathbf{u}_{min} \le \mathbf{u}_i \le \mathbf{u}_{max}
 ```
 
-By modeling physical airframe tilt lag as a first-order acceleration filter in the state model, DMPC accounts for motor and attitude inertia directly during prediction. This prevents overshoots and maintains safe separation between vehicles [15], [16].
+Adding physical airframe tilt lag as a first-order acceleration filter in the state model lets DMPC account for motor and attitude inertia during prediction, which prevents overshoot and maintains safe separation between vehicles [15], [16].
 
 
 ## 3.2 Technology Review & Architecture Rationale
@@ -178,13 +178,12 @@ By modeling physical airframe tilt lag as a first-order acceleration filter in t
 | Autopilot Firmware | ArduPilot, Betaflight | PX4 (Offboard Mode) | Connects directly to ROS 2 via uXRCE-DDS and accepts high-rate velocity and acceleration commands. |
 | Swarm Topology | Centralized GCS, Strict Leader-Follower, Leaderless Mesh | P2P Mesh + Dynamic Leader Election | No single point of failure. Each drone plans locally, while an elected leader handles joystick inputs and mode sync. |
 | Takeoff Sync | Immediate Launch, Master-Polled Launch | Shared Future Timestamp | Drones sync clocks via DDS and climb at the same timestamp with horizontal movement locked. |
-| Swarm Controller | PID/LQR, Sliding Mode (SMC), Full NMPC | Linear DMPC with 1st-Order Lag | Enforces speed, acceleration, and distance limits at low CPU cost while accounting for drone tilt delay. |
-| QP Solver | IPOPT, CasADi, qpOASES | OSQP + Eigen3 | Fast C++ solver with warm-start support; easily meets real-time ROS 2 control loop rates. |
+| Swarm Controller | PID/LQR, Sliding Mode (SMC), Full NMPC | Linear DMPC | Ensures high accuracy than PID-LQR, both computationaly and coding is easy to understand and not hard to implement like NMPC|
+| QP Solver | CasADi, qpOASES | OSQP + Eigen3 | Supports C++ and easy to implement in embedded devices |
 | Mode Switching | Separate Controller per Mode, Virtual Rigid Frame | Parametric Cost Weights | Switches between Hold, Formation, Cohesion, and Joystick modes at runtime just by changing cost weights. |
-| Middleware | Raw UDP, MAVLink Routing | ROS 2 (DDS) + uXRCE-DDS | Automatic peer discovery and fast local pub/sub; keeps QGC ground traffic separate from real-time flight control. |
-| Collision Avoidance | Potential Fields (APF), Velocity Obstacles, Intent Prediction | Gossip Trajectory Sharing | Drones share planned future steps over ROS 2 topics and treat neighbor paths as moving obstacles, avoiding local minima. |
-| Task Allocation | Centralized Hungarian, Basic Auctions | CBBA (Phase 2) | Assigns multi-drone tasks and search areas over lossy networks without conflicting bids or a central computer. |
-| Simulation | AirSim, Isaac Sim, Webots | Gazebo + PX4 SITL | Native ROS 2 and PX4 support; headless mode simulates multiple drones on one PC without heavy GPU load. |
+| Middleware | Raw UDP, MAVLink Routing | ROS 2 (DDS) and uXRCE-DDS | ROS both has Python and C++ implementation, uXRCE-DDS gives ability to reach directly PX4 uORB topic with ROS2 |
+| Collision Avoidance | Potential Fields (APF), Velocity Obstacles, Intent Prediction | Gossip Trajectory Sharing | Drones share planned future steps over ROS 2 topics |
+| Simulation | AirSim, Isaac Sim, Webots | Gazebo + PX4 SITL | Has native ROS 2 and PX4 support and also we can run headless mode for low GPU usage |
 
 ---
 
