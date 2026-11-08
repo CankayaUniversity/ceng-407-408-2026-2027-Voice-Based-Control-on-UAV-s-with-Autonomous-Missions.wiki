@@ -43,6 +43,11 @@
 - Sürü bir moda sahip olmalıdır ve üyelerin hepsi bu moda senkronlanmalıdır. [S]
 - Sürü Dronelar alt gruplara ayrılabilmelidir. [C]
 - Sürü Dronelar alan tarama yapabilmelidir. [C]
+- Sürü Dronelar, otopilotun iç döngüsüne MAVLink Offboard üzerinden hız ve ivme feed-forward sağlayan Dağıtık Model Öngörülü Kontrolcü (DMPC) ile yönlendirilmelidir. [M]
+- Sürü Dronelar, hesaplama yükünü azaltmak amacıyla öngörülen MPC yörünge adımlarını gossip tabanlı olarak paylaşmalı ve çarpışma önlemede harici kısıt olarak kullanmalıdır. [S]
+- Sürü Dronelar, multikopter eylemsizlik gecikmesini içeren birinci dereceden gecikme modeli ile modellenmelidir. [M]
+- Sürü kontrolcüsü, aktif sürü moduna göre maliyet fonksiyonunu parametrik olarak uyarlamalıdır. [S]
+- Sürü Dronelar, ilk aşamada tek bir sürü olarak aynı moda senkronize çalışmalı, ilerleyen aşamalarda alt sürülere ayrılarak bağımsız görev icra edebilmelidir. [S]
 - Yer Kontrol istasyonu, sürüleri harita üzerinde görüntüleyebilmelidir. [S]
 - Yer Kontrol istasyonu, sürü modunu değiştirebilmelidir. [S]
 - Yer Kontrol istasyonu, sürü formasyonunu değiştirebilmelidir. [S]
@@ -101,6 +106,16 @@
 - Kare
 - Yuvarlak
 - Yay
+
+### Desteklenen Sürü Modları
+- Hold (Konum Koruma) [M]
+- Takeoff (Kalkış) [M]
+- Formation (Geometrik Formasyon) [S]
+- Yakın Durma / Cohesion (Geometrik Kısıt Olmadan Yakınlık Koruma) [S]
+- Land (İniş) [M]
+- Joystick Control (Operatör Hız Vektörü ile Sürü Kontrolü) [M]
+- Mission - Path Planning (Yol Planı Takibi - Faz 2) [C]
+- Mission - Area Scan (Alan Tarama - Faz 2) [C]
 
 ## Gereksinimler
 
@@ -339,6 +354,36 @@
 
 **REQ-CORE-055** <br>
 **Tanım:** Yer Kontrol İstasyonu ile bağlantı kaybı algılandığında sürü üyeleri, bağlantı kaybı için önceden yapılandırılmış fail-safe davranışını uygulamalıdır.
+
+**REQ-CORE-091** <br>
+**Tanım:** Sürü kontrolcüsü, PX4 otopilotunun iç döngüsünü beslemek üzere MAVLink Offboard modu üzerinden 3 boyutlu hız setpoint'leri ve ivme feed-forward değerleri üretmelidir.
+
+**REQ-CORE-092** <br>
+**Tanım:** Sürü üyeleri, merkezi bir koordinatöre bağımlı olmadan bağımsız olarak çalışan Dağıtık Model Öngörülü Kontrolcü (DMPC) algoritması ile yönlendirilmelidir.
+
+**REQ-CORE-093** <br>
+**Tanım:** Sürü MPC durum uzayı modelinde ($A$ matrisi), multikopterin eylemsizlik ve yönelim dinamiklerinden kaynaklanan fiziksel ivmelenme gecikmesi birinci dereceden gecikme modeli ($A_{accel} < 1$) ile temsil edilmelidir.
+
+**REQ-CORE-094** <br>
+**Tanım:** Sürü üyeleri, her MPC optimizasyon adımında hesapladığı gelecek $N$ adıma ait öngörülen yörünge adımlarını komşu İHA'lar ile gossip/eşler arası (P2P) protokol üzerinden paylaşmalıdır.
+
+**REQ-CORE-095** <br>
+**Tanım:** Sürü üyeleri, komşu İHA'lardan gelen öngörülen yörünge adımlarını kendi yerel MPC optimizasyonunda harici kısıt olarak kullanarak karşılıklı niyet tahmini yapmadan çarpışmayı önlemelidir.
+
+**REQ-CORE-096** <br>
+**Tanım:** Sürü MPC maliyet fonksiyonu, aktif sürü moduna göre ağırlıkları parametrik olarak değişebilen modüler bir yapıya (hedef takibi, formasyon, yakınlık koruma, çarpışma önleme) sahip olmalıdır.
+
+**REQ-CORE-097** <br>
+**Tanım:** Sürü üyeleri, "Yakın Durma (Cohesion)" modunda katı bir geometrik slot veya formasyon kısıtı olmaksızın üyeler arası güvenli mesafe aralığında kalarak birlikte hareket edebilmelidir.
+
+**REQ-CORE-098** <br>
+**Tanım:** Sürü, "Joystick Control" modunda Yer Kontrol İstasyonu üzerinden iletilen 3 boyutlu hız vektörünü ortak yönelim girdisi olarak kabul ederek senkronize hareket etmelidir.
+
+**REQ-CORE-099** <br>
+**Tanım:** İlk operasyonel fazda (Faz 1) sistem tek bir sürü olarak çalışmalı ve tüm sürü üyeleri aynı anda tek bir aktif sürü modunu (Hold, Takeoff, Formation, Yakın Durma, Land, Joystick Control) icra etmelidir.
+
+**REQ-CORE-100** <br>
+**Tanım:** Sürü üyeleri, kalkış komutunu aldıklarında gelecekteki ortak bir zaman eşiğinde ($T_{sync}$) senkronize olarak yatay kaymayı kilitleyip eşzamanlı dikey tırmanış başlatmalı; hazır olmayan üyeler yerde kalarak arıza durumunu yayınlamalıdır.
 
 
 ### Hedef Takip
