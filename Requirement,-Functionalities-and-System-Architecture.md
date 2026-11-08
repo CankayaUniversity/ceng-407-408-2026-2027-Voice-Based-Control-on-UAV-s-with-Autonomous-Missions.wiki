@@ -34,6 +34,7 @@
 <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;" />
 
 ### Sürü
+- Sürü Dronelar, herhangi bir sürü lideri veya merkezi koordinatör olmaksızın tamamen dağıtık eşler arası (P2P) gossip mimarisinde çalışmalıdır. [M]
 - Sürü Dronelar birbiriyle çarpışmayı önlemelidir. [S]
 - Sürü Dronelar engeller ile çarpışmayı önlemelidir. [S]
 - Sürü Dronelar desteklenen formasyon tiplerini uygulayarak hareket edebilmelidir. [S]
@@ -257,25 +258,25 @@
 
 ### Sürü
 **REQ-CORE-023** <br>
-**Tanım:** Sürü, kendi içinde kendi sürü liderine karar vermelidir.
+**Tanım:** Sürü üyeleri, herhangi bir sürü lideri seçimine veya merkezi koordinatöre bağlı olmadan tamamen dağıtık eşler arası (P2P) ağ topolojisinde eşit düğümler olarak çalışmalıdır.
 
 **REQ-CORE-024** <br>
-**Tanım:** Sürü üyeleri, aynı anda yalnızca bir sürü liderini geçerli kabul etmelidir.
+**Tanım:** Sürü üyeleri, aktif üyelik listesini, durum bilgilerini ve mod geçişlerini komşu İHA'lar ile gossip protokolü üzerinden paylaşarak yerel komşuluk tablosunu güncel tutmalıdır.
 
 **REQ-CORE-025** <br>
-**Tanım:** Sürü lideri seçimi, aday üyelerin liderliğe uygunluğunu belirleyen *TBD* ölçütlerine göre gerçekleştirilmelidir.
+**Tanım:** Sürüye katılan veya durumu değişen bir üyenin bilgisi, gossip yayılımı üzerinden en fazla *TBD* süre içerisinde diğer tüm sürü üyelerine senkronlanmalıdır.
 
 **REQ-CORE-026** <br>
-**Tanım:** Sürü liderinin sürüden ayrılması, fail-safe durumuna geçmesi veya liderle haberleşmenin *TBD* süre boyunca kesilmesi durumunda sürü, lider seçimini yeniden başlatmalıdır.
+**Tanım:** Bir sürü üyesinin sürüden ayrılması, fail-safe durumuna geçmesi veya komşularıyla haberleşmesinin *TBD* süre boyunca kesilmesi durumunda diğer üyeler, ilgili aracı yerel komşu listesinden çıkarmalı ve lider seçimine gerek duymaksızın görev icrasına devam etmelidir.
 
 **REQ-CORE-027** <br>
-**Tanım:** Sürü, lider seçimini başlatıldığı andan itibaren en fazla *TBD* süre içerisinde tamamlamalıdır.
+**Tanım:** Komşuluk tablosu güncellendiğinde aktif sürü üyelik listesi en fazla *TBD* süre içerisinde tüm bağlı üyeler arasında senkronlanmalıdır.
 
 **REQ-CORE-028** <br>
-**Tanım:** Seçilen sürü liderinin kimliği, tüm sürü üyelerine iletilmeli ve üyelerin lider bilgisi en fazla *TBD* süre içerisinde senkronlanmalıdır.
+**Tanım:** Sürü içerisindeki mod, formasyon veya hız vektörü komutları, bir lider üzerinden yönlendirilmek yerine eşler arası (P2P) gossip yayılımı ile tüm üyelere en fazla *TBD* süre içerisinde ulaştırılmalıdır.
 
 **REQ-CORE-029** <br>
-**Tanım:** Sürü liderinin seçilememesi durumunda sürü üyeleri, önceden yapılandırılmış *TBD* güvenli durum davranışını uygulamalıdır.
+**Tanım:** Diğer tüm sürü üyeleriyle haberleşmesi *TBD* süre boyunca kesilen (ağdan izole kalan) bir sürü üyesi, önceden yapılandırılmış *TBD* güvenli durum davranışını uygulamalıdır.
 
 **REQ-CORE-030** <br>
 **Tanım:** Sürü üyeleri, birbirleriyle çarpışmayı önlemek amacıyla aralarında en az *TBD* güvenli ayırma mesafesini korumalıdır.
@@ -317,13 +318,13 @@
 **Tanım:** Yer Kontrol İstasyonu, operatörün seçilen sürünün üyelerini belirleyerek sürüyü iki veya daha fazla alt sürüye ayırabilmesini sağlamalıdır.
 
 **REQ-CORE-043** <br>
-**Tanım:** Ayrılma sonucunda oluşan her alt sürü, kendi liderini seçmeli ve bağımsız olarak yönetilebilmelidir.
+**Tanım:** Ayrılma sonucunda oluşan her alt sürü, lider seçimine ihtiyaç duymadan kendi içinde eşler arası (P2P) gossip protokolü ile senkronize olmalı ve bağımsız olarak yönetilebilmelidir.
 
 **REQ-CORE-044** <br>
 **Tanım:** Yer Kontrol İstasyonu, operatörün seçilen iki veya daha fazla sürüyü tek bir sürü altında birleştirebilmesini sağlamalıdır.
 
 **REQ-CORE-045** <br>
-**Tanım:** Birleştirme sonucunda oluşan sürü, lider seçimi kurallarına uygun olarak tek bir sürü lideri belirlemelidir.
+**Tanım:** Birleştirme sonucunda oluşan sürü, tüm üyelerin üyelik tablosunu ve aktif sürü modunu eşler arası (P2P) gossip protokolü üzerinden senkronize ederek tek bir sürü olarak hareket etmelidir.
 
 **REQ-CORE-046** <br>
 **Tanım:** Yer Kontrol İstasyonu, operatörün harita üzerinde bir tarama alanı tanımlayabilmesini ve bu alanı seçilen sürüye görev olarak atayabilmesini sağlamalıdır.
@@ -338,7 +339,7 @@
 **Tanım:** Yer Kontrol İstasyonu, sürüleri ve bu sürülere ait üyelerin konumlarını harita üzerinde, sürü aidiyetleri ayırt edilebilir şekilde görüntülemelidir.
 
 **REQ-CORE-050** <br>
-**Tanım:** Yer Kontrol İstasyonu, seçilen sürünün liderini, üyelerini, aktif modunu, formasyonunu ve görev durumunu operatöre gösterebilmelidir.
+**Tanım:** Yer Kontrol İstasyonu, seçilen sürünün üyelerini, aktif modunu, formasyonunu ve görev durumunu operatöre gösterebilmelidir.
 
 **REQ-CORE-051** <br>
 **Tanım:** Yer Kontrol İstasyonu, seçilen sürü üyelerinin konum, irtifa, hız, batarya ve haberleşme durumu verilerini en fazla *TBD* güncelleme aralığıyla görüntüleyebilmelidir.

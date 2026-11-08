@@ -185,7 +185,7 @@ Adding physical airframe tilt lag as a first-order acceleration filter in the st
 | Component | Evaluated Alternatives | Selected Technology | Rationale |
 | :--- | :--- | :--- | :--- |
 | Autopilot Firmware | ArduPilot, Betaflight | PX4 (Offboard Mode) | Connects directly to ROS 2 via uXRCE-DDS and accepts high-rate velocity and acceleration commands. |
-| Swarm Topology | Centralized GCS, Strict Leader-Follower, Leaderless Mesh | P2P Mesh + Dynamic Leader Election | No single point of failure. Each drone plans locally, while an elected leader handles joystick inputs and mode sync. |
+| Swarm Topology | Centralized GCS, Leader-Follower, Dynamic Leader Election | Leaderless peer to peer mesh | No single point of failure or leader bottleneck. Every drone plans locally and syncs modes and trajectories peer-to-peer. |
 | Takeoff Sync | Immediate Launch, Master-Polled Launch | Shared Future Timestamp | Drones sync clocks via DDS and climb at the same timestamp with horizontal movement locked. |
 | Swarm Controller | PID/LQR, Sliding Mode (SMC), Full NMPC | Linear DMPC | Ensures high accuracy than PID-LQR, both computationaly and coding is easy to understand and not hard to implement like NMPC|
 | QP Solver | CasADi, qpOASES | OSQP + Eigen3 | Supports C++ and easy to implement in embedded devices |
