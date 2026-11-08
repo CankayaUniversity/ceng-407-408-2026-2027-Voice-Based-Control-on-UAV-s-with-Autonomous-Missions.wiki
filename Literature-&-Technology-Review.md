@@ -35,7 +35,18 @@ Whisper provides model sizes spanning from `tiny` to `large`. While larger check
 #### Fine-Tuning for UAV Command Sets
 Fine-tuning adapts generic pre-trained weights to constrained aeronautical vocabularies (e.g., "takeoff", "land", "hold", "rtl"). Parameter-Efficient Fine-Tuning (PEFT) methods like Low-Rank Adaptation (LoRA) minimize fine-tuning compute requirements while reducing Word Error Rate (WER) on mission-critical keywords.
 
-## 2.2 Technology Review
+## 2.2 Cascaded and End to End Understanding
+Spoken language understanding (SLU) extracts a semantic frame from a spoken request and is a core part of task oriented dialogue systems.
+Three architectures appear across the studies reviewed here:
+| Architecture | How it works | Reported strength | Reported weakness |
+| --- | --- | --- | --- |
+| Cascade | Speech is transcribed, then text is classified and slots are filled | Each module can be improved on its own ([Henry et al., 2026](https://arxiv.org/abs/2606.24910)) | Transcription errors carry into the understanding step ([Bastianelli et al., 2020](https://arxiv.org/abs/2011.13205)) |
+| End-to-end | One model maps audio directly to intent | Joint modelling; much lower latency in a drone study ([Henry et al., 2026](https://arxiv.org/abs/2606.24910)) | Needs paired audio and intent data ([Lugosch et al., 2019](https://arxiv.org/abs/1904.03670)) |
+| Transcript plus LLM | A language model reads the transcript, or alternatives, via a prompt | Few examples needed; new functions are easy to add ([Simões et al., 2024](https://arxiv.org/abs/2407.08658)) | Weaker slot filling and sensitivity to ASR errors ([He and Garner, 2023](https://arxiv.org/abs/2305.13512)) |
+
+Our system sits in the third row. 
+
+## 2.4 Technology Review
 The system has two parts, a voice/intent layer and a vehicle control layer, joined by a confirmed and validated command.
 | Component | Role |
 | --- | --- |
@@ -46,8 +57,6 @@ The system has two parts, a voice/intent layer and a vehicle control layer, join
 | Voice module | Speech-to-text, LLM intent extraction, schema mapping, operator confirmation |
 
 **Data flow:** microphone → speech-to-text → local LLM (intent and parameters) → structured command → operator confirmation → PX4 offboard topics → Gazebo.
-
-## 2.3 Decisions & Architecture Rationale
 
 ---
 
