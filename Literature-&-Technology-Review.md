@@ -63,7 +63,7 @@ A swarm's architecture sets how UAVs share telemetry and coordinate their flight
 Early swarms relied on one central coordinator, usually a Ground Control Station (GCS) or an airborne hub aircraft. That node gathers telemetry from the whole fleet to compute global paths and send waypoints to each drone. Centralized planning can find globally optimal routes, but it creates a single point of failure (SPOF) and crowds radio channels as the fleet grows [2], [3]. If the GCS goes offline, the entire swarm loses coordination.
 
 <p align="center">
-  <img src="images/swarm_centralized.png" alt="Swarm Centralized Architecture" width="700" />
+  <img src="images/swarm_centralized.png" alt="Swarm Centralized Architecture" width="900" />
 </p>
 
 #### Leader-Follower Systems
