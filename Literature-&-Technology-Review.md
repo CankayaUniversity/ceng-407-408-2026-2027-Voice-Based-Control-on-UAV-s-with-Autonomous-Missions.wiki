@@ -41,8 +41,6 @@ The system has two parts, a voice/intent layer and a vehicle control layer, join
 | --- | --- |
 | Gazebo | Physics and world simulation |
 | PX4 SITL | Flight controller software running per vehicle |
-| Micro XRCE-DDS Agent | Bridges PX4 uORB topics and ROS 2 (DDS) |
-| ROS 2 | Middleware |
 | Qwen3 1.7B | extracting actions and parameters |
 | QGroundControl | Ground station; provides the GCS heartbeat PX4 expects before arming |
 | Voice module | Speech-to-text, LLM intent extraction, schema mapping, operator confirmation |
