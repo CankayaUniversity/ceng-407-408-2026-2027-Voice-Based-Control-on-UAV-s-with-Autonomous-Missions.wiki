@@ -36,6 +36,18 @@ Whisper provides model sizes spanning from `tiny` to `large`. While larger check
 Fine-tuning adapts generic pre-trained weights to constrained aeronautical vocabularies (e.g., "takeoff", "land", "hold", "rtl"). Parameter-Efficient Fine-Tuning (PEFT) methods like Low-Rank Adaptation (LoRA) minimize fine-tuning compute requirements while reducing Word Error Rate (WER) on mission-critical keywords.
 
 ## 2.2 Technology Review
+The system has two parts, a voice/intent layer and a vehicle control layer, joined by a confirmed and validated command.
+| Component | Role |
+| --- | --- |
+| Gazebo | Physics and world simulation |
+| PX4 SITL | Flight controller software running per vehicle |
+| Micro XRCE-DDS Agent | Bridges PX4 uORB topics and ROS 2 (DDS) |
+| ROS 2 | Middleware |
+| Qwen3 1.7B | extracting actions and parameters |
+| QGroundControl | Ground station; provides the GCS heartbeat PX4 expects before arming |
+| Voice module | Speech-to-text, LLM intent extraction, schema mapping, operator confirmation |
+
+**Data flow:** microphone → speech-to-text → local LLM (intent and parameters) → structured command → operator confirmation → PX4 offboard topics → Gazebo.
 
 ## 2.3 Decisions & Architecture Rationale
 
