@@ -16,24 +16,27 @@ In our project we want to develop a voice based control application for UAVs tha
 
 ## 2.1 Literature Review
 
-### 2.1.1 Speech Recognition (SR / STT)
-Speech Recognition (SR) is the task of converting spoken audio into written text, also designated as Speech-to-Text (STT).
-
-#### Classical Methods
-Early SR systems were built from several separate parts. Hidden Markov Models (HMM) were used to match audio features (such as MFCCs) to speech sounds. A pronunciation dictionary and an n-gram language model were then used to form words and sentences. Each part had to be engineered and tuned by hand. Such systems struggle with words that are not present in their fixed phonetic dictionary.
-
-#### End-to-End Deep Learning
-Modern SR models learn directly from acoustic spectrograms to textual tokens via a single unified neural network (e.g., Connectionist Temporal Classification - CTC, Conformer, and Transformer architectures). Self-supervised models like wav2vec 2.0 first learn generalized acoustic representations from raw unlabeled audio and then require only small labeled target sets, enabling high recognition accuracy even when domain-specific labeled data is scarce.
-
-#### Pre-trained Models: Whisper
-One of the most prominent open-source general-purpose speech recognition models is Whisper (OpenAI). Trained on over 680,000 hours of multilingual, weakly supervised web audio, it exhibits high resilience against regional accents, background acoustic noise, and conversational disfluencies out of the box.
-
-Whisper provides model sizes spanning from `tiny` to `large`. While larger checkpoints yield superior accuracy at the expense of computational latency and VRAM footprint, smaller quantized checkpoints can execute on commodity edge CPUs. Open-source ports such as `whisper.cpp` reimplement the inference runtime in pure C/C++ without GPU or Python dependencies, making it suitable for offline ground control station deployment.
-
-*Failure Mode Awareness:* Whisper's autoregressive decoder tends to hallucinate text during prolonged audio silence or static motor noise. Consequently, raw ASR transcripts must never be dispatched directly to flight controllers without secondary deterministic validation and operator gating.
-
-#### Fine-Tuning for UAV Command Sets
-Fine-tuning adapts generic pre-trained weights to constrained aeronautical vocabularies (e.g., "takeoff", "land", "hold", "rtl"). Parameter-Efficient Fine-Tuning (PEFT) methods like Low-Rank Adaptation (LoRA) minimize fine-tuning compute requirements while reducing Word Error Rate (WER) on mission-critical keywords.
+Speech Recognition (SR) is the task of converting spoken audio into written text. It is also called speech to text (STT). 
+ 
+#### 2.1.1 Classical Methods
+ 
+Early SR systems were built from several separate parts. Hidden Markov Models (HMM) were used to match audio features to speech sounds. A pronunciation dictionary and a language model were then used to form words and sentences. Each part had to be prepared by hand. Such systems struggle with words that are not in their dictionary.
+ 
+#### 2.1.2 End to End Deep Learning
+ 
+Modern SR models learn directly from audio with a single neural network. Transformer based models improved accuracy further. Self-supervised models like wav2vec 2.0 first learn from audio without transcripts and then need only a small labeled set. This makes SR possible even when labeled data is limited.
+ 
+#### 2.1.3 Pre-trained Models: Whisper
+ 
+Techniques above are used to build ready models that anyone can download. One of the best known is Whisper released by OpenAI as open source. It was trained on a very large amount of audio collected from the internet. Because of this it handles accents and background noise quite well and works without extra training. It takes an audio clip and gives back the spoken words as text.
+ 
+Whisper comes in five sizes from tiny to large. Bigger models are more accurate but slower and need more memory. Smaller ones can run on a normal laptop. There are also lighter versions like whisper.cpp that are written in C++ and run on CPU without a GPU. This is useful for a ground control station that must work offline.
+ 
+One limit must be kept in mind. Whisper always tries to write some text. For silence or noise it can sometimes produce words that nobody said. Because of this the output should never be trusted blindly in a flight control system. A command matching step after SR is needed.
+ 
+#### 2.1.1.4 Fine Tuning for Small Domains
+ 
+Fine tuning means training a ready model a little more on data of our own domain. For UAV control this data would be short recorded commands like "takeoff" and "land". It can help the model with short domain words that it may confuse. Methods like LoRA make this cheaper by training only a small part of the model.
 
 ## 2.2 Cascaded and End to End Understanding
 Spoken language understanding (SLU) extracts a semantic frame from a spoken request and is a core part of task oriented dialogue systems.
