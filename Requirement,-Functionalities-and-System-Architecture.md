@@ -112,7 +112,7 @@
 - Hold (Konum Koruma) [M]
 - Takeoff (Kalkış) [M]
 - Formation (Geometrik Formasyon) [S]
-- Yakın Durma / Cohesion (Geometrik Kısıt Olmadan Yakınlık Koruma) [S]
+- Cohesion (Geometrik Kısıt Olmadan Yakınlık Koruma) [S]
 - Land (İniş) [M]
 - Joystick Control (Operatör Hız Vektörü ile Sürü Kontrolü) [M]
 - Mission - Path Planning (Yol Planı Takibi - Faz 2) [C]
@@ -375,13 +375,13 @@
 **Tanım:** Sürü MPC maliyet fonksiyonu, aktif sürü moduna göre ağırlıkları parametrik olarak değişebilen modüler bir yapıya (hedef takibi, formasyon, yakınlık koruma, çarpışma önleme) sahip olmalıdır.
 
 **REQ-CORE-097** <br>
-**Tanım:** Sürü üyeleri, "Yakın Durma (Cohesion)" modunda katı bir geometrik slot veya formasyon kısıtı olmaksızın üyeler arası güvenli mesafe aralığında kalarak birlikte hareket edebilmelidir.
+**Tanım:** Sürü üyeleri, "Cohesion" modunda katı bir geometrik slot veya formasyon kısıtı olmaksızın üyeler arası güvenli mesafe aralığında kalarak birlikte hareket edebilmelidir.
 
 **REQ-CORE-098** <br>
 **Tanım:** Sürü, "Joystick Control" modunda Yer Kontrol İstasyonu üzerinden iletilen 3 boyutlu hız vektörünü ortak yönelim girdisi olarak kabul ederek senkronize hareket etmelidir.
 
 **REQ-CORE-099** <br>
-**Tanım:** İlk operasyonel fazda (Faz 1) sistem tek bir sürü olarak çalışmalı ve tüm sürü üyeleri aynı anda tek bir aktif sürü modunu (Hold, Takeoff, Formation, Yakın Durma, Land, Joystick Control) icra etmelidir.
+**Tanım:** İlk operasyonel fazda (Faz 1) sistem tek bir sürü olarak çalışmalı ve tüm sürü üyeleri aynı anda tek bir aktif sürü modunu (Hold, Takeoff, Formation, Cohesion, Land, Joystick Control) icra etmelidir.
 
 **REQ-CORE-100** <br>
 **Tanım:** Sürü üyeleri, kalkış komutunu aldıklarında gelecekteki ortak bir zaman eşiğinde ($T_{sync}$) senkronize olarak yatay kaymayı kilitleyip eşzamanlı dikey tırmanış başlatmalı; hazır olmayan üyeler yerde kalarak arıza durumunu yayınlamalıdır.
