@@ -210,6 +210,12 @@ Adding physical airframe tilt lag as a first-order acceleration filter in the st
 
 # 4. References
 
+[1] D. R. Reddy, “Speech recognition by machine: A review,” Proceedings of the IEEE, c. 64, sayı 4, ss. 501–531, 1976.
+
+[2] A. Baevski, H. Zhou, A. Mohamed ve M. Auli, “wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations,” 2020, arXiv:2006.11477.
+
+
+
 [1] Y. Zhou, B. Rao, and W. Wang, "UAV swarm intelligence: Recent advances and future trends," *IEEE Access*, vol. 8, pp. 183856–183878, 2020, doi: 10.1109/ACCESS.2020.3028865.
 
 [2] Y. Alqudsi and M. Makaraci, "UAV swarms: research, challenges, and future directions," *Journal of Engineering and Applied Science*, vol. 72, no. 1, Art. no. 12, 2025, doi: 10.1186/s44147-025-00582-3.
