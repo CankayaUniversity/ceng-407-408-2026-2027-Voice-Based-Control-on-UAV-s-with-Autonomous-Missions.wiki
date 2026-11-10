@@ -11,20 +11,29 @@ When we look at recent technologies we see that unmanned aerial vehicles (UAV) a
 In our project we want to develop a voice based control application for UAVs that fly autonomous missions. Operator speaks to the ground control station (GCS) and the system converts the speech to text and matches it to supported flight commands. However most of the existing systems send a recognized command to the vehicle with little checking. Noise from wind and other external effects can alter recognized words. A wrongly recognized word may become a wrong flight command. This study proposes a voice command module that works offline, supports command batching, and enforces modal operator approval before any command reaches the vehicles. Furthermore, it integrates a distributed Model Predictive Control (DMPC) swarm layer to coordinate multi-UAV autonomous behaviors safely. All methodologies and technologies we evaluate are detailed below.
 
 ---
-
 # 2. Voice Based Intent Recognition System
 
 ## 2.1 Literature Review
 
-Speech Recognition (SR) is the task of converting spoken audio into written text. It is also called speech to text (STT). 
- 
+Automatic Speech Recognition is a process that converts speech to text. ASR converts the operator’s speech to text that can be interpreted as a command in later stages.
+
 #### 2.1.1 Classical Methods
  
-Early SR systems were built from several separate parts. Hidden Markov Models (HMM) were used to match audio features to speech sounds. A pronunciation dictionary and a language model were then used to form words and sentences. Each part had to be prepared by hand. Such systems struggle with words that are not in their dictionary.
- 
+Early classical speech recognition systems utilized various information sources, including acoustic, phonetic, lexical, syntactic, and semantic information. These sources were used to generate and evaluate possible interpretations of speech inputs. Reddy (1976) examined these roles and explained how they work together to support speech performance or the proliferation of errors. The study also addressed listed systems for specific task domains with limited vocabulary [1]. When evaluating UAV voice commands, vocabulary variety and vocabulary are of significant importance. Therefore, special attention may need to be paid to UAV-specific command requirements when preparing reading resources.[1]
+
 #### 2.1.2 End to End Deep Learning
  
-Modern SR models learn directly from audio with a single neural network. Transformer based models improved accuracy further. Self-supervised models like wav2vec 2.0 first learn from audio without transcripts and then need only a small labeled set. This makes SR possible even when labeled data is limited.
+In deep learning-based speech recognition approaches, the neural network learns speech features and the relationships between them. In the wav2vec 2.0 model of Baevski et al. the raw audio is first fed into a convolutional neural network which converts it into speech representations. The Transformer then learns the relationships between these representations across the sequence via a self-attention mechanism [2].
+
+Self supervised learning allows speech representations to be learned from untranscribed audio recordings. wav2vec 2.0 works by masking out certain portions of the speech representations during the pre-training phase and then having the model try to reconstruct the correct representations for those masked portions. The model is then fine-tuned for the speech recognition task using transcribed audio and the CTC loss function [2].
+
+In the study, the large model (pre-trained on ~53k hours of unlabeled audio) was fine-tuned on just 10 minutes of transcribed audio. When assessed using an external Transformer language model the WERs were 4.8% and 8.2% on the LibriSpeech test-clean and test-other sets respectively. This shows that pre-training on a large amount of unlabeled audio can be very useful for speech recognition when you have very little labeled data [2].
+
+
+<p align="center">
+  <img width="600" height="400" alt="Screenshot 2026-11-10 at 21 34 40" src="https://github.com/user-attachments/assets/cc98da3a-ecdf-40b6-9d5d-c38c9ec9c30d" />
+</p>
+
  
 #### 2.1.3 Pre-trained Models: Whisper
  
