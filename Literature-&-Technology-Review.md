@@ -29,11 +29,9 @@ Self supervised learning allows speech representations to be learned from untran
 
 In the study, the large model (pre-trained on ~53k hours of unlabeled audio) was fine-tuned on just 10 minutes of transcribed audio. When assessed using an external Transformer language model the WERs were 4.8% and 8.2% on the LibriSpeech test-clean and test-other sets respectively. This shows that pre-training on a large amount of unlabeled audio can be very useful for speech recognition when you have very little labeled data [2].
 
-
 <p align="center">
-  <img width="600" height="400" alt="Screenshot 2026-11-10 at 21 34 40" src="https://github.com/user-attachments/assets/cc98da3a-ecdf-40b6-9d5d-c38c9ec9c30d" />
+  <img src="https://github.com/user-attachments/assets/cc98da3a-ecdf-40b6-9d5d-c38c9ec9c30d" alt="Voice Wac2Vec" width="700" />
 </p>
-
  
 #### 2.1.3 Pre-trained Models: Whisper
  
