@@ -2,13 +2,24 @@
 
 ### Abstract
  
-This project is a voice based control application for unmanned aerial vehicles (UAV) that fly autonomous missions. Operator speaks to the ground control station and application sends commands to vehicles. Several commands can be given in one sentence. Operator sees the understood command on screen and approves it before the vehicles move. In this way the operator controls the UAVs without using hands and stays in charge at every step. This page reviews the literature and technologies behind both the voice command interface and the distributed autonomous swarm flight control systems.
+This project mainly aims to implement and research application of voice based control on unmanned aerial vehicles (UAVs). Beside in main goal, the project aims to research autonomous applications of UAVs (like swarm UAVs) and a control interface for autonomous missions and voice control. Below this page, used methods and algorithms in the both academic and professionally fields are reviewed and represented. 
 
 # 1. Introduction
- 
-When we look at recent technologies we see that unmanned aerial vehicles (UAV) are used in many different sectors. They help us in search and rescue and agriculture and surveillance and many other tasks of our daily lives. As missions get more autonomous and several vehicles fly together at same time operator has to watch more and less time to react. Because of this the way an operator talks to the vehicles becomes as important as the vehicles themselves. Speech is one of the most natural ways of communication. Speech Recognition (SR) is the technology that turns spoken sentences into text and it has become an important topic at human drone interaction recently. Advances in deep learning such as self supervised models and large weakly supervised models have made SR more robust against noise and accents. Language models are also used between the recognizer and the autopilot to understand natural commands.
- 
-In our project we want to develop a voice based control application for UAVs that fly autonomous missions. Operator speaks to the ground control station (GCS) and the system converts the speech to text and matches it to supported flight commands. However most of the existing systems send a recognized command to the vehicle with little checking. Noise from wind and other external effects can alter recognized words. A wrongly recognized word may become a wrong flight command. This study proposes a voice command module that works offline, supports command batching, and enforces modal operator approval before any command reaches the vehicles. Furthermore, it integrates a distributed Model Predictive Control (DMPC) swarm layer to coordinate multi-UAV autonomous behaviors safely. All methodologies and technologies we evaluate are detailed below.
+In recent development and research about unmanned aerial vehicles (UAVs) allows to use UAVs become more popular and usable in many different fields like search & rescue, agriculture, surveillance and many other tasks of our daily lives. In today, a normal human that are not expertized on UAVs, can buy basic UAV from common electronic shop and fly it. However, UAV technology is developing rapidly. This speed of development adds more feature day by day. More feature means more metrics to look, more options to select and etc. This causes more cognitive load on operator. With this expansion, only graphical interface to controlling UAVs will be not enough because of the cognitive load on operator. Our projects aims to solve this problem with adding one more interface to control. This interface is the one of the most used interface for every human. The our Voice.
+
+Graphical interfaces uses buttons, texts, symbols, bulletboxes and maps to interact with operator. Buttons and other things are directly connected with some function or value. When operator controls by their voice, the system don't have any connection with the some function or value. The system need to transcribe the voice, determine the intent of operator and create a link for some function or value. In Section 2, we are investigated previous and related works in academic and professional field for determining our methodology to solve these requirements and our methodology.
+
+<p align="center">
+  <img src="images/mission_planner.png" alt="Mission Planner" width="700" />
+</p>
+
+The project also focuses on autonomous features to utilize voice controlling. As we said before, in recent developments allows too much thing. However, still there is some limitations on hardware technology like limited flying time on multicopters. This time limitation occurs problem on accomplishing tasks. One multicopter cannot scan desired area with its flying time limitation. Our projects aims to solve this problem with using more than one multicopter on one mission with collaborative purposes.
+
+While controlling single UAV, main engineering focus is flying it. However, when using multi UAVs (Swarm) other focuses appears like mode synchronizations between UAV members, formation movements of swarm, collision avoidance between members and obstacles avoidance between members and obstacles and etc. To satify these, the system needs to have swarm movement controller, mode synchronity method and formation controller. In Section 3, we are investigated previos and related works in academic and professional field for determining our methodology to solve these requirements and our methodology.
+
+<p align="center">
+  <img src="images/swarm_image.png" alt="Swarm Image" width="700" />
+</p>
 
 ---
 # 2. Voice Based Intent Recognition System
@@ -211,8 +222,6 @@ Adding physical airframe tilt lag as a first-order acceleration filter in the st
 [1] D. R. Reddy, “Speech recognition by machine: A review,” Proceedings of the IEEE, c. 64, sayı 4, ss. 501–531, 1976.
 
 [2] A. Baevski, H. Zhou, A. Mohamed ve M. Auli, “wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations,” 2020, arXiv:2006.11477.
-
-
 
 [1] Y. Zhou, B. Rao, and W. Wang, "UAV swarm intelligence: Recent advances and future trends," *IEEE Access*, vol. 8, pp. 183856–183878, 2020, doi: 10.1109/ACCESS.2020.3028865.
 
