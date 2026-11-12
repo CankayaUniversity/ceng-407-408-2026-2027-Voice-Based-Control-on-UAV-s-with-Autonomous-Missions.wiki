@@ -86,11 +86,11 @@ The system has two parts, a voice/intent layer and a vehicle control layer, join
 ## 3.1 Literature Review
 
 ### 3.1.1 Swarm Architecture and Topology
-A swarm's architecture sets how UAVs share telemetry and coordinate their flight paths [1], [2]. Multi-UAV networks generally fall into three layouts: centralized, leader-follower, and fully distributed.
+A swarm's architecture sets how UAVs share telemetry and coordinate their flight paths [1], [2]. Swarm UAV architectures mainly divided into three parts and these are centralized systems, semi-centralized (Leader-Follower) systems and decentralized systems.
 
 #### Centralized Systems
 
-Early swarms relied on one central coordinator, usually a Ground Control Station (GCS) or an airborne hub aircraft. That node gathers telemetry from the whole fleet to compute global paths and send waypoints to each drone. Centralized planning can find globally optimal routes, but it creates a single point of failure (SPOF) and crowds radio channels as the fleet grows [2], [3]. If the GCS goes offline, the entire swarm loses coordination.
+Early swarm systems are relied on one central control unit, usually a Ground Control Station (GCS) or an internal vehicle on swarm. This center control unit gathers all information collected from the whole members of the swarm. After that, it uses these informations to compute global paths of every members and sends waypoints to each drone. Centralized planning allows to find globally optimal routes, however it creates a single point of failure (SPOF) and increases calculation load on central unit [2], [3]. If the central control unit downs, the entire swarm loses coordination and downs.
 
 <p align="center">
   <img src="images/swarm_centralized.png" alt="Swarm Centralized Architecture" width="900" />
@@ -98,47 +98,59 @@ Early swarms relied on one central coordinator, usually a Ground Control Station
 
 #### Leader-Follower Systems
 
-To decrease problems of centralized system, leader-follower system came on to table. Many designs use a leader-follower hierarchy [4], [5], [6]. One designated leader follows the primary flight path while the other drones adjust their velocity and heading to keep target bearings and separation offsets [7]. That keeps local computation light for the followers, though the swarm still hinges on a single aircraft. If the leader fails or loses its link, the followers must either hold position or run a leader-election routine to pick a replacement.
+To decrease problems of centralized system, leader-follower system came on to table. Many designs use a leader-follower hierarchy [4], [5], [6]. One defined or selected leader follows the flight path or task while the other drones adjust their velocity and heading to keep target positon and separation offsets [7]. This allows to keep local computation low for the followers, however the swarm still hinges on a single aircraft. If the leader fails or loses its link, the followers must either hold position or run a leader election process to pick a new leader.
 
 <p align="center">
   <img src="images/swarm_leader_member.png" alt="Swarm Leader-Follower Architecture" width="700" />
 </p>
 
-#### Fully Distributed & Consensus-Based Systems
+#### Fully Distributed Systems
 
-Recent work favors peer-to-peer mesh networks based on consensus theory [2], [7]. Each drone computes its own trajectory from onboard sensors and periodic state broadcasts from neighbors, without needing full telemetry from the rest of the fleet. When a drone disconnects or fails, its neighbors remove it from their local interaction lists and continue the mission [1], [7]. Removing central coordination eliminates single points of failure and lets the swarm tolerate packet loss.
+Recent trends on swarm research tend to peer-to-peer (P2P) mesh networks based on consensus theory [2], [7]. Each drone computes its own trajectory by their sensors (their state) and neighbors state that published by them, without need to full and latest information about swarm. When a one of the drone disconnects or fails, its neighbors remove it from their local neighbor list and continue the mission [1], [7]. Removing central coordination eliminates single points of failure and the swarm tolerates packet loss.
 
 <p align="center">
   <img src="images/swarm_distributed.png" alt="Swarm Distributed Architecture" width="700" />
 </p>
 
+
+
 ### 3.1.2 Distributed Task Allocation
 
-Task allocation assigns mission waypoints, search sectors, and formation slots across the fleet [1], [3]. In multi-UAV missions, it has two parts. One is spatial assignment and other one is temporal scheduling.
+When swarms are discussed, the main consideration is the synchronization between members. Task allocation means that synchronization between members when GCS sends command that change state of swarm. Task allocation are used in mission waypoints, search sectors, and formation slots across the fleet [1], [3]. In multi-UAV missions, it has two parts. One is spatial assignment and other one is temporal scheduling.
 
-Spatial allocation (slot and target assignment) pairs each drone with a specific target coordinate. When the swarm changes formation or surveys an area, drones choose slots that keep total travel distance low and prevent flight paths from crossing.
+#### Types of Allocation
+
+##### Spatial Allocation
+
+Spatial allocation (slot and target assignment) are used when swarm need sycnhronization on their positions. When the swarm changes formation or surveys an area, swarm members choose slots and these slots are agreed on all swarm members.
 
 <p align="center">
   <img src="images/swarm_slot_allocation.png" alt="Swarm Spatial Slot Allocation" width="700" />
 </p>
 
-Temporal allocation (timing and synchronization) coordinates when commands begin. Because network transmissions have variable latency, drones will drift out of step if each one starts to apply command the moment a packet arrives. Instead, they set a shared execution barrier ($T_{sync} = T_{broadcast} + \Delta T$), then start climbs or transitions together at $T_{sync}$.
+##### Temporal Allocation
+
+Temporal allocation (timing and synchronization) are used when swarm need synchronization on timing related jobs. Network delays, manager timings and calculation loads can cause packet arrive late one of the drone from another. If member executes directly the command when it receives it, inconsistency can raise in swarm. Instead, they set a shared execution barrier ($T_{sync} = T_{broadcast} + \Delta T$), then start climbs or transitions together at $T_{sync}$.
 
 <p align="center">
   <img src="images/swarm_timing_allocation.png" alt="Swarm Temporal Takeoff Synchronization" width="700" />
 </p>
 
-#### The Hungarian Algorithm (Centralized Benchmark)
+#### Algorithms of Allocation
 
-Centralized setups often frame task assignment as a bipartite matching problem and solve it with the Hungarian algorithm [2]. This produces a one to one assignment that minimizes total flight distance or energy use, but it requires building a full global cost matrix on one computer. Sending every drone's state to that central node adds telemetry latency and keeps a single point of failure [2], [8].
+##### The Hungarian Algorithm (Centralized Benchmark)
 
-#### Gossip-Based Auctioning and Slot Matching
+Centralized setups often frame task assignment as a bipartite matching problem and solve it with the Hungarian algorithm [2]. This calculates one to one assignment that minimizes cost function that has given, but it requires solving a full global cost matrix on one computer. With this calculation, it requires sending every drone's state to that central node adds telemetry latency and keeps a single point of failure [2], [8].
 
-Market-based auction algorithms let UAVs bid locally on tasks or formation slots based on remaining battery life and proximity [1]. Each drone calculates its travel cost to available slots and broadcasts bids over gossip protocols. Auctions converge quickly at low compute cost, though transmission delays can still cause conflicting assignments that require consensus resolution [3].
+##### Gossip Based Auctioning and Slot Matching
 
-#### Consensus-Based Bundle Algorithm (CBBA)
+Market based auction algorithms allows to UAVs  to bid on tasks or formation slots based on remaining battery life and proximity [1]. Each drone calculates its travel cost to available slots and broadcasts bids over gossip protocols. Auctions converge quickly at low compute cost, though transmission delays can still cause conflicting assignments that require consensus resolution [3].
 
-For multi task missions, the Consensus-Based Bundle Algorithm handles assignment without a central coordinator [1], [2]. It alternates between two phases: an auction phase, where each drone builds a local bundle of tasks ranked by score improvement, and a consensus phase, where immediate neighbors exchange bid lists to settle conflicts deterministically. CBBA avoids duplicate assignments even when communication links are lossy or the topology changes.
+##### Consensus-Based Bundle Algorithm (CBBA)
+
+For multi task missions, the CBBA Algorithm handles assignment without a central coordinator [1], [2]. It runs on two phases: an auction phase, where each drone builds a local bundle of tasks ranked by score improvement, and a consensus phase, where immediate neighbors exchange bid lists to settle conflicts deterministically. CBBA avoids duplicate assignments even when communication links are lossy or the topology changes.
+
+
 
 ### 3.1.3 Swarm Formation Control
 
@@ -177,6 +189,8 @@ When exact geometric slots are not needed, such as during open-field transit, wi
 <p align="center">
   <img src="images/swarm_loose_formation.png" alt="Swarm Loose Cohesive Formation" width="700" />
 </p>
+
+
 
 ### 3.1.4 Swarm Movement Controller Architectures
 
