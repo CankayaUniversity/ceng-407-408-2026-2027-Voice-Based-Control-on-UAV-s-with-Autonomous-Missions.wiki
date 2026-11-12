@@ -30,15 +30,15 @@ Automatic Speech Recognition is a process that converts speech to text. ASR conv
 
 #### 2.1.1 Classical Methods
  
-Early classical speech recognition systems utilized various information sources, including acoustic, phonetic, lexical, syntactic, and semantic information. These sources were used to generate and evaluate possible interpretations of speech inputs. Reddy (1976) examined these roles and explained how they work together to support speech performance or the proliferation of errors. The study also addressed listed systems for specific task domains with limited vocabulary [1]. When evaluating UAV voice commands, vocabulary variety and vocabulary are of significant importance. Therefore, special attention may need to be paid to UAV-specific command requirements when preparing reading resources.[1]
+Early classical speech recognition systems utilized various information sources, including acoustic, phonetic, lexical, syntactic, and semantic information. These sources were used to generate and evaluate possible interpretations of speech inputs. Reddy (1976) examined these roles and explained how they work together to support speech performance or the proliferation of errors. The study also addressed listed systems for specific task domains with limited vocabulary [24]. When evaluating UAV voice commands, vocabulary variety and vocabulary are of significant importance. Therefore, special attention may need to be paid to UAV-specific command requirements when preparing reading resources.[24]
 
 #### 2.1.2 End to End Deep Learning
  
-In deep learning-based speech recognition approaches, the neural network learns speech features and the relationships between them. In the wav2vec 2.0 model of Baevski et al. the raw audio is first fed into a convolutional neural network which converts it into speech representations. The Transformer then learns the relationships between these representations across the sequence via a self-attention mechanism [2].
+In deep learning-based speech recognition approaches, the neural network learns speech features and the relationships between them. In the wav2vec 2.0 model of Baevski et al. the raw audio is first fed into a convolutional neural network which converts it into speech representations. The Transformer then learns the relationships between these representations across the sequence via a self-attention mechanism [25].
 
-Self supervised learning allows speech representations to be learned from untranscribed audio recordings. wav2vec 2.0 works by masking out certain portions of the speech representations during the pre-training phase and then having the model try to reconstruct the correct representations for those masked portions. The model is then fine-tuned for the speech recognition task using transcribed audio and the CTC loss function [2].
+Self supervised learning allows speech representations to be learned from untranscribed audio recordings. wav2vec 2.0 works by masking out certain portions of the speech representations during the pre-training phase and then having the model try to reconstruct the correct representations for those masked portions. The model is then fine-tuned for the speech recognition task using transcribed audio and the CTC loss function [25].
 
-In the study, the large model (pre-trained on ~53k hours of unlabeled audio) was fine-tuned on just 10 minutes of transcribed audio. When assessed using an external Transformer language model the WERs were 4.8% and 8.2% on the LibriSpeech test-clean and test-other sets respectively. This shows that pre-training on a large amount of unlabeled audio can be very useful for speech recognition when you have very little labeled data [2].
+In the study, the large model (pre-trained on ~53k hours of unlabeled audio) was fine-tuned on just 10 minutes of transcribed audio. When assessed using an external Transformer language model the WERs were 4.8% and 8.2% on the LibriSpeech test-clean and test-other sets respectively. This shows that pre-training on a large amount of unlabeled audio can be very useful for speech recognition when you have very little labeled data [25].
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/cc98da3a-ecdf-40b6-9d5d-c38c9ec9c30d" alt="Voice Wac2Vec" width="700" />
@@ -233,10 +233,6 @@ Adding physical airframe tilt lag as a first-order acceleration filter in the st
 
 # 4. References
 
-[1] D. R. Reddy, “Speech recognition by machine: A review,” Proceedings of the IEEE, c. 64, sayı 4, ss. 501–531, 1976.
-
-[2] A. Baevski, H. Zhou, A. Mohamed ve M. Auli, “wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations,” 2020, arXiv:2006.11477.
-
 [1] Y. Zhou, B. Rao, and W. Wang, "UAV swarm intelligence: Recent advances and future trends," *IEEE Access*, vol. 8, pp. 183856–183878, 2020, doi: 10.1109/ACCESS.2020.3028865.
 
 [2] Y. Alqudsi and M. Makaraci, "UAV swarms: research, challenges, and future directions," *Journal of Engineering and Applied Science*, vol. 72, no. 1, Art. no. 12, 2025, doi: 10.1186/s44147-025-00582-3.
@@ -282,5 +278,9 @@ Adding physical airframe tilt lag as a first-order acceleration filter in the st
 [22] S.-C. Han, H. Bang, and C.-S. Yoo, "Proportional navigation-based collision avoidance for UAVs," *International Journal of Control, Automation, and Systems*, vol. 7, no. 4, pp. 553–565, Aug. 2009, doi: 10.1007/s12555-009-0407-1.
 
 [23] Y. Lin and S. Saripalli, "Sampling-based path planning for UAV collision avoidance," *IEEE Transactions on Intelligent Transportation Systems*, vol. 18, no. 11, pp. 3179–3192, Nov. 2017, doi: 10.1109/TITS.2017.2673778.
+
+[24] D. R. Reddy, “Speech recognition by machine: A review,” Proceedings of the IEEE, c. 64, sayı 4, ss. 501–531, 1976.
+
+[25] A. Baevski, H. Zhou, A. Mohamed ve M. Auli, “wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations,” 2020, arXiv:2006.11477.
 
 </div>
