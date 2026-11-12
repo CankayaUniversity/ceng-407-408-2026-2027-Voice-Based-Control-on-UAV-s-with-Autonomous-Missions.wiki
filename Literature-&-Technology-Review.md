@@ -81,7 +81,7 @@ The system has two parts, a voice/intent layer and a vehicle control layer, join
 
 ---
 
-# 3. Autonomous Algorithms & Swarm UAVs System
+# 3. Swarm UAVs System
 
 ## 3.1 Literature Review
 
@@ -220,13 +220,14 @@ Adding physical airframe tilt lag as a first-order acceleration filter in the st
 | Component | Evaluated Alternatives | Selected Technology | Rationale |
 | :--- | :--- | :--- | :--- |
 | Autopilot Firmware | ArduPilot, Betaflight | PX4 (Offboard Mode) | Connects directly to ROS 2 via uXRCE-DDS and accepts high-rate velocity and acceleration commands. |
-| Swarm Topology | Centralized GCS, Leader-Follower, Dynamic Leader Election | Leaderless peer to peer mesh | No single point of failure or leader bottleneck. Every drone plans locally and syncs modes and trajectories peer-to-peer. |
-| Takeoff Sync | Immediate Launch, Master-Polled Launch | Shared Future Timestamp | Drones sync clocks via DDS and climb at the same timestamp with horizontal movement locked. |
-| Swarm Controller | PID/LQR, Sliding Mode (SMC), Full NMPC | Linear DMPC | Ensures high accuracy than PID-LQR, both computationaly and coding is easy to understand and not hard to implement like NMPC|
+| Swarm Topology | Centralized GCS, Leader-Follower, Dynamic Leader Election | Leaderless peer to peer mesh | No single point of failure or leader bottleneck. Every drone plans locally and syncs modes and trajectories peer-to-peer.  |
+| Swarm Controller | PID/LQR, Sliding Mode (SMC), Full NMPC | Linear DMPC | Ensures high accuracy than PID-LQR, both computationaly and coding is easy to understand and not hard to implement like NMPC |
+| Task Allocation | Hungarian Algorithm | Auction Based Allocation and CBBA | Because of we will use decentralized system, hungarian not appliable. First phase auction based allocation will be used on swarm, more complex tasks CBBA will be a substituation |
+| Swarm Formation | Virtual Structure | Both Graph Based and Loose Formation | Graph based and loose formations will be supported under different modes, for rigid formation virtual structure are not good enough to apply it on narrow spaces |
 | QP Solver | CasADi, qpOASES | OSQP + Eigen3 | Supports C++ and easy to implement in embedded devices |
-| Mode Switching | Separate Controller per Mode, Virtual Rigid Frame | Parametric Cost Weights | Switches between Hold, Formation, Cohesion, and Joystick modes at runtime just by changing cost weights. |
+| Mode Switching | Separate Controller per Mode, Virtual Rigid Frame | Parametric Cost on MPC's Cost Function Weights | Switches between Hold, Formation, Cohesion, and Joystick modes at runtime just by changing cost weights. |
 | Middleware | Raw UDP, MAVLink Routing | ROS 2 (DDS) and uXRCE-DDS | ROS both has Python and C++ implementation, uXRCE-DDS gives ability to reach directly PX4 uORB topic with ROS2 |
-| Collision Avoidance | Potential Fields (APF), Velocity Obstacles, Intent Prediction | Gossip Trajectory Sharing | Drones share planned future steps over ROS 2 topics |
+| Collision Avoidance | Potential Fields (APF), Velocity Obstacles, Intent Prediction | Handled by MPC Cost Function with Future horizon sharing | Drones share planned future steps over ROS 2 topics |
 | Simulation | AirSim, Isaac Sim, Webots | Gazebo + PX4 SITL | Has native ROS 2 and PX4 support and also we can run headless mode for low GPU usage |
 
 ---
