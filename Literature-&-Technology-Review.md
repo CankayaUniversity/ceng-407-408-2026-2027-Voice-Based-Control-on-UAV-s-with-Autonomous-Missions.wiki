@@ -154,11 +154,11 @@ For multi task missions, the CBBA Algorithm handles assignment without a central
 
 ### 3.1.3 Swarm Formation Control
 
-Formation control keeps multirotor UAVs in desired relative positions while flying or hovering. Multi-UAV formation strategies generally take one of three forms based on how constraints are defined [1], [2]. These are rigid virtual structures, graph based distributed networks, and loose cohesive swarming.
+Formation control on swarms means that keeping swarm members on fixed geometrical form both moving and hovering. Swarm formation strategies generally take one of three forms based on how constraints are defined. These are rigid virtual structures, graph based distributed networks, and loose cohesive swarming [1], [2].
 
 #### Virtual Structure Approaches
 
-The virtual structure approach treats the swarm as a single rigid body moving through 3D space, with each drone tracking a fixed coordinate on that virtual frame as though physically coupled [9], [10]. Li and Liu [9] designed synchronized position controllers for these formations that minimize cross-coupling errors between aircraft. Wen et al. [10] attached rotating reference frames to a moving virtual leader to maintain asymptotic stability during complex 3D maneuvers. Tracking points on a rigid frame keeps the formation geometry accurate. That rigidity becomes a drawback in confined spaces. If one drone encounters a local obstacle or severe gust, the whole virtual frame must translate, rotate, or rescale, which increases control effort.
+The virtual structure approach acts the swarm as a single fixed body moving through the space. Each drone tracks fixed coordinate on that virtual frame as though physically coupled [9], [10]. Li and Liu [9] designed synchronized position controllers for these formations that minimize cross-coupling errors between aircraft. Wen et al. [10] attached rotating reference frames to a moving virtual leader to maintain asymptotic stability during complex 3D maneuvers. Tracking points on a fixed frame keeps the formation geometry accurate. Fixed frame occurs problem on narrow spaces. If one drone encounters a local obstacle or severe problem, the whole virtual frame must translate, rotate, or rescale, which increases control effort on control unit.
 
 <p align="center">
   <img src="images/swarm_virtual_formation.png" alt="Swarm Virtual Structure Formation" width="700" />
@@ -166,7 +166,7 @@ The virtual structure approach treats the swarm as a single rigid body moving th
 
 #### Graph-Based Approaches
 
-Graph-based methods replace rigid global frames with an interaction graph, where nodes are UAVs and edges are communication or sensing links. These methods split into structural formulations and dynamic consensus protocols.
+Graph-based methods replace fixed global frames with an interaction graph, where nodes of graph are swarm members and edges are communication or sensing links of the members. These methods split into structural formulations and dynamic consensus protocols.
 
 <p align="center">
   <img src="images/swarm_graph_formation.png" alt="Swarm Graph-Based Formation" width="700" />
@@ -174,17 +174,17 @@ Graph-based methods replace rigid global frames with an interaction graph, where
 
 ##### Structural and Constraint-Based Graphs
 
-Structural graph methods treat the network topology as static distance constraints, without iterative consensus rounds. Persistent formation control, for example, models the interaction topology as a minimally weighted persistent graph [11], [12]. Each drone enforces those edge weights directly inside its local controller or Model Predictive Control (MPC) constraints as fixed neighbor distances. Because it solves those constraints locally without multi-round consensus messages, the swarm avoids convergence delays and chattering on lossy links.
+Structural graph methods acts the network topology as static distance constraints, without iterative consensus rounds. Persistent formation control, for example, models the interaction topology as a minimally weighted persistent graph [11], [12]. Each drone enforces these edge weights directly inside its movement controllers contrains or costs as fixed neighbor distances. Because it solves those constraints locally without multi-round consensus messages. With this feature, the swarm avoids convergence delays and inconsistency on lossy links.
 
 ##### Consensus-Based Dynamic Graphs
 
-Consensus-based graph methods coordinate drones dynamically by sharing position, velocity, and formation offsets over active communication links [5], [7], [13], [14]. Each UAV runs a distributed feedback law that keeps reducing tracking error relative to its neighbors.
+Consensus-based graph methods coordinate drones dynamically by sharing position, velocity, and formation offsets over active communication links [5], [7], [13], [14]. Each swarm member runs a distributed feedback law that tries to reduce tracking error relative to its neighbors.
 
-Liu et al. [13] showed that consensus protocols over fixed graphs guarantee stability and velocity convergence during formation changes. When packet drops or range limits cause time-varying topologies, Dong et al. [7], [14] proved that formation tracking remains stable as long as the communication graph stays connected over time. Han et al. [5] showed that directed containment graphs keep follower drones inside the safe boundary spanned by moving leaders. Consensus lets the formation deform around obstacles and recover spacing without a central computer, provided the network has enough bandwidth to converge within control loop deadlines.
+Liu et al. [13] showed that consensus protocols over fixed graphs guarantee stability and velocity convergence during formation changes. When packet drops or range limits cause time-varying topologies, Dong et al. [7], [14] proved that formation tracking remains stable as long as the communication graph stays connected over time. Han et al. [5] showed that directed containment graphs keep follower drones inside the safe boundary spanned by moving leaders. Consensus allows to the formation deform around obstacles and recover without a central computer, when the network has enough network bandwidth to converge until control loop deadlines end.
 
 #### Loose Formation Approaches
 
-When exact geometric slots are not needed, such as during open-field transit, wide-area search, or loitering, swarms use loose formation control [6], [12]. Decentralized cohesive controllers keep distances between UAVs within a safe minimum and maximum range, with no fixed coordinate offsets. Bayezit and Fidan [12] implemented cohesive controllers with smooth switching functions and virtual target tracking to hold the group together without constant high-frequency adjustments. Hafez et al. [6] combined Reynolds flocking rules (separation, cohesion, and alignment) with predictive control so multirotor swarms can deform around obstacles. Loose formations lower actuator wear, save battery, and skip slot reassignment when turbulence or obstacles disrupt the swarm.
+When exact geometric slots are not needed, such as during open-field transit, wide-area search, or loitering, swarms use loose formation control [6], [12]. Decentralized cohesive controllers keep distances between swarm members within a safe minimum and maximum range. Bayezit and Fidan [12] implemented cohesive controllers with smooth switching functions and virtual target tracking to hold the group together without constant high-frequency adjustments. Hafez et al. [6] combined Reynolds flocking rules (separation, cohesion, and alignment) with predictive control so multirotor swarms can deform around obstacles. Loose formations lower actuator control, save battery, and lowers conserns about slot allocation when turbulence or obstacles deform the swarm formation.
 
 <p align="center">
   <img src="images/swarm_loose_formation.png" alt="Swarm Loose Cohesive Formation" width="700" />
@@ -198,7 +198,7 @@ Trajectory tracking in multirotor swarms generally uses one of three control str
 
 #### Classical Cascaded Linear Tracking (PID and LQR)
 
-Cascaded PID and LQR architectures separate translational tracking from attitude dynamics [15]. They are light to compute, but they rely on near-hover assumptions and handle aerodynamic drag and inter-axis coupling poorly during fast maneuvers. Since linear controllers do not enforce hard limits on states or actuators, rapid setpoint changes risk actuator saturation and trajectory overshoot in close formations.
+Cascaded PID and LQR architectures separate translational tracking from attitude dynamics [15]. They are very light to compute, but they rely on near hover assumptions when on multicopters and cannot handle fast maneuvers accurectly on high drag. Since linear controllers do not enforce hard limits on states or actuators, rapid setpoint changes risk actuator saturation and trajectory overshoot in close formations.
 
 #### Nonlinear and Robust Controllers (SMC and Backstepping)
 
