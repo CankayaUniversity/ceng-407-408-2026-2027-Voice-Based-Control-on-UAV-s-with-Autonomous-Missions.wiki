@@ -217,69 +217,6 @@ The system has two parts, a voice/intent layer and a vehicle control layer, join
 
 **Data flow:** microphone → speech-to-text → local LLM (intent and parameters) → structured command → operator confirmation → PX4 offboard topics → Gazebo.
 
----
-#new part 2
-# 2. Intent Recognition
- 
-## 2.1 What is Intent Recognition
- 
-STT only gives the words operator said. It doesnt specify what operator wants to do. Intent recognition is finding meaning of those words. In literature this  is called Spoken Language Understanding (SLU).
- 
-2 things are extracted from sentence. First one is the action speakers wants which called intent .Second one is the parameter values that belong to the action. Below is an example
- 
-| Sentence | Intent | Slots |
-| --- | --- | --- |
-| "Take off to ten meters" | takeoff | altitude = 10 m |
-| "Go twenty meters north" | move | distance = 20 m and direction = north |
-| "Come back home" | return to launch | none |
- 
-The major challange is people can say the same thing with various different ways such as "Take off", "start flying" and "go up" are all mean same thing. Predefined, hardcoded command list can not cover all of them but with an intent recognition system can understand them.
- 
-## 2.2 Architectures
- 
-4 architectures are in the literature.
- 
-### 2.2.1 Rule Based Matching
- 
-This one is oldest and the most basic . System has list of keywords, phrases for every command and it search them in text. For example if text has the word "land" then intent is landing. Contreras et al. used this dictionary with 48 instructions for 9 drone actions [37].
- 
-Rules are easy to add and their behavior is known beforehand. This is good for safety.However the weak side is that the operator can only say the phrases that are in the list. Sentence that was not in list can not understood.
- 
-### 2.2.2 Cascade Architecture
- 
-In cascade Architecture there are 2 models .first one is speech recognizer that converts the speech to text. Second model is text classifier it takes text and gives extracts intent and the parameters.Common choice for second model is BERT. It can be trained to find intent and parameters together [44].
- 
-However the good side is the two models are independent. Each one can be trained tested and replaced alone. There are lot of text data available to train the second model. But the weak side is errors can go from first model to the second one. If STT model writes "of" instead of "off" then classifier model works with wrong intent . Bastianelli et al. prepared SLURP dataset for testing this kind of system. It covers 18 domains and it comes with metric that also helps to see which step makes the errors [45].
- 
-### 2.2.3 End to End Architecture
- 
-In End to End this architecture there is only one model. It takes audio and extracts intent. Speech text is not recognized in middle so transcription error cannot go to the next step.
- 
-But problem of this design is the data. Model needs to have a data that is consist of audio recordings that are labeled with their intents so this kind of data is hard to find. Lugosch et al. tells that it is hard to have high accuracy without large amount of training data. They tried to overcome this by first training model to predict words and phonemes. They also published the dataset called Fluent Speech Commands dataset [46].
- 
-Henry et al. tested this architecture on drone control with users who have no experience on this field. At basic voice commands , end to end model reached 93% accuracy with 7 ms latency. The cascade systems reached 79% with 202 ms [47]. So for a small command set it can be faster and more accurate.
- 
-### 2.2.4 Transcript with a Large Language Model
- 
-This is the newest.Speech is converted to text same as in a cascade. Then large language model (LLM) reads text instead of a trained classifier. LLM is not trained for the specific task. It takes prompt which describes available commands explicitly and it gives intent and parameters.
- 
-It is flexible for example adding a new command can be done by just altering prompt.
- 
-Studies also depicts weak sides. He and Garner found that only the largest models came close to trained systems on intent classification. Smaller models were not good. Models were weaker at filling the parameters and their results also dropped when the transcript has recognition errors [48]. Simões et al. compared three voice pipelines on Tello drone. STT with LLM pipeline reached 0.81 accuracy in  1.2 seconds and direct voice to function model reached 0.99 in 0.02 seconds [49]. So this way is slower and less accurate than model trained for a fixed command set.
- 
-Lim et al. connected language models that run on a local computer to a PX4 drone through ROS 2. Some of the models gave accurate flight commands in all tests while another model stayed at 38% [50]. This shows that results depends on which model is selected.
- 
-## 2.3 Comparison of the Architectures
- 
-| Architecture | How it works | Strong side | Weak side |
-| --- | --- | --- | --- |
-| Rule based | Keywords are searched in the text | Simple and predictable [37] | Understands only the expected phrases |
-| Cascade | Speech recognizer then text classifier | Each model can be improved alone | Recognition errors pass to the next step [45] |
-| End to end | One model from audio to intent | Fast and accurate on a fixed command set [47] | Needs audio labeled with intents [46] |
-| Transcript with LLM | Speech recognizer then LLM with a prompt | New commands are added without training | Slower and weaker at slots [48], [49] |
- 
-The table shows that there is no single best architecture. Rule based and end to end systems are strong when the command set is small and fixed. The LLM based way is better when the commands change often or when the operator speaks freely. For a flying vehicle the output of every architecture should be checked before it is sent because a wrong intent becomes a wrong movement.
- 
 
 # 3. Swarm UAVs System
 
