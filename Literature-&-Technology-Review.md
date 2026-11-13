@@ -24,40 +24,80 @@ While controlling single UAV, main engineering focus is flying it. However, when
 ---
 # 2. Voice Based Intent Recognition System
 
-## 2.1 Literature Review
-
-Automatic Speech Recognition is a process that converts speech to text. ASR converts the operator’s speech to text that can be interpreted as a command in later stages.
-
-#### 2.1.1 Classical Methods
+## 2.1 Speech to Text
  
-Early classical speech recognition systems utilized various information sources, including acoustic, phonetic, lexical, syntactic, and semantic information. These sources were used to generate and evaluate possible interpretations of speech inputs. Reddy (1976) examined these roles and explained how they work together to support speech performance or the proliferation of errors. The study also addressed listed systems for specific task domains with limited vocabulary [24]. When evaluating UAV voice commands, vocabulary variety and vocabulary are of significant importance. Therefore, special attention may need to be paid to UAV-specific command requirements when preparing reading resources.[24]
-
-#### 2.1.2 End to End Deep Learning
+Speech to text is the task of converting a spoken sentence into written words. In the literature it is called Automatic Speech Recognition (ASR). The input is an audio signal from a microphone and the output is a sequence of words.
  
-In deep learning-based speech recognition approaches, the neural network learns speech features and the relationships between them. In the wav2vec 2.0 model of Baevski et al. the raw audio is first fed into a convolutional neural network which converts it into speech representations. The Transformer then learns the relationships between these representations across the sequence via a self-attention mechanism [25].
+The task looks simple for a human but it is hard for a machine. The same word sounds different from one speaker to another. Speed, accent, emotion and the quality of the microphone change the signal. There is no clear silence between the words in normal speech so the machine does not know where one word ends and the next one begins. Background noise is mixed into the same signal. A recognizer has to deal with all of these at the same time.
+ 
+Early systems solved the problem by making it smaller. Reddy reviewed the systems of that period and showed that the successful ones worked on a specific task with a limited vocabulary [24]. They also used many knowledge sources together such as acoustic, phonetic, lexical, syntactic and semantic information to choose between the possible readings of an input [24]. Modern systems are trained on very large data and can recognize open vocabulary speech. Still the same idea is valid for command based applications because a small vocabulary makes recognition easier and more reliable.
+ 
+## 2.2 How Speech to Text Works
+ 
+### 2.2.1 From Sound to Features
+ 
+A microphone converts sound pressure into a electrical signal and that signal sampled to get digital waveform. For speech; 16 kHz sampling is most common which means that 16000 numbers for every second.
+ 
+The raw waveform is too much detailed for recognition so it has to be cut into overlapping frames of about 25 ms with new frame every 10 ms. Speech is nearly stable inside such short frame.Fourier transform gives frequency content of each frame and a Mel filter bank group those frequencies .Result used as input in one of the 2 forms. Mel Frequency Cepstral Coefficients (MFCC) was the standard feature of classical systems because they give best result in comparison of Davis and Mermelstein [25]. Log Mel spectrogram skips last compression step of MFCC and it is usual input of NN.
+ 
+### 2.2.2 Classical Statistical Recognition
+ 
+Classical systems divides the work into 3 models. Acoustic model match the features to a small sound units which called phonemes. Every phoneme modeled with Hidden Markov Model (HMM) that can handle that the same sound is sometimes short and sometimes long [26]. Pronunciation lexicon is dictionary that lists phonemes of every word.Language model knows which word sequences are probable so it prefers "take off" to "take of". Then decoder combines 3 models and search for most likely sentence.
+ 
+This design was used for many years. It's weak side is: every parts are build and trained separately and lexicon has to be prepared for each language.
+ 
+### 2.2.3 Deep Neural Networks in Hybrid Systems
+ 
+Deep neural networks (DNN) first entered these systems as a better acoustic model. Hinton et al. reported the results of 4 research group that used a DNN for this part and those systems were better than the older ones on many benchmarks [27]. Rest of the pipeline stayed the same so they are called hybrid systems.
+ 
+### 2.2.4 End to End Models
+ 
+Next step was to replace whole pipeline with one neural network which take only an audio and gives the text. There isnt a  separate lexicon or language model. NN learns everything from audio and its transcript.
+ 
+The most significant challange is the training data doesnt specify which part of the audio maps to which letter. 2 methods solve this. Connectionist Temporal Classification (CTC) let NN give output for every short frame then combine repeated letters to get text [28]. Attention based models read all audio first and then write text letter by letter. For Every letter the attention mechanism choos which part of the audio to check at [29]. Many of current models are built on Transformer architecture that is also based on attention [30].
+ The figure below shows what the output of such a network looks like. For every time step the network gives a probability for each character and the text is produced from these probabilities.
 
-Self supervised learning allows speech representations to be learned from untranscribed audio recordings. wav2vec 2.0 works by masking out certain portions of the speech representations during the pre-training phase and then having the model try to reconstruct the correct representations for those masked portions. The model is then fine-tuned for the speech recognition task using transcribed audio and the CTC loss function [25].
 
-In the study, the large model (pre-trained on ~53k hours of unlabeled audio) was fine-tuned on just 10 minutes of transcribed audio. When assessed using an external Transformer language model the WERs were 4.8% and 8.2% on the LibriSpeech test-clean and test-other sets respectively. This shows that pre-training on a large amount of unlabeled audio can be very useful for speech recognition when you have very little labeled data [25].
+
+<p align="center"> <img src="images/asr_acoustic_model_output.png" alt="Output of the acoustic model for each time step" width="700" /> </p> <p align="center"><em>(https://developer-blogs.nvidia.com/wp-content/uploads/2022/07/Fig-5.png buraya buradaki image gelcek eklemek lazım)Output of an acoustic model as character probabilities for each time step. Source: [43]</em></p>
+End to end models are simpler to build but they need a lot of transcribed audio for training.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/cc98da3a-ecdf-40b6-9d5d-c38c9ec9c30d" alt="Voice Wac2Vec" width="700" />
+<img width="800" height="550" alt="voice_classical_vs_end_to_end" src="https://github.com/user-attachments/assets/d38e0f42-5372-4cd6-af94-7cfeaf6ad1bd" />
 </p>
  
-#### 2.1.3 Pre-trained Models: Whisper
+### 2.2.5 Self Supervised Pre-training
  
-Techniques above are used to build ready models that anyone can download. One of the best known is Whisper released by OpenAI as open source. It was trained on a very large amount of audio collected from the internet. Because of this it handles accents and background noise quite well and works without extra training. It takes an audio clip and gives back the spoken words as text.
+Transcribing audio is slow and expensive. Self supervised learning reduce that need because model firstly learns from audio that which doesnt have the transcript.
  
-Whisper comes in five sizes from tiny to large. Bigger models are more accurate but slower and need more memory. Smaller ones can run on a normal laptop. There are also lighter versions like whisper.cpp that are written in C++ and run on CPU without a GPU. This is useful for a ground control station that must work offline.
+The wav2vec 2.0 model of Baevski et al. is best known example. At pre training some parts of audio are hidden and model tries to predict the hidden parts from the other rest. With this way it learns structure of speech by itself. After that its fine tuned for speech recognition with  small number of  transcribed audio [31].
  
-One limit must be kept in mind. Whisper always tries to write some text. For silence or noise it can sometimes produce words that nobody said. Because of this the output should never be trusted blindly in a flight control system. A command matching step after SR is needed.
+At the study the large model was pre trained on about 53000 hours of unlabeled audio and fine tuned with only 10 minutes of transcribed audio. Word error rate was %4.8 on test clean set and %8.2 on test other set of LibriSpeech [31]. it depicts that pretraining is actually very  beneficial when there is very few labeled data.
  
-#### 2.1.1.4 Fine Tuning for Small Domains
- 
-Fine tuning means training a ready model a little more on data of our own domain. For UAV control this data would be short recorded commands like "takeoff" and "land". It can help the model with short domain words that it may confuse. Methods like LoRA make this cheaper by training only a small part of the model.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/cc98da3a-ecdf-40b6-9d5d-c38c9ec9c30d" alt="wav2vec 2.0 architecture" width="700" />
+</p>
 
-## 2.2 Intent Recognition
-## 2.2.1 What is Intent Recognition
+### 2.2.6 Large Scale Weak Supervision: Whisper
+ 
+Whisper built in another way. Radford et al. collected 680000 hours of audio from internet and also the transcripts for them[32]. the transcripts werent perfect so method is called weak supervision.
+ 
+Since the training data is very large and mixed the model works on new recordings without any fine tuning and it can handle accents and background noise [32]. same model can also transcribe many languages and can also translate speech to English [32]. Whisper is open source and it comes with 5 size from tiny to large. Bigger models are more accurate but they are slower and they need more memory.
+ 
+One problem is  Whisper can write text even when no one talks. Barański et al. give Whisper an audio that has no speech and it depicted that the model still gives text for most of the sounds [33]. Because of that output should be reviewed before it is utilized in system where wrong understood word can led to problems.
+ 
+### 2.2.7 Measuring Accuracy
+ 
+The standard metric of speech recognition is the Word Error Rate (WER). Output of the system is compared with correct transcript and three types of errors are counted. These are substituted words (S), deleted words (D) and inserted words (I). N is the number of words in the correct transcript.
+ 
+```math
+WER = \frac{S + D + I}{N}
+```
+ 
+A lower WER is better. Models are usually compared on public datasets. LibriSpeech is the most used one for English. It has about 1000 hours of read speech from audiobooks sampled at 16 kHz [34].
+
+## 2.3 Intent Recognition
+## 2.3.1 What is Intent Recognition
  
 STT only gives the words operator said. It doesnt specify what operator wants to do. Intent recognition is finding meaning of those words. In literature this  is called Spoken Language Understanding (SLU).
  
@@ -71,7 +111,7 @@ STT only gives the words operator said. It doesnt specify what operator wants to
  
 The major challange is people can say the same thing with various different ways such as "Take off", "start flying" and "go up" are all mean same thing. Predefined, hardcoded command list can not cover all of them but with an intent recognition system can understand them.
 
-## 2.2.2 Spoken Language Understanding
+## 2.3.2 Spoken Language Understanding
 Spoken language understanding (SLU) extracts a semantic frame from a spoken request and is a core part of task oriented dialogue systems.
 Three architectures appear across the studies reviewed here:
 | Architecture | How it works | Reported strength | Reported weakness |
@@ -80,16 +120,16 @@ Three architectures appear across the studies reviewed here:
 | End-to-end | One model maps audio directly to intent | Joint modelling; much lower latency in a drone study ([Henry et al., 2026](https://arxiv.org/abs/2606.24910)) | Needs paired audio and intent data ([Lugosch et al., 2019](https://arxiv.org/abs/1904.03670)) |
 | Transcript plus LLM | A language model reads the transcript, or alternatives, via a prompt | Few examples needed; new functions are easy to add ([Simões et al., 2024](https://arxiv.org/abs/2407.08658)) | Weaker slot filling and sensitivity to ASR errors ([He and Garner, 2023](https://arxiv.org/abs/2305.13512)) |
 
-### 2.2.3 Cascade Architecture 
+### 2.3.3 Cascade Architecture 
 In Cascade architecture, speech is transcribed first using an automatic speech recognition (ASR) module and then a natural language understanding module turns that text into a semantic frame consisting of an intent and any associated slots. An intent identifies the requested action. A slot holds a value needed to interpret that action. As an example, “Go to waypoint three” might become GO_TO_WAYPOINT with waypoint_id = 3. The defining feature of a cascade architecture is the text interface between speech and understanding. While this separation allows ASR and NLU to be improved independently [26], it suffers from accumulated latency and transcription errors propagating into the semantic output [27]. For example, if the phrase "waypoint three" is transcribed as "waypoint two", the module might identify the correct intent with a falsely extracted waypoint number.
 
-### 2.2.4 End to End Architecture
+### 2.3.4 End to End Architecture
 End to End architecture aims to unify ASR and NLU into a single deep neural architecture, trained using combinations of ASR and NLU level of recognition units[]. It maps speech directly to meaning without requiring a transcript at runtime. This is a crucial feature since it lowers latency which is important in the time important environments[]. The trade off between cascade and end to end architecture is that, in End to End architecture a wrong transcript can't be passed downstream as if it were correct. The model is trained to get the meaning right even if it misses some words. However, it can still mishear a critical detail such as the word "three", this the main advantage of End to End architecture compared to Cascade. The main problem regarding end to end architecture is the lack of data pairing audio and intent with semantic labels. Errors can also be harder to diagnose because there is no intermediate script to check. Pre training on larger speech datasets can reduce the amount of task specific labeled data needed[]. 
 
-### 2.2.5 Transcript plus LLM 
+### 2.3.5 Transcript plus LLM 
 This architecture is similar to the Cascade architecture in which a Large Language Model (LLM) performs the natural language understanding step. An ASR first transcribes the sentences spoken, then the LLM receives the transcript in a prompt that describes the supported intents and commands with parameters and expected outcome format. The main advantage of this architecture is that the LLM can classify intents using a task description and a few labeled examples in the prompt without needing a task specific fine tuning[]. However, this architecture is still prone to errors of ASR such as if a command is transcribed as “waypoint two” instead of “waypoint three” it can recognize the correct intent of going to waypoint but extract the wrong one. Thus, prompting an LLM model can reduce the task specific training but it doesn’t remove the dependence of transcription quality.
 
-## 2.2.6 Comparison of the Architectures
+## 2.3.6 Comparison of the Architectures
  
 | Architecture | How it works | Strong side | Weak side |
 | --- | --- | --- | --- |
@@ -99,10 +139,66 @@ This architecture is similar to the Cascade architecture in which a Large Langua
 | Transcript with LLM | Speech recognizer then LLM with a prompt | New commands are added without training | Slower and weaker at slots [48], [49] |
  
 The table shows that there is no single best architecture. Rule based and end to end systems are strong when the command set is small and fixed. The LLM based way is better when the commands change often or when the operator speaks freely. For a flying vehicle the output of every architecture should be checked before it is sent because a wrong intent becomes a wrong movement.
+
+
+## 2.4 Voice Control of UAVs
+ 
+A UAV is normally controlled with the sticks of a remote controller or with a graphical ground control station. Both of them keep the hands and the eyes of the operator busy. Voice control means that the operator gives the commands by speaking. The system recognizes the command and sends the related action to the vehicle.
+ 
+Voice is studied as one of the natural interfaces for drones. Tezza and Andujar surveyed the human drone interaction field and they list speech among the control modalities together with gesture and brain computer interfaces [35]. Suárez Fernández et al. built natural user interfaces for a quadrotor with speech, body position, hand gestures and visual markers and tested them in real indoor flights [36]. The idea behind these works is that a person who is not a trained pilot can also control a drone if the interface is close to how people communicate with each other.
+ 
+Voice control of a UAV is different from voice control of a phone or a home assistant in some important points.
+ 
+- **Noise.** UAVs are used outdoors and the propellers are loud. Choutri et al. state that recognition under noise, especially propeller noise, is still a major challenge [38].
+- **Safety.** A wrongly recognized word can move a flying vehicle in a wrong direction. The cost of an error is much higher than in other applications.
+- **Speed.** The vehicle keeps moving while the system processes the speech. A long delay makes the command useless.
+- **Connection.** Many flights are made in places without internet so a recognizer that runs in the cloud is not always available.
+- **Vocabulary.** The commands are short and they come from a small set. This makes recognition easier but short words are also easy to confuse with each other.
+## 2.5 How Voice Control of UAVs is Done
+ 
+The studies in the literature follow almost the same steps. The voice is captured and cleaned. Then the command is recognized and mapped to an action of the vehicle. At the end the action is sent to the flight controller.
+ 
+**Typical pipeline:** microphone → noise reduction and voice activity detection → speech recognition → command mapping → flight controller
+ 
+### 2.5.1 Capturing the Voice
+ 
+In most studies the microphone is near the operator such as a headset or the microphone of the ground station computer. This is the easy case because the speech is much louder than the noise.
+ 
+The hard case is a microphone on the vehicle because the propellers are very close to it. Tengan et al. worked on this problem. They put extra microphones near the propellers to record the propeller noise alone and used these recordings to filter the noise out of the speech [40].
+ 
+The system also needs to know when the operator is speaking to it. One way is push to talk where the operator presses a button while speaking. Another way is Voice Activity Detection (VAD) which finds the parts of the audio that contain speech and removes the rest.
+ 
+### 2.5.2 Recognizing the Command
+ 
+Three approaches are used in the literature for the recognition step.
+ 
+##### Keyword Spotting
+ 
+A small model is trained to recognize single words from a fixed list. It does not produce a transcript. The Speech Commands dataset of Warden is the standard data for this task [41]. Choutri et al. used this type of model for commands in English, Arabic and Amazigh and tested it on a real quadrotor with 16 participants. The accuracy was 93.76% for English, 88.55% for Arabic and 82.31% for Amazigh [38]. Keyword spotting is fast and it runs on small hardware. Its limit is that every new command needs new recordings and new training.
+ 
+##### Cloud Recognizer
+ 
+A ready speech to text service on the internet converts the voice to text. Contreras et al. used the Google Cloud Speech service to control a drone in a simulator in Spanish and English [37]. This needs no training but it needs an internet connection and it is not tuned for drone words.
+ 
+##### Local Domain Recognizer
+ 
+The recognizer is built or adapted for the commands and runs on the local computer. Park and Geng developed such a system for pilots who control UAVs by voice from a manned aircraft. For commands of two to five words the recognition rates of their two models were 98.2% and 98.4% [39]. Open models like Whisper also belong to this group because they run locally and can be fine tuned.
+ 
+### 2.5.3 Mapping the Text to a Command
+ 
+A general recognizer gives free text and this text does not always match a command exactly. A word can be recognized as another word that sounds similar. So a mapping step is needed between the text and the command list.
+ 
+The simplest method is a dictionary that keeps the accepted phrases for every action. Contreras et al. used a dictionary of 48 instructions that are mapped to nine actions [37]. They improved it with phoneme matching which selects the instruction that sounds closest to the recognized text. This raised the accuracy for English from 74.81% to 93.33% and for Spanish from 97.04% to 100% [37].
+ 
+Another method is a fixed grammar that defines the allowed order of the words such as an action word followed by a direction and a number. Text that does not fit the grammar is rejected. This reduces wrong commands but the operator has to remember the exact form.
+ 
+### 2.5.4 Sending the Command to the Vehicle
+ 
+After the mapping step the command is only a label like "takeoff" or "land". It has to be converted to a message that the flight controller understands. The common protocol for this is MAVLink. It defines the messages exchanged between unmanned systems and ground stations and it is used in the major autopilots ArduPilot and PX4 [42]. The voice control program sends the related MAVLink message to the autopilot like a ground control station does.
  
 
 
-## 2.4 Technology Review
+## 2.6 Technology Review
 The system has two parts, a voice/intent layer and a vehicle control layer, joined by a confirmed and validated command.
 | Component | Role |
 | --- | --- |
@@ -177,134 +273,6 @@ Lim et al. connected language models that run on a local computer to a PX4 drone
  
 The table shows that there is no single best architecture. Rule based and end to end systems are strong when the command set is small and fixed. The LLM based way is better when the commands change often or when the operator speaks freely. For a flying vehicle the output of every architecture should be checked before it is sent because a wrong intent becomes a wrong movement.
  
-# 2. Voice Based Control
- 
-## 2.1 Speech to Text
- 
-Speech to text is the task of converting a spoken sentence into written words. In the literature it is called Automatic Speech Recognition (ASR). The input is an audio signal from a microphone and the output is a sequence of words.
- 
-The task looks simple for a human but it is hard for a machine. The same word sounds different from one speaker to another. Speed, accent, emotion and the quality of the microphone change the signal. There is no clear silence between the words in normal speech so the machine does not know where one word ends and the next one begins. Background noise is mixed into the same signal. A recognizer has to deal with all of these at the same time.
- 
-Early systems solved the problem by making it smaller. Reddy reviewed the systems of that period and showed that the successful ones worked on a specific task with a limited vocabulary [24]. They also used many knowledge sources together such as acoustic, phonetic, lexical, syntactic and semantic information to choose between the possible readings of an input [24]. Modern systems are trained on very large data and can recognize open vocabulary speech. Still the same idea is valid for command based applications because a small vocabulary makes recognition easier and more reliable.
- 
-## 2.2 How Speech to Text Works
- 
-### 2.2.1 From Sound to Features
- 
-A microphone converts sound pressure into a electrical signal and that signal sampled to get digital waveform. For speech; 16 kHz sampling is most common which means that 16000 numbers for every second.
- 
-The raw waveform is too much detailed for recognition so it has to be cut into overlapping frames of about 25 ms with new frame every 10 ms. Speech is nearly stable inside such short frame.Fourier transform gives frequency content of each frame and a Mel filter bank group those frequencies .Result used as input in one of the 2 forms. Mel Frequency Cepstral Coefficients (MFCC) was the standard feature of classical systems because they give best result in comparison of Davis and Mermelstein [25]. Log Mel spectrogram skips last compression step of MFCC and it is usual input of NN.
- 
-### 2.2.2 Classical Statistical Recognition
- 
-Classical systems divides the work into 3 models. Acoustic model match the features to a small sound units which called phonemes. Every phoneme modeled with Hidden Markov Model (HMM) that can handle that the same sound is sometimes short and sometimes long [26]. Pronunciation lexicon is dictionary that lists phonemes of every word.Language model knows which word sequences are probable so it prefers "take off" to "take of". Then decoder combines 3 models and search for most likely sentence.
- 
-This design was used for many years. It's weak side is: every parts are build and trained separately and lexicon has to be prepared for each language.
- 
-### 2.2.3 Deep Neural Networks in Hybrid Systems
- 
-Deep neural networks (DNN) first entered these systems as a better acoustic model. Hinton et al. reported the results of 4 research group that used a DNN for this part and those systems were better than the older ones on many benchmarks [27]. Rest of the pipeline stayed the same so they are called hybrid systems.
- 
-### 2.2.4 End to End Models
- 
-Next step was to replace whole pipeline with one neural network which take only an audio and gives the text. There isnt a  separate lexicon or language model. NN learns everything from audio and its transcript.
- 
-The most significant challange is the training data doesnt specify which part of the audio maps to which letter. 2 methods solve this. Connectionist Temporal Classification (CTC) let NN give output for every short frame then combine repeated letters to get text [28]. Attention based models read all audio first and then write text letter by letter. For Every letter the attention mechanism choos which part of the audio to check at [29]. Many of current models are built on Transformer architecture that is also based on attention [30].
- The figure below shows what the output of such a network looks like. For every time step the network gives a probability for each character and the text is produced from these probabilities.
-
-
-
-<p align="center"> <img src="images/asr_acoustic_model_output.png" alt="Output of the acoustic model for each time step" width="700" /> </p> <p align="center"><em>(https://developer-blogs.nvidia.com/wp-content/uploads/2022/07/Fig-5.png buraya buradaki image gelcek eklemek lazım)Output of an acoustic model as character probabilities for each time step. Source: [43]</em></p>
-End to end models are simpler to build but they need a lot of transcribed audio for training.
-
-<p align="center">
-<img width="800" height="550" alt="voice_classical_vs_end_to_end" src="https://github.com/user-attachments/assets/d38e0f42-5372-4cd6-af94-7cfeaf6ad1bd" />
-</p>
- 
-### 2.2.5 Self Supervised Pre-training
- 
-Transcribing audio is slow and expensive. Self supervised learning reduce that need because model firstly learns from audio that which doesnt have the transcript.
- 
-The wav2vec 2.0 model of Baevski et al. is best known example. At pre training some parts of audio are hidden and model tries to predict the hidden parts from the other rest. With this way it learns structure of speech by itself. After that its fine tuned for speech recognition with  small number of  transcribed audio [31].
- 
-At the study the large model was pre trained on about 53000 hours of unlabeled audio and fine tuned with only 10 minutes of transcribed audio. Word error rate was %4.8 on test clean set and %8.2 on test other set of LibriSpeech [31]. it depicts that pretraining is actually very  beneficial when there is very few labeled data.
- 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/cc98da3a-ecdf-40b6-9d5d-c38c9ec9c30d" alt="wav2vec 2.0 architecture" width="700" />
-</p>
-
-### 2.2.6 Large Scale Weak Supervision: Whisper
- 
-Whisper built in another way. Radford et al. collected 680000 hours of audio from internet and also the transcripts for them[32]. the transcripts werent perfect so method is called weak supervision.
- 
-Since the training data is very large and mixed the model works on new recordings without any fine tuning and it can handle accents and background noise [32]. same model can also transcribe many languages and can also translate speech to English [32]. Whisper is open source and it comes with 5 size from tiny to large. Bigger models are more accurate but they are slower and they need more memory.
- 
-One problem is  Whisper can write text even when no one talks. Barański et al. give Whisper an audio that has no speech and it depicted that the model still gives text for most of the sounds [33]. Because of that output should be reviewed before it is utilized in system where wrong understood word can led to problems.
- 
-### 2.2.7 Measuring Accuracy
- 
-The standard metric of speech recognition is the Word Error Rate (WER). Output of the system is compared with correct transcript and three types of errors are counted. These are substituted words (S), deleted words (D) and inserted words (I). N is the number of words in the correct transcript.
- 
-```math
-WER = \frac{S + D + I}{N}
-```
- 
-A lower WER is better. Models are usually compared on public datasets. LibriSpeech is the most used one for English. It has about 1000 hours of read speech from audiobooks sampled at 16 kHz [34].
- 
-## 2.3 Voice Control of UAVs
- 
-A UAV is normally controlled with the sticks of a remote controller or with a graphical ground control station. Both of them keep the hands and the eyes of the operator busy. Voice control means that the operator gives the commands by speaking. The system recognizes the command and sends the related action to the vehicle.
- 
-Voice is studied as one of the natural interfaces for drones. Tezza and Andujar surveyed the human drone interaction field and they list speech among the control modalities together with gesture and brain computer interfaces [35]. Suárez Fernández et al. built natural user interfaces for a quadrotor with speech, body position, hand gestures and visual markers and tested them in real indoor flights [36]. The idea behind these works is that a person who is not a trained pilot can also control a drone if the interface is close to how people communicate with each other.
- 
-Voice control of a UAV is different from voice control of a phone or a home assistant in some important points.
- 
-- **Noise.** UAVs are used outdoors and the propellers are loud. Choutri et al. state that recognition under noise, especially propeller noise, is still a major challenge [38].
-- **Safety.** A wrongly recognized word can move a flying vehicle in a wrong direction. The cost of an error is much higher than in other applications.
-- **Speed.** The vehicle keeps moving while the system processes the speech. A long delay makes the command useless.
-- **Connection.** Many flights are made in places without internet so a recognizer that runs in the cloud is not always available.
-- **Vocabulary.** The commands are short and they come from a small set. This makes recognition easier but short words are also easy to confuse with each other.
-## 2.4 How Voice Control of UAVs is Done
- 
-The studies in the literature follow almost the same steps. The voice is captured and cleaned. Then the command is recognized and mapped to an action of the vehicle. At the end the action is sent to the flight controller.
- 
-**Typical pipeline:** microphone → noise reduction and voice activity detection → speech recognition → command mapping → flight controller
- 
-### 2.4.1 Capturing the Voice
- 
-In most studies the microphone is near the operator such as a headset or the microphone of the ground station computer. This is the easy case because the speech is much louder than the noise.
- 
-The hard case is a microphone on the vehicle because the propellers are very close to it. Tengan et al. worked on this problem. They put extra microphones near the propellers to record the propeller noise alone and used these recordings to filter the noise out of the speech [40].
- 
-The system also needs to know when the operator is speaking to it. One way is push to talk where the operator presses a button while speaking. Another way is Voice Activity Detection (VAD) which finds the parts of the audio that contain speech and removes the rest.
- 
-### 2.4.2 Recognizing the Command
- 
-Three approaches are used in the literature for the recognition step.
- 
-##### Keyword Spotting
- 
-A small model is trained to recognize single words from a fixed list. It does not produce a transcript. The Speech Commands dataset of Warden is the standard data for this task [41]. Choutri et al. used this type of model for commands in English, Arabic and Amazigh and tested it on a real quadrotor with 16 participants. The accuracy was 93.76% for English, 88.55% for Arabic and 82.31% for Amazigh [38]. Keyword spotting is fast and it runs on small hardware. Its limit is that every new command needs new recordings and new training.
- 
-##### Cloud Recognizer
- 
-A ready speech to text service on the internet converts the voice to text. Contreras et al. used the Google Cloud Speech service to control a drone in a simulator in Spanish and English [37]. This needs no training but it needs an internet connection and it is not tuned for drone words.
- 
-##### Local Domain Recognizer
- 
-The recognizer is built or adapted for the commands and runs on the local computer. Park and Geng developed such a system for pilots who control UAVs by voice from a manned aircraft. For commands of two to five words the recognition rates of their two models were 98.2% and 98.4% [39]. Open models like Whisper also belong to this group because they run locally and can be fine tuned.
- 
-### 2.4.3 Mapping the Text to a Command
- 
-A general recognizer gives free text and this text does not always match a command exactly. A word can be recognized as another word that sounds similar. So a mapping step is needed between the text and the command list.
- 
-The simplest method is a dictionary that keeps the accepted phrases for every action. Contreras et al. used a dictionary of 48 instructions that are mapped to nine actions [37]. They improved it with phoneme matching which selects the instruction that sounds closest to the recognized text. This raised the accuracy for English from 74.81% to 93.33% and for Spanish from 97.04% to 100% [37].
- 
-Another method is a fixed grammar that defines the allowed order of the words such as an action word followed by a direction and a number. Text that does not fit the grammar is rejected. This reduces wrong commands but the operator has to remember the exact form.
- 
-### 2.4.4 Sending the Command to the Vehicle
- 
-After the mapping step the command is only a label like "takeoff" or "land". It has to be converted to a message that the flight controller understands. The common protocol for this is MAVLink. It defines the messages exchanged between unmanned systems and ground stations and it is used in the major autopilots ArduPilot and PX4 [42]. The voice control program sends the related MAVLink message to the autopilot like a ground control station does.
 
 # 3. Swarm UAVs System
 
