@@ -56,7 +56,7 @@ One limit must be kept in mind. Whisper always tries to write some text. For sil
  
 Fine tuning means training a ready model a little more on data of our own domain. For UAV control this data would be short recorded commands like "takeoff" and "land". It can help the model with short domain words that it may confuse. Methods like LoRA make this cheaper by training only a small part of the model.
 
-## 2.2 Spoken Language Understanding
+## 2.2 Intent Recognition
 ## 2.2.1 What is Intent Recognition
  
 STT only gives the words operator said. It doesnt specify what operator wants to do. Intent recognition is finding meaning of those words. In literature this  is called Spoken Language Understanding (SLU).
@@ -70,6 +70,8 @@ STT only gives the words operator said. It doesnt specify what operator wants to
 | "Come back home" | return to launch | none |
  
 The major challange is people can say the same thing with various different ways such as "Take off", "start flying" and "go up" are all mean same thing. Predefined, hardcoded command list can not cover all of them but with an intent recognition system can understand them.
+
+## 2.2.2 Spoken Language Understanding
 Spoken language understanding (SLU) extracts a semantic frame from a spoken request and is a core part of task oriented dialogue systems.
 Three architectures appear across the studies reviewed here:
 | Architecture | How it works | Reported strength | Reported weakness |
@@ -78,16 +80,16 @@ Three architectures appear across the studies reviewed here:
 | End-to-end | One model maps audio directly to intent | Joint modelling; much lower latency in a drone study ([Henry et al., 2026](https://arxiv.org/abs/2606.24910)) | Needs paired audio and intent data ([Lugosch et al., 2019](https://arxiv.org/abs/1904.03670)) |
 | Transcript plus LLM | A language model reads the transcript, or alternatives, via a prompt | Few examples needed; new functions are easy to add ([Simões et al., 2024](https://arxiv.org/abs/2407.08658)) | Weaker slot filling and sensitivity to ASR errors ([He and Garner, 2023](https://arxiv.org/abs/2305.13512)) |
 
-### 2.2.2 Cascade Architecture 
+### 2.2.3 Cascade Architecture 
 In Cascade architecture, speech is transcribed first using an automatic speech recognition (ASR) module and then a natural language understanding module turns that text into a semantic frame consisting of an intent and any associated slots. An intent identifies the requested action. A slot holds a value needed to interpret that action. As an example, “Go to waypoint three” might become GO_TO_WAYPOINT with waypoint_id = 3. The defining feature of a cascade architecture is the text interface between speech and understanding. While this separation allows ASR and NLU to be improved independently [26], it suffers from accumulated latency and transcription errors propagating into the semantic output [27]. For example, if the phrase "waypoint three" is transcribed as "waypoint two", the module might identify the correct intent with a falsely extracted waypoint number.
 
-### 2.2.3 End to End Architecture
+### 2.2.4 End to End Architecture
 End to End architecture aims to unify ASR and NLU into a single deep neural architecture, trained using combinations of ASR and NLU level of recognition units[]. It maps speech directly to meaning without requiring a transcript at runtime. This is a crucial feature since it lowers latency which is important in the time important environments[]. The trade off between cascade and end to end architecture is that, in End to End architecture a wrong transcript can't be passed downstream as if it were correct. The model is trained to get the meaning right even if it misses some words. However, it can still mishear a critical detail such as the word "three", this the main advantage of End to End architecture compared to Cascade. The main problem regarding end to end architecture is the lack of data pairing audio and intent with semantic labels. Errors can also be harder to diagnose because there is no intermediate script to check. Pre training on larger speech datasets can reduce the amount of task specific labeled data needed[]. 
 
-### 2.2.4 Transcript plus LLM 
+### 2.2.5 Transcript plus LLM 
 This architecture is similar to the Cascade architecture in which a Large Language Model (LLM) performs the natural language understanding step. An ASR first transcribes the sentences spoken, then the LLM receives the transcript in a prompt that describes the supported intents and commands with parameters and expected outcome format. The main advantage of this architecture is that the LLM can classify intents using a task description and a few labeled examples in the prompt without needing a task specific fine tuning[]. However, this architecture is still prone to errors of ASR such as if a command is transcribed as “waypoint two” instead of “waypoint three” it can recognize the correct intent of going to waypoint but extract the wrong one. Thus, prompting an LLM model can reduce the task specific training but it doesn’t remove the dependence of transcription quality.
 
-## 2.2.5 Comparison of the Architectures
+## 2.2.6 Comparison of the Architectures
  
 | Architecture | How it works | Strong side | Weak side |
 | --- | --- | --- | --- |
@@ -99,9 +101,6 @@ This architecture is similar to the Cascade architecture in which a Large Langua
 The table shows that there is no single best architecture. Rule based and end to end systems are strong when the command set is small and fixed. The LLM based way is better when the commands change often or when the operator speaks freely. For a flying vehicle the output of every architecture should be checked before it is sent because a wrong intent becomes a wrong movement.
  
 
-
-
-Our system sits in the third row. 
 
 ## 2.4 Technology Review
 The system has two parts, a voice/intent layer and a vehicle control layer, joined by a confirmed and validated command.
