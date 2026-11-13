@@ -120,16 +120,22 @@ Three architectures appear across the studies reviewed here:
 | End-to-end | One model maps audio directly to intent | Joint modelling; much lower latency in a drone study ([Henry et al., 2026](https://arxiv.org/abs/2606.24910)) | Needs paired audio and intent data ([Lugosch et al., 2019](https://arxiv.org/abs/1904.03670)) |
 | Transcript plus LLM | A language model reads the transcript, or alternatives, via a prompt | Few examples needed; new functions are easy to add ([Simões et al., 2024](https://arxiv.org/abs/2407.08658)) | Weaker slot filling and sensitivity to ASR errors ([He and Garner, 2023](https://arxiv.org/abs/2305.13512)) |
 
-### 2.3.3 Cascade Architecture 
+
+### 2.3.3 Rule Based Matching
+This architecture is the oldest and the most basic one. System has list of keywords, phrases for every command and it search them in text. For example, if text has the word "land" then intent is landing. Contreras et al. used this dictionary with 48 instructions for 9 drone actions [37].
+
+Rules are easy to add and their behavior is known beforehand. This is good for safety. However the down side is that the operator can only say the phrases that are in the list. Sentence that was not in list can not be interpreted.
+
+### 2.3.4 Cascade Architecture 
 In Cascade architecture, speech is transcribed first using an automatic speech recognition (ASR) module and then a natural language understanding module turns that text into a semantic frame consisting of an intent and any associated slots. An intent identifies the requested action. A slot holds a value needed to interpret that action. As an example, “Go to waypoint three” might become GO_TO_WAYPOINT with waypoint_id = 3. The defining feature of a cascade architecture is the text interface between speech and understanding. While this separation allows ASR and NLU to be improved independently [26], it suffers from accumulated latency and transcription errors propagating into the semantic output [27]. For example, if the phrase "waypoint three" is transcribed as "waypoint two", the module might identify the correct intent with a falsely extracted waypoint number.
 
-### 2.3.4 End to End Architecture
+### 2.3.5 End to End Architecture
 End to End architecture aims to unify ASR and NLU into a single deep neural architecture, trained using combinations of ASR and NLU level of recognition units[]. It maps speech directly to meaning without requiring a transcript at runtime. This is a crucial feature since it lowers latency which is important in the time important environments[]. The trade off between cascade and end to end architecture is that, in End to End architecture a wrong transcript can't be passed downstream as if it were correct. The model is trained to get the meaning right even if it misses some words, this the main advantage of End to End architecture compared to Cascade. However, it can still mishear a critical detail such as the word "three". The main problem regarding end to end architecture is the lack of data pairing audio and intent with semantic labels. Errors can also be harder to spot since there is no intermediate script to check. Pre training on larger speech datasets can reduce the amount of task specific labeled data needed[]. 
 
-### 2.3.5 Transcript plus LLM 
+### 2.3.6 Transcript plus LLM 
 This architecture is similar to the Cascade architecture in which a Large Language Model (LLM) performs the natural language understanding step. An ASR first transcribes the sentences spoken, then the LLM receives the transcript in a prompt that describes the supported intents and commands with parameters and expected outcome format. The main advantage of this architecture is that the LLM can classify intents using a task description and a few labeled examples in the prompt without needing a task specific fine tuning[]. However, this architecture is still prone to errors of ASR such as if a command is transcribed as “waypoint two” instead of “waypoint three” it can recognize the correct intent of going to waypoint but extract the wrong one. Thus, prompting an LLM model can reduce the task specific training but it doesn’t remove the dependence of transcription quality.
 
-## 2.3.6 Comparison of the Architectures
+## 2.3.7 Comparison of the Architectures
  
 | Architecture | How it works | Strong side | Weak side |
 | --- | --- | --- | --- |
