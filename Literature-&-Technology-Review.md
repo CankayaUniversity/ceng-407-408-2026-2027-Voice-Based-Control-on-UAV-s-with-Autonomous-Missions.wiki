@@ -56,7 +56,7 @@ One limit must be kept in mind. Whisper always tries to write some text. For sil
  
 Fine tuning means training a ready model a little more on data of our own domain. For UAV control this data would be short recorded commands like "takeoff" and "land". It can help the model with short domain words that it may confuse. Methods like LoRA make this cheaper by training only a small part of the model.
 
-## 2.2 Cascaded and End to End Understanding
+## 2.2 Spoken Language Understanding
 Spoken language understanding (SLU) extracts a semantic frame from a spoken request and is a core part of task oriented dialogue systems.
 Three architectures appear across the studies reviewed here:
 | Architecture | How it works | Reported strength | Reported weakness |
@@ -64,6 +64,14 @@ Three architectures appear across the studies reviewed here:
 | Cascade | Speech is transcribed, then text is classified and slots are filled | Each module can be improved on its own ([Henry et al., 2026](https://arxiv.org/abs/2606.24910)) | Transcription errors carry into the understanding step ([Bastianelli et al., 2020](https://arxiv.org/abs/2011.13205)) |
 | End-to-end | One model maps audio directly to intent | Joint modelling; much lower latency in a drone study ([Henry et al., 2026](https://arxiv.org/abs/2606.24910)) | Needs paired audio and intent data ([Lugosch et al., 2019](https://arxiv.org/abs/1904.03670)) |
 | Transcript plus LLM | A language model reads the transcript, or alternatives, via a prompt | Few examples needed; new functions are easy to add ([Simões et al., 2024](https://arxiv.org/abs/2407.08658)) | Weaker slot filling and sensitivity to ASR errors ([He and Garner, 2023](https://arxiv.org/abs/2305.13512)) |
+
+### 2.2.1 Cascade Architecture 
+
+### 2.2.2 End to End Architecture
+
+### 2.2.3 Transcript plus LLM 
+
+
 
 Our system sits in the third row. 
 
