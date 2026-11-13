@@ -66,6 +66,7 @@ Three architectures appear across the studies reviewed here:
 | Transcript plus LLM | A language model reads the transcript, or alternatives, via a prompt | Few examples needed; new functions are easy to add ([Simões et al., 2024](https://arxiv.org/abs/2407.08658)) | Weaker slot filling and sensitivity to ASR errors ([He and Garner, 2023](https://arxiv.org/abs/2305.13512)) |
 
 ### 2.2.1 Cascade Architecture 
+In Cascade architecture, speech is transcribed first using an automatic speech recognition (ASR) module and then a natural language understanding module turns that text into a semantic frame consisting of an intent and any associated slots. An intent identifies the requested action. A slot holds a value needed to interpret that action. As an example, “Go to waypoint three” might become GO_TO_WAYPOINT with waypoint_id = 3. The defining feature of a cascade architecture is the text interface between speech and understanding. 
 
 ### 2.2.2 End to End Architecture
 
