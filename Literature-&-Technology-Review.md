@@ -26,11 +26,11 @@ While controlling single UAV, main engineering focus is flying it. However, when
 
 ## 2.1 Speech to Text
  
-Speech to text is the task of converting a spoken sentence into written words. In the literature it is called Automatic Speech Recognition (ASR). The input is an audio signal from a microphone and the output is a sequence of words.
- 
-The task looks simple for a human but it is hard for a machine. The same word sounds different from one speaker to another. Speed, accent, emotion and the quality of the microphone change the signal. There is no clear silence between the words in normal speech so the machine does not know where one word ends and the next one begins. Background noise is mixed into the same signal. A recognizer has to deal with all of these at the same time.
- 
-Early systems solved the problem by making it smaller. Reddy reviewed the systems of that period and showed that the successful ones worked on a specific task with a limited vocabulary [24]. They also used many knowledge sources together such as acoustic, phonetic, lexical, syntactic and semantic information to choose between the possible readings of an input [24]. Modern systems are trained on very large data and can recognize open vocabulary speech. Still the same idea is valid for command based applications because a small vocabulary makes recognition easier and more reliable.
+Speech to text means turning spoken words into written text. In writing this task is called Automatic Speech Recognition or ASR for short. The input for ASR is a signal captured by a microphone. The output of ASR is a string of words.
+
+Text to speech is easy for humans. For machines it is hard. The same word can sound different to people. Speed, accent, emotion and microphone quality all change the sound. In speech there is no clear pause between words so a recognizer cannot see where one word stops and the next starts. Background noise is also part of the signal. A recognizer must handle all of these problems at once.
+
+Early systems solved the problem by making it smaller. Reddy reviewed those systems. Found that the successful ones focused on a single task with a limited vocabulary[24]. They also combined knowledge sources, such as acoustic, phonetic, lexical, syntactic and semantic information to pick the correct interpretation of an input[24]. Modern systems are trained on amounts of data and can understand speech, with an open vocabulary. The same idea remains useful for command‑based applications because a small vocabulary makes recognition easier and more reliable.
  
 ## 2.2 How Speech to Text Works
  
