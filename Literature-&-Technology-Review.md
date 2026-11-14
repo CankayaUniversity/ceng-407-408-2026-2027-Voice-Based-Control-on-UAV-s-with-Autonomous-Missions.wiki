@@ -109,8 +109,7 @@ STT only gives the words operator said. It doesnt specify what operator wants to
  
 The major challange is people can say the same thing with various different ways such as "Take off", "start flying" and "go up" are all mean same thing. Predefined, hardcoded command list can not cover all of them but with an intent recognition system can understand them.
 
-Spoken language understanding (SLU) extracts a semantic frame from a spoken request and is a core part of task oriented dialogue systems.
-Three architectures appear across the studies reviewed here:
+Spoken language understanding (SLU) is a branch of AI and speech processing that tries to extract meaning directly from human speech.
 | Architecture | How it works | Reported strength | Reported weakness |
 | --- | --- | --- | --- |
 | Rule Based Matching | Matches words/phrases to predefined intents | Rules are easy to add, inspect and test. ([37]) | May miss paraphrases that do not match any predefined rule.|
