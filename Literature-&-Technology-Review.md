@@ -144,64 +144,6 @@ This is the newest architecture. It is similar to the Cascade architecture in wh
  
 The table shows that there is no single best architecture. Rule based and end to end systems are strong when the command set is small and fixed. The LLM based way is better when the commands change often or when the operator speaks freely. For a flying vehicle the output of every architecture should be checked before it is sent because a wrong intent becomes a wrong movement.
 
-
-## 2.3 Voice Control of UAVs
- 
-A UAV is normally controlled with the sticks of a remote controller or with a graphical ground control station. Both of them keep the hands and the eyes of the operator busy. Voice control means that the operator gives the commands by speaking. The system recognizes the command and sends the related action to the vehicle.
- 
-Voice is studied as one of the natural interfaces for drones. Tezza and Andujar surveyed the human drone interaction field and they list speech among the control modalities together with gesture and brain computer interfaces [35]. Suárez Fernández et al. built natural user interfaces for a quadrotor with speech, body position, hand gestures and visual markers and tested them in real indoor flights [36]. The idea behind these works is that a person who is not a trained pilot can also control a drone if the interface is close to how people communicate with each other.
- 
-Voice control of a UAV is different from voice control of a phone or a home assistant in some important points.
- 
-- **Noise.** UAVs are used outdoors and the propellers are loud. Choutri et al. state that recognition under noise, especially propeller noise, is still a major challenge [38].
-- **Safety.** A wrongly recognized word can move a flying vehicle in a wrong direction. The cost of an error is much higher than in other applications.
-- **Speed.** The vehicle keeps moving while the system processes the speech. A long delay makes the command useless.
-- **Connection.** Many flights are made in places without internet so a recognizer that runs in the cloud is not always available.
-- **Vocabulary.** The commands are short and they come from a small set. This makes recognition easier but short words are also easy to confuse with each other.
-## 2.4 How Voice Control of UAVs is Done
- 
-The studies in the literature follow almost the same steps. The voice is captured and cleaned. Then the command is recognized and mapped to an action of the vehicle. At the end the action is sent to the flight controller.
- 
-**Typical pipeline:** microphone → noise reduction and voice activity detection → speech recognition → command mapping → flight controller
- 
-### 2.4.1 Capturing the Voice
- 
-In most studies the microphone is near the operator such as a headset or the microphone of the ground station computer. This is the easy case because the speech is much louder than the noise.
- 
-The hard case is a microphone on the vehicle because the propellers are very close to it. Tengan et al. worked on this problem. They put extra microphones near the propellers to record the propeller noise alone and used these recordings to filter the noise out of the speech [40].
- 
-The system also needs to know when the operator is speaking to it. One way is push to talk where the operator presses a button while speaking. Another way is Voice Activity Detection (VAD) which finds the parts of the audio that contain speech and removes the rest.
- 
-### 2.4.2 Recognizing the Command
- 
-Three approaches are used in the literature for the recognition step.
- 
-##### Keyword Spotting
- 
-A small model is trained to recognize single words from a fixed list. It does not produce a transcript. The Speech Commands dataset of Warden is the standard data for this task [41]. Choutri et al. used this type of model for commands in English, Arabic and Amazigh and tested it on a real quadrotor with 16 participants. The accuracy was 93.76% for English, 88.55% for Arabic and 82.31% for Amazigh [38]. Keyword spotting is fast and it runs on small hardware. Its limit is that every new command needs new recordings and new training.
- 
-##### Cloud Recognizer
- 
-A ready speech to text service on the internet converts the voice to text. Contreras et al. used the Google Cloud Speech service to control a drone in a simulator in Spanish and English [37]. This needs no training but it needs an internet connection and it is not tuned for drone words.
- 
-##### Local Domain Recognizer
- 
-The recognizer is built or adapted for the commands and runs on the local computer. Park and Geng developed such a system for pilots who control UAVs by voice from a manned aircraft. For commands of two to five words the recognition rates of their two models were 98.2% and 98.4% [39]. Open models like Whisper also belong to this group because they run locally and can be fine tuned.
- 
-### 2.4.3 Mapping the Text to a Command
- 
-A general recognizer gives free text and this text does not always match a command exactly. A word can be recognized as another word that sounds similar. So a mapping step is needed between the text and the command list.
- 
-The simplest method is a dictionary that keeps the accepted phrases for every action. Contreras et al. used a dictionary of 48 instructions that are mapped to nine actions [37]. They improved it with phoneme matching which selects the instruction that sounds closest to the recognized text. This raised the accuracy for English from 74.81% to 93.33% and for Spanish from 97.04% to 100% [37].
- 
-Another method is a fixed grammar that defines the allowed order of the words such as an action word followed by a direction and a number. Text that does not fit the grammar is rejected. This reduces wrong commands but the operator has to remember the exact form.
- 
-### 2.4.4 Sending the Command to the Vehicle
- 
-After the mapping step the command is only a label like "takeoff" or "land". It has to be converted to a message that the flight controller understands. The common protocol for this is MAVLink. It defines the messages exchanged between unmanned systems and ground stations and it is used in the major autopilots ArduPilot and PX4 [42]. The voice control program sends the related MAVLink message to the autopilot like a ground control station does.
- 
-
-
 ## 2.5 Technology Review
 The system has two parts, a voice/intent layer and a vehicle control layer, joined by a confirmed and validated command.
 | Component | Role |
