@@ -7,7 +7,7 @@ This project mainly aims to implement and research application of voice based co
 # 1. Introduction
 In recent development and research about unmanned aerial vehicles (UAVs) allows to use UAVs become more popular and usable in many different fields like search & rescue, agriculture, surveillance and many other tasks of our daily lives. In today, a normal human that are not expertized on UAVs, can buy basic UAV from common electronic shop and fly it. However, UAV technology is developing rapidly. This speed of development adds more feature day by day. More feature means more metrics to look, more options to select and etc. This causes more cognitive load on operator. With this expansion, only graphical interface to controlling UAVs will be not enough because of the cognitive load on operator. Our projects aims to solve this problem with adding one more interface to control. This interface is the one of the most used interface for every human. The our Voice.
 
-Graphical interfaces uses buttons, texts, symbols, bulletboxes and maps to interact with operator. Buttons and other things are directly connected with some function or value. When operator controls by their voice, the system don't have any connection with the some function or value. The system need to transcribe the voice, determine the intent of operator and create a link for some function or value. In Section 2, we are investigated previous and related works in academic and professional field for determining our methodology to solve these requirements and our methodology.
+Graphical interfaces uses buttons, texts, symbols, checkboxes and maps to interact with operator. Buttons and other things are directly connected with some function or value. When operator controls by their voice, the system don't have any connection with the some function or value. The system need to transcribe the voice, determine the intent of operator and create a link for some function or value. In Section 2, we are investigated previous and related works in academic and professional field for determining our methodology to solve these requirements and our methodology.
 
 <p align="center">
   <img src="images/mission_planner.png" alt="Mission Planner" width="700" />
@@ -15,7 +15,7 @@ Graphical interfaces uses buttons, texts, symbols, bulletboxes and maps to inter
 
 The project also focuses on autonomous features to utilize voice controlling. As we said before, in recent developments allows too much thing. However, still there is some limitations on hardware technology like limited flying time on multicopters. This time limitation occurs problem on accomplishing tasks. One multicopter cannot scan desired area with its flying time limitation. Our projects aims to solve this problem with using more than one multicopter on one mission with collaborative purposes.
 
-While controlling single UAV, main engineering focus is flying it. However, when using multi UAVs (Swarm) other focuses appears like mode synchronizations between UAV members, formation movements of swarm, collision avoidance between members and obstacles avoidance between members and obstacles and etc. To satify these, the system needs to have swarm movement controller, mode synchronity method and formation controller. In Section 3, we are investigated previos and related works in academic and professional field for determining our methodology to solve these requirements and our methodology.
+While controlling single UAV, main engineering focus is flying it. However, when using multi UAVs (Swarm) other focuses appears like mode synchronizations between UAV members, formation movements of swarm, collision avoidance between members and obstacles avoidance between members and obstacles and etc. To satisfy these, the system needs to have swarm movement controller, mode synchronization method and formation controller. In Section 3, we are investigated previous and related works in academic and professional field for determining our methodology to solve these requirements and our methodology.
 
 <p align="center">
   <img src="images/swarm_image.png" alt="Swarm Image" width="700" />
@@ -51,9 +51,9 @@ Deep neural networks (DNN) first entered these systems as a better acoustic mode
  
 ### 2.1.4 End to End Models
  
-Next step was to replace whole pipeline with one neural network which take only an audio and gives the text. There isnt a separate lexicon or language model. Neural networks learns everything from audio and its transcript.
+Next step was to replace whole pipeline with one neural network which take only an audio and gives the text. There isn't a separate lexicon or language model. Neural networks learns everything from audio and its transcript.
  
-The most significant challange is the training data doesnt specify which part of the audio maps to which letter. 2 methods solve this. Connectionist Temporal Classification (CTC) let neural networks give output for every short frame then combine repeated letters to get text [5]. Attention based models read all audio first and then write text letter by letter. For Every letter the attention mechanism choos which part of the audio to check at [6]. Many of current models are built on Transformer architecture that is also based on attention [7].
+The most significant challenge is the training data doesn't specify which part of the audio maps to which letter. 2 methods solve this. Connectionist Temporal Classification (CTC) let neural networks give output for every short frame then combine repeated letters to get text [5]. Attention based models read all audio first and then write text letter by letter. For Every letter the attention mechanism chooses which part of the audio to check at [6]. Many of current models are built on Transformer architecture that is also based on attention [7].
 
 The figure below shows what the output of such a network looks like. For every time step the network gives a probability for each character and the text is produced from these probabilities.
 
@@ -79,7 +79,7 @@ At the study the large model was pre trained on about 53000 hours of unlabeled a
 
 ### 2.1.6 Large Scale Weak Supervision: Whisper
  
-Whisper built in another way. Radford et al. collected 680000 hours of audio from internet and also the transcripts for them[9]. the transcripts werent perfect so method is called weak supervision.
+Whisper built in another way. Radford et al. collected 680000 hours of audio from internet and also the transcripts for them[9]. the transcripts weren't perfect so method is called weak supervision.
  
 Since the training data is very large and mixed the model works on new recordings without any fine tuning and it can handle accents and background noise [9]. same model can also transcribe many languages and can also translate speech to English [9]. Whisper is open source and it comes with 5 size from tiny to large. Bigger models are more accurate but they are slower and they need more memory.
  
@@ -143,7 +143,7 @@ This is the newest architecture. It is similar to the Cascade architecture in wh
  
 The table shows that there is no single best architecture. Rule based and end to end systems are strong when the command set is small and fixed. The LLM based way is better when the commands change often or when the operator speaks freely. For a flying vehicle the output of every architecture should be checked before it is sent because a wrong intent becomes a wrong movement.
 
-## 2.5 Technology Review
+## 2.3 Technology Review
 The system has two parts, a voice/intent layer and a vehicle control layer, joined by a confirmed and validated command.
 | Component | Role |
 | --- | --- |
@@ -173,7 +173,7 @@ Early swarm systems are relied on one central control unit, usually a Ground Con
 
 #### Leader-Follower Systems
 
-To decrease problems of centralized system, leader-follower system came on to table. Many designs use a leader-follower hierarchy [22], [23], [24]. One defined or selected leader follows the flight path or task while the other drones adjust their velocity and heading to keep target positon and separation offsets [25]. This allows to keep local computation low for the followers, however the swarm still hinges on a single aircraft. If the leader fails or loses its link, the followers must either hold position or run a leader election process to pick a new leader.
+To decrease problems of centralized system, leader-follower system came on to table. Many designs use a leader-follower hierarchy [22], [23], [24]. One defined or selected leader follows the flight path or task while the other drones adjust their velocity and heading to keep target position and separation offsets [25]. This allows to keep local computation low for the followers, however the swarm still hinges on a single aircraft. If the leader fails or loses its link, the followers must either hold position or run a leader election process to pick a new leader.
 
 <p align="center">
   <img src="images/swarm_leader_member.png" alt="Swarm Leader-Follower Architecture" width="700" />
@@ -249,7 +249,7 @@ Graph-based methods replace fixed global frames with an interaction graph, where
 
 ##### Structural and Constraint-Based Graphs
 
-Structural graph methods acts the network topology as static distance constraints, without iterative consensus rounds. Persistent formation control, for example, models the interaction topology as a minimally weighted persistent graph [29], [30]. Each drone enforces these edge weights directly inside its movement controllers contrains or costs as fixed neighbor distances. Because it solves those constraints locally without multi-round consensus messages. With this feature, the swarm avoids convergence delays and inconsistency on lossy links.
+Structural graph methods acts the network topology as static distance constraints, without iterative consensus rounds. Persistent formation control, for example, models the interaction topology as a minimally weighted persistent graph [29], [30]. Each drone enforces these edge weights directly inside its movement controllers constraints or costs as fixed neighbor distances. Because it solves those constraints locally without multi-round consensus messages. With this feature, the swarm avoids convergence delays and inconsistency on lossy links.
 
 ##### Consensus-Based Dynamic Graphs
 
@@ -259,7 +259,7 @@ Liu et al. [31] showed that consensus protocols over fixed graphs guarantee stab
 
 #### Loose Formation Approaches
 
-When exact geometric slots are not needed, such as during open-field transit, wide-area search, or loitering, swarms use loose formation control [24], [30]. Decentralized cohesive controllers keep distances between swarm members within a safe minimum and maximum range. Bayezit and Fidan [30] implemented cohesive controllers with smooth switching functions and virtual target tracking to hold the group together without constant high-frequency adjustments. Hafez et al. [24] combined Reynolds flocking rules (separation, cohesion, and alignment) with predictive control so multirotor swarms can deform around obstacles. Loose formations lower actuator control, save battery, and lowers conserns about slot allocation when turbulence or obstacles deform the swarm formation.
+When exact geometric slots are not needed, such as during open-field transit, wide-area search, or loitering, swarms use loose formation control [24], [30]. Decentralized cohesive controllers keep distances between swarm members within a safe minimum and maximum range. Bayezit and Fidan [30] implemented cohesive controllers with smooth switching functions and virtual target tracking to hold the group together without constant high-frequency adjustments. Hafez et al. [24] combined Reynolds flocking rules (separation, cohesion, and alignment) with predictive control so multirotor swarms can deform around obstacles. Loose formations lower actuator control, save battery, and lowers concerns about slot allocation when turbulence or obstacles deform the swarm formation.
 
 <p align="center">
   <img src="images/swarm_loose_formation.png" alt="Swarm Loose Cohesive Formation" width="700" />
@@ -273,7 +273,7 @@ Trajectory tracking in multirotor swarms generally uses one of three control str
 
 #### Classical Cascaded Linear Tracking (PID and LQR)
 
-Cascaded PID and LQR architectures separate translational tracking from attitude dynamics [33]. They are very light to compute, but they rely on near hover assumptions when on multicopters and cannot handle fast maneuvers accurectly on high drag. Since linear controllers do not enforce hard limits on states or actuators, rapid setpoint changes risk actuator saturation and trajectory overshoot in close formations.
+Cascaded PID and LQR architectures separate translational tracking from attitude dynamics [33]. They are very light to compute, but they rely on near hover assumptions when on multicopters and cannot handle fast maneuvers accurately on high drag. Since linear controllers do not enforce hard limits on states or actuators, rapid setpoint changes risk actuator saturation and trajectory overshoot in close formations.
 
 #### Nonlinear and Robust Controllers (SMC and Backstepping)
 
@@ -296,8 +296,8 @@ Adding physical airframe tilt lag as a first-order acceleration filter in the st
 | :--- | :--- | :--- | :--- |
 | Autopilot Firmware | ArduPilot, Betaflight | PX4 (Offboard Mode) | Connects directly to ROS 2 via uXRCE-DDS and accepts high-rate velocity and acceleration commands. |
 | Swarm Topology | Centralized GCS, Leader-Follower, Dynamic Leader Election | Leaderless peer to peer mesh | No single point of failure or leader bottleneck. Every drone plans locally and syncs modes and trajectories peer-to-peer.  |
-| Swarm Controller | PID/LQR, Sliding Mode (SMC), Full NMPC | Linear DMPC | Ensures high accuracy than PID-LQR, both computationaly and coding is easy to understand and not hard to implement like NMPC |
-| Task Allocation | Hungarian Algorithm | Auction Based Allocation and CBBA | Because of we will use decentralized system, hungarian not appliable. First phase auction based allocation will be used on swarm, more complex tasks CBBA will be a substituation |
+| Swarm Controller | PID/LQR, Sliding Mode (SMC), Full NMPC | Linear DMPC | Ensures high accuracy than PID-LQR, both computationally and coding is easy to understand and not hard to implement like NMPC |
+| Task Allocation | Hungarian Algorithm | Auction Based Allocation and CBBA | Because of we will use decentralized system, hungarian not applicable. First phase auction based allocation will be used on swarm, more complex tasks CBBA will be a substitution |
 | Swarm Formation | Virtual Structure | Both Graph Based and Loose Formation | Graph based and loose formations will be supported under different modes, for rigid formation virtual structure are not good enough to apply it on narrow spaces |
 | QP Solver | CasADi, qpOASES | OSQP + Eigen3 | Supports C++ and easy to implement in embedded devices |
 | Mode Switching | Separate Controller per Mode, Virtual Rigid Frame | Parametric Cost on MPC's Cost Function Weights | Switches between Hold, Formation, Cohesion, and Joystick modes at runtime just by changing cost weights. |
@@ -380,7 +380,9 @@ Adding physical airframe tilt lag as a first-order acceleration filter in the st
 [35] Y. Liu, J. M. Montenbruck, D. Zelazo, M. Odelga, S. Rajappa, H. H. Bülthoff, F. Allgöwer, and A. Zell, "A distributed control approach to formation balancing and maneuvering of multiple multirotor UAVs," *IEEE Transactions on Robotics*, vol. 34, no. 4, pp. 870–882, Aug. 2018, doi: 10.1109/TRO.2018.2853606.
 
 <!-- 
-These are citations that we used in previus revisions 
+These are citations that we used in previus revisions
+We no longer use these
+
 These are here in case we use them again
 
 [36] Y. Fu, Y. Zhang, and X. Yu, "An advanced sense and collision avoidance strategy for unmanned aerial vehicles in landing phase," *IEEE Aerospace and Electronic Systems Magazine*, vol. 31, no. 9, pp. 40–52, Sep. 2016, doi: 10.1109/MAES.2016.150166.
