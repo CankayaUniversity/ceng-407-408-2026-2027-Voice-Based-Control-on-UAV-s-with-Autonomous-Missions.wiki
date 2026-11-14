@@ -37,11 +37,11 @@ Early systems solved the problem by making it smaller. Reddy reviewed those syst
  
 A microphone converts sound pressure into a electrical signal and that signal sampled to get digital waveform. For speech; 16 kHz sampling is most common which means that 16000 numbers for every second.
  
-The raw waveform is too much detailed for recognition so it has to be cut into overlapping frames of about 25 ms with new frame every 10 ms. Speech is nearly stable inside such short frame.Fourier transform gives frequency content of each frame and a Mel filter bank group those frequencies .Result used as input in one of the 2 forms. Mel Frequency Cepstral Coefficients (MFCC) was the standard feature of classical systems because they give best result in comparison of Davis and Mermelstein [25]. Log Mel spectrogram skips last compression step of MFCC and it is usual input of NN.
+The raw waveform is too much detailed for recognition so it has to be cut into overlapping frames of about 25 ms with new frame every 10 ms. Speech is nearly stable inside such short frame.Fourier transform gives frequency content of each frame and a Mel filter bank group those frequencies. Result used as input in one of the 2 forms. Mel Frequency Cepstral Coefficients (MFCC) was the standard feature of classical systems because they give best result in comparison of Davis and Mermelstein [25]. Log Mel spectrogram skips last compression step of MFCC and it is usual input of NN.
  
 ### 2.1.2 Classical Statistical Recognition
  
-Classical systems divides the work into 3 models. Acoustic model match the features to a small sound units which called phonemes. Every phoneme modeled with Hidden Markov Model (HMM) that can handle that the same sound is sometimes short and sometimes long [26]. Pronunciation lexicon is dictionary that lists phonemes of every word.Language model knows which word sequences are probable so it prefers "take off" to "take of". Then decoder combines 3 models and search for most likely sentence.
+Classical systems divides the work into 3 models. Acoustic model match the features to a small sound units which called phonemes. Every phoneme modeled with Hidden Markov Model (HMM) that can handle that the same sound is sometimes short and sometimes long [26]. Pronunciation lexicon is dictionary that lists phonemes of every word. Language model knows which word sequences are probable so it prefers "take off" to "take of". Then decoder combines 3 models and search for most likely sentence.
  
 This design was used for many years. It's weak side is: every parts are build and trained separately and lexicon has to be prepared for each language.
  
@@ -51,18 +51,18 @@ Deep neural networks (DNN) first entered these systems as a better acoustic mode
  
 ### 2.1.4 End to End Models
  
-Next step was to replace whole pipeline with one neural network which take only an audio and gives the text. There isnt a  separate lexicon or language model. NN learns everything from audio and its transcript.
+Next step was to replace whole pipeline with one neural network which take only an audio and gives the text. There isnt a separate lexicon or language model. Neural networks learns everything from audio and its transcript.
  
-The most significant challange is the training data doesnt specify which part of the audio maps to which letter. 2 methods solve this. Connectionist Temporal Classification (CTC) let NN give output for every short frame then combine repeated letters to get text [28]. Attention based models read all audio first and then write text letter by letter. For Every letter the attention mechanism choos which part of the audio to check at [29]. Many of current models are built on Transformer architecture that is also based on attention [30].
- The figure below shows what the output of such a network looks like. For every time step the network gives a probability for each character and the text is produced from these probabilities.
+The most significant challange is the training data doesnt specify which part of the audio maps to which letter. 2 methods solve this. Connectionist Temporal Classification (CTC) let neural networks give output for every short frame then combine repeated letters to get text [28]. Attention based models read all audio first and then write text letter by letter. For Every letter the attention mechanism choos which part of the audio to check at [29]. Many of current models are built on Transformer architecture that is also based on attention [30].
 
-
-
-<p align="center"> <img src="images/asr_acoustic_model_output.png" alt="Output of the acoustic model for each time step" width="700" /> </p> <p align="center"><em>(https://developer-blogs.nvidia.com/wp-content/uploads/2022/07/Fig-5.png buraya buradaki image gelcek eklemek lazım)Output of an acoustic model as character probabilities for each time step. Source: [43]</em></p>
-End to end models are simpler to build but they need a lot of transcribed audio for training.
+The figure below shows what the output of such a network looks like. For every time step the network gives a probability for each character and the text is produced from these probabilities.
 
 <p align="center">
-<img width="800" height="550" alt="voice_classical_vs_end_to_end" src="https://github.com/user-attachments/assets/d38e0f42-5372-4cd6-af94-7cfeaf6ad1bd" />
+<img src="images/asr_acoustic_model_output.png" alt="Output of the acoustic model for each time step" width="700" />
+</p>
+
+<p align="center">
+<img width="700" alt="voice_classical_vs_end_to_end" src="https://github.com/user-attachments/assets/d38e0f42-5372-4cd6-af94-7cfeaf6ad1bd" />
 </p>
  
 ### 2.1.5 Self Supervised Pre-training
@@ -95,9 +95,8 @@ WER = \frac{S + D + I}{N}
  
 A lower WER is better. Models are usually compared on public datasets. LibriSpeech is the most used one for English. It has about 1000 hours of read speech from audiobooks sampled at 16 kHz [34].
 
-## 2.2 Intent Recognition
-## 2.2.1 What is Intent Recognition
- 
+## 2.2 Spoken Language Understanding
+
 STT only gives the words operator said. It doesnt specify what operator wants to do. Intent recognition is finding meaning of those words. In literature this  is called Spoken Language Understanding (SLU).
  
 2 things are extracted from sentence. First one is the action speakers wants which called intent .Second one is the parameter values that belong to the action. Below is an example
@@ -110,7 +109,6 @@ STT only gives the words operator said. It doesnt specify what operator wants to
  
 The major challange is people can say the same thing with various different ways such as "Take off", "start flying" and "go up" are all mean same thing. Predefined, hardcoded command list can not cover all of them but with an intent recognition system can understand them.
 
-## 2.2.2 Spoken Language Understanding
 Spoken language understanding (SLU) extracts a semantic frame from a spoken request and is a core part of task oriented dialogue systems.
 Three architectures appear across the studies reviewed here:
 | Architecture | How it works | Reported strength | Reported weakness |
@@ -121,22 +119,22 @@ Three architectures appear across the studies reviewed here:
 | Transcript plus LLM | A language model reads the transcript, or alternatives, via a prompt | Few examples needed; new functions are easy to add ([Simões et al., 2024](https://arxiv.org/abs/2407.08658)) | Weaker slot filling and sensitivity to ASR errors ([He and Garner, 2023](https://arxiv.org/abs/2305.13512)) |
 
 
-### 2.2.3 Rule Based Matching
+### 2.2.1 Rule Based Matching
 This architecture is the oldest and the most basic one. System has list of keywords, phrases for every command and it search them in text. For example, if text has the word "land" then intent is landing. Contreras et al. used this dictionary with 48 instructions for 9 drone actions [37].
 
 Rules are easy to add and their behavior is known beforehand. This is good for safety. However the down side is that the operator can only say the phrases that are in the list. Sentence that was not in list can not be interpreted.
 
-### 2.3.4 Cascade Architecture 
+### 2.3.2 Cascade Architecture 
 In Cascade architecture, speech is transcribed first using an automatic speech recognition (ASR) module and then a natural language understanding module turns that text into a semantic frame consisting of an intent and any associated slots. An intent identifies the requested action. A slot holds a value needed to interpret that action. As an example, “Go to waypoint three” might become GO_TO_WAYPOINT with waypoint_id = 3. The defining feature of a cascade architecture is the text interface between speech and understanding. While this separation allows ASR and NLU to be improved independently [26], it suffers from accumulated latency and transcription errors propagating into the semantic output [27]. For example, if the phrase "waypoint three" is transcribed as "waypoint two", the module might identify the correct intent with a falsely extracted waypoint number.
 
-### 2.2.5 End to End Architecture
+### 2.2.3 End to End Architecture
 End to End architecture aims to unify ASR and NLU into a single deep neural architecture, trained using combinations of ASR and NLU level of recognition units[]. It maps speech directly to meaning without requiring a transcript at runtime. This is a crucial feature since it lowers latency which is important in the time important environments[]. The trade off between cascade and end to end architecture is that, in End to End architecture a wrong transcript can't be passed downstream as if it were correct. The model is trained to get the meaning right even if it misses some words, this the main advantage of End to End architecture compared to Cascade. However, it can still mishear a critical detail such as the word "three". The main problem regarding end to end architecture is the lack of data pairing audio and intent with semantic labels. Errors can also be harder to spot since there is no intermediate script to check. Pre training on larger speech datasets can reduce the amount of task specific labeled data needed[]. 
 
-### 2.2.6 Transcript plus LLM 
+### 2.2.4 Transcript plus LLM 
 This is the newest architecture. It is similar to the Cascade architecture in which an ASR first transcribes the sentences, then the LLM receives the transcript in a prompt that describes the supported intents and commands with parameters and expected outcome format. The main advantage of this architecture is that it is very flexible, such as adding new commands.The LLM can classify intents using a task description and a few labeled examples in the prompt without needing a task specific fine tuning[]. However, studies show that  this architecture has some downsides. He and Garner found that only the largest models came close to trained systems on intent classification. Smaller models were not performing well. Models were weaker at filling the parameters and their results also dropped when the transcript has recognition errors [48]. Simões et al. compared three voice pipelines on Tello drone. STT with LLM pipeline reached 0.81 accuracy in 1.2 seconds and direct voice to function model reached 0.99 in 0.02 seconds [49]. So this way is slower and less accurate than a model trained for a fixed command set. Lim et al. connected language models that run on a local computer to a PX4 drone through ROS 2. Some of the models gave accurate flight commands in all tests while another model stayed at 38% [50]. This shows that results depends on which model is selected.
 
 
-## 2.2.7 Comparison of the Architectures
+### 2.2.5 Comparison of the Architectures
  
 | Architecture | How it works | Strong side | Weak side |
 | --- | --- | --- | --- |
