@@ -30,30 +30,30 @@ Speech to text means turning spoken words into written text. In writing this tas
 
 Turning a speech into a text is easy for humans but hard for the machines. The same word can sound different to people. Speed, accent, emotion and microphone quality all change the sound. In speech there is no clear pause between words so a recognizer cannot see where one word stops and the next starts. Background noise is also part of the signal. A recognizer must handle all of these problems at once.
 
-Early systems solved the problem by making it smaller. Reddy reviewed those systems. Found that the successful ones focused on a single task with a limited vocabulary[24]. They also combined knowledge sources, such as acoustic, phonetic, lexical, syntactic and semantic information to pick the correct interpretation of an input[24]. Modern systems are trained on amounts of data and can understand speech, with an open vocabulary. The same idea remains useful for command based applications because a small vocabulary makes recognition easier and more reliable.
+Early systems solved the problem by making it smaller. Reddy reviewed those systems. Found that the successful ones focused on a single task with a limited vocabulary[1]. They also combined knowledge sources, such as acoustic, phonetic, lexical, syntactic and semantic information to pick the correct interpretation of an input[1]. Modern systems are trained on amounts of data and can understand speech, with an open vocabulary. The same idea remains useful for command based applications because a small vocabulary makes recognition easier and more reliable.
  
  
 ### 2.1.1 From Sound to Features
  
 A microphone converts sound pressure into an electrical signal and that signal is sampled to get digital waveform. For speech, 16 kHz sampling is most common which means that 16000 numbers for every second.
  
-The raw waveform is too much detailed for recognition so it has to be cut into overlapping frames of about 25 ms with new frame every 10 ms. Speech is nearly stable inside such short frame.Fourier transform gives frequency content of each frame and a Mel filter bank group those frequencies. Result used as input in one of the 2 forms. Mel Frequency Cepstral Coefficients (MFCC) was the standard feature of classical systems because they give best result in comparison of Davis and Mermelstein [25]. Log Mel spectrogram skips last compression step of MFCC and it is usual input of NN.
+The raw waveform is too much detailed for recognition so it has to be cut into overlapping frames of about 25 ms with new frame every 10 ms. Speech is nearly stable inside such short frame.Fourier transform gives frequency content of each frame and a Mel filter bank group those frequencies. Result used as input in one of the 2 forms. Mel Frequency Cepstral Coefficients (MFCC) was the standard feature of classical systems because they give best result in comparison of Davis and Mermelstein [2]. Log Mel spectrogram skips last compression step of MFCC and it is usual input of NN.
  
 ### 2.1.2 Classical Statistical Recognition
  
-Classical systems divides the work into 3 models. Acoustic model match the features to a small sound units which called phonemes. Every phoneme modeled with Hidden Markov Model (HMM) that can handle that the same sound is sometimes short and sometimes long [26]. Pronunciation lexicon is dictionary that lists phonemes of every word. Language model knows which word sequences are probable so it prefers "take off" to "take of". Then decoder combines 3 models and search for most likely sentence.
+Classical systems divides the work into 3 models. Acoustic model match the features to a small sound units which called phonemes. Every phoneme modeled with Hidden Markov Model (HMM) that can handle that the same sound is sometimes short and sometimes long [3]. Pronunciation lexicon is dictionary that lists phonemes of every word. Language model knows which word sequences are probable so it prefers "take off" to "take of". Then decoder combines 3 models and search for most likely sentence.
  
 This design was used for many years. It's weak side is: every parts are build and trained separately and lexicon has to be prepared for each language.
  
 ### 2.1.3 Deep Neural Networks in Hybrid Systems
  
-Deep neural networks (DNN) first entered these systems as a better acoustic model. Hinton et al. reported the results of 4 research group that used a DNN for this part and those systems were better than the older ones on many benchmarks [27]. Rest of the pipeline stayed the same so they are called hybrid systems.
+Deep neural networks (DNN) first entered these systems as a better acoustic model. Hinton et al. reported the results of 4 research group that used a DNN for this part and those systems were better than the older ones on many benchmarks [4]. Rest of the pipeline stayed the same so they are called hybrid systems.
  
 ### 2.1.4 End to End Models
  
 Next step was to replace whole pipeline with one neural network which take only an audio and gives the text. There isnt a separate lexicon or language model. Neural networks learns everything from audio and its transcript.
  
-The most significant challange is the training data doesnt specify which part of the audio maps to which letter. 2 methods solve this. Connectionist Temporal Classification (CTC) let neural networks give output for every short frame then combine repeated letters to get text [28]. Attention based models read all audio first and then write text letter by letter. For Every letter the attention mechanism choos which part of the audio to check at [29]. Many of current models are built on Transformer architecture that is also based on attention [30].
+The most significant challange is the training data doesnt specify which part of the audio maps to which letter. 2 methods solve this. Connectionist Temporal Classification (CTC) let neural networks give output for every short frame then combine repeated letters to get text [5]. Attention based models read all audio first and then write text letter by letter. For Every letter the attention mechanism choos which part of the audio to check at [6]. Many of current models are built on Transformer architecture that is also based on attention [7].
 
 The figure below shows what the output of such a network looks like. For every time step the network gives a probability for each character and the text is produced from these probabilities.
 
@@ -69,9 +69,9 @@ The figure below shows what the output of such a network looks like. For every t
  
 Transcribing audio is slow and expensive. Self supervised learning reduce that need because model firstly learns from audio that which doesnt have the transcript.
  
-The wav2vec 2.0 model of Baevski et al. is best known example. At pre training some parts of audio are hidden and model tries to predict the hidden parts from the other rest. With this way it learns structure of speech by itself. After that its fine tuned for speech recognition with  small number of  transcribed audio [31].
+The wav2vec 2.0 model of Baevski et al. is best known example. At pre training some parts of audio are hidden and model tries to predict the hidden parts from the other rest. With this way it learns structure of speech by itself. After that its fine tuned for speech recognition with  small number of  transcribed audio [8].
  
-At the study the large model was pre trained on about 53000 hours of unlabeled audio and fine tuned with only 10 minutes of transcribed audio. Word error rate was %4.8 on test clean set and %8.2 on test other set of LibriSpeech [31]. it depicts that pretraining is actually very  beneficial when there is very few labeled data.
+At the study the large model was pre trained on about 53000 hours of unlabeled audio and fine tuned with only 10 minutes of transcribed audio. Word error rate was %4.8 on test clean set and %8.2 on test other set of LibriSpeech [8]. it depicts that pretraining is actually very  beneficial when there is very few labeled data.
  
 <p align="center">
   <img src="https://github.com/user-attachments/assets/cc98da3a-ecdf-40b6-9d5d-c38c9ec9c30d" alt="wav2vec 2.0 architecture" width="700" />
@@ -79,11 +79,11 @@ At the study the large model was pre trained on about 53000 hours of unlabeled a
 
 ### 2.1.6 Large Scale Weak Supervision: Whisper
  
-Whisper built in another way. Radford et al. collected 680000 hours of audio from internet and also the transcripts for them[32]. the transcripts werent perfect so method is called weak supervision.
+Whisper built in another way. Radford et al. collected 680000 hours of audio from internet and also the transcripts for them[9]. the transcripts werent perfect so method is called weak supervision.
  
-Since the training data is very large and mixed the model works on new recordings without any fine tuning and it can handle accents and background noise [32]. same model can also transcribe many languages and can also translate speech to English [32]. Whisper is open source and it comes with 5 size from tiny to large. Bigger models are more accurate but they are slower and they need more memory.
+Since the training data is very large and mixed the model works on new recordings without any fine tuning and it can handle accents and background noise [9]. same model can also transcribe many languages and can also translate speech to English [9]. Whisper is open source and it comes with 5 size from tiny to large. Bigger models are more accurate but they are slower and they need more memory.
  
-One problem is  Whisper can write text even when no one talks. Barański et al. give Whisper an audio that has no speech and it depicted that the model still gives text for most of the sounds [33]. Because of that output should be reviewed before it is utilized in system where wrong understood word can led to problems.
+One problem is  Whisper can write text even when no one talks. Barański et al. give Whisper an audio that has no speech and it depicted that the model still gives text for most of the sounds [10]. Because of that output should be reviewed before it is utilized in system where wrong understood word can led to problems.
  
 ### 2.1.7 Measuring Accuracy
  
@@ -93,7 +93,7 @@ The standard metric of speech recognition is the Word Error Rate (WER). Output o
 WER = \frac{S + D + I}{N}
 ```
  
-A lower WER is better. Models are usually compared on public datasets. LibriSpeech is the most used one for English. It has about 1000 hours of read speech from audiobooks sampled at 16 kHz [34].
+A lower WER is better. Models are usually compared on public datasets. LibriSpeech is the most used one for English. It has about 1000 hours of read speech from audiobooks sampled at 16 kHz [11].
 
 ## 2.2 Spoken Language Understanding
 
@@ -111,7 +111,7 @@ The major challenge is people can say the same thing with various different ways
 
 | Architecture | How it works | Reported strength | Reported weakness |
 | --- | --- | --- | --- |
-| Rule Based Matching | Matches words/phrases to predefined intents | Rules are easy to add, inspect and test. ([37]) | May miss paraphrases that do not match any predefined rule.|
+| Rule Based Matching | Matches words/phrases to predefined intents | Rules are easy to add, inspect and test. ([12]) | May miss paraphrases that do not match any predefined rule.|
 | Cascade | Speech is transcribed, then text is classified and slots are filled | Each module can be improved on its own ([Henry et al., 2026](https://arxiv.org/abs/2606.24910)) | Transcription errors carry into the understanding step ([Bastianelli et al., 2020](https://arxiv.org/abs/2011.13205)) |
 | End-to-end | One model maps audio directly to intent | Joint modelling; much lower latency in a drone study ([Henry et al., 2026](https://arxiv.org/abs/2606.24910)) | Needs paired audio and intent data ([Lugosch et al., 2019](https://arxiv.org/abs/1904.03670)) |
 | Transcript plus LLM | A language model reads the transcript, or alternatives, via a prompt | Few examples needed; new functions are easy to add ([Simões et al., 2024](https://arxiv.org/abs/2407.08658)) | Weaker slot filling and sensitivity to ASR errors ([He and Garner, 2023](https://arxiv.org/abs/2305.13512)) |
@@ -123,23 +123,23 @@ This architecture is the oldest and the basic one. The system has a list of keyw
 Adding rules is simple. The behavior of the system is predictable. This makes it good for safety.. The downside is that the operator can only use the phrases that are in the list. Any sentence that was not, in the list cannot be understood.
 
 ### 2.2.2 Cascade Architecture
-In a cascade architecture speech is first turned into text using a speech recognition or (ASR), module. Then a natural language understanding or NLU module takes that text. Turns it into a semantic frame. This frame includes an intent and the slots that support it. The intent is the action the user wants to do. A slot holds a piece of information that helps explain the action. For example the phrase "Go to waypoint three" might be turned into the intent GO_TO_WAYPOINT with the slot waypoint_id set to 3. The use of text as a step between speech and understanding is a key feature of cascade systems. Even though ASR and NLU can be improved[26] separately splitting them like this can cause problems[27]. Errors from the ASR stage like mishearing "waypoint three”, as "waypoint two " can carry over into the output. That means the system might get the intent right but use the value for a slot. This kind of error adds up. Makes the system less accurate.
+In a cascade architecture speech is first turned into text using a speech recognition or (ASR), module. Then a natural language understanding or NLU module takes that text. Turns it into a semantic frame. This frame includes an intent and the slots that support it. The intent is the action the user wants to do. A slot holds a piece of information that helps explain the action. For example the phrase "Go to waypoint three" might be turned into the intent GO_TO_WAYPOINT with the slot waypoint_id set to 3. The use of text as a step between speech and understanding is a key feature of cascade systems. Even though ASR and NLU can be improved[3] separately splitting them like this can cause problems[4]. Errors from the ASR stage like mishearing "waypoint three”, as "waypoint two " can carry over into the output. That means the system might get the intent right but use the value for a slot. This kind of error adds up. Makes the system less accurate.
 
 ### 2.2.3 End to End Architecture
-End to End architecture used to unify ASR and NLU into one neural architecture. End to End architecture is created by combining ASR and NLU level of recognition units [46]. It directly maps speech to meaning, thus we no longer need transcription at runtime. This is a very important feature since it reduces the latency in time critical environments[47]. The trade off between cascade and End to End architecture is that in End to End architecture a wrong transcript cannot be passed downstream as if it were correct. The model is trained to get the meaning right even if it misses some words, this is the main advantage of End to End architecture compared to Cascade. However it is not perfect and can still mishear important details such as the word "three". The main problem with end to end architecture is the lack of data pairing audio and intent with semantic labels. It's harder to see mistakes of speech recognition because there is no intermediate script to look at. Pre training on larger speech datasets can reduce the amount of task specific labeled data needed[46]. 
+End to End architecture used to unify ASR and NLU into one neural architecture. End to End architecture is created by combining ASR and NLU level of recognition units [13]. It directly maps speech to meaning, thus we no longer need transcription at runtime. This is a very important feature since it reduces the latency in time critical environments[14]. The trade off between cascade and End to End architecture is that in End to End architecture a wrong transcript cannot be passed downstream as if it were correct. The model is trained to get the meaning right even if it misses some words, this is the main advantage of End to End architecture compared to Cascade. However it is not perfect and can still mishear important details such as the word "three". The main problem with end to end architecture is the lack of data pairing audio and intent with semantic labels. It's harder to see mistakes of speech recognition because there is no intermediate script to look at. Pre training on larger speech datasets can reduce the amount of task specific labeled data needed[13].
 
 ### 2.2.4 Transcript plus LLM 
-This is the newest architecture. It is similar to the Cascade architecture in which an ASR first transcribes the sentences, then the LLM receives the transcript in a prompt that describes the supported intents and commands with parameters and expected outcome format. The LLM can classify intents using a task description and a few labeled examples in the prompt without needing a task specific fine tuning[48]. However, studies shows that this architecture has downsides. He and Garner found that only the largest models came close to trained systems on intent classification. Smaller models were not performing well. Models were weaker at filling the parameters and their results also dropped when the transcript has recognition errors [48]. Simões et al. compared three voice pipelines on Tello drone. STT with LLM pipeline reached 0.81 accuracy in 1.2 seconds and direct voice to function model reached 0.99 in 0.02 seconds [49]. So this way is slower and less accurate than a model trained for a fixed command set. Lim et al. connected language models that run on a local computer to a PX4 drone through ROS 2. Some of the models gave accurate flight commands in all tests while another model stayed at 38% [50]. This shows that results depends on which model is selected.
+This is the newest architecture. It is similar to the Cascade architecture in which an ASR first transcribes the sentences, then the LLM receives the transcript in a prompt that describes the supported intents and commands with parameters and expected outcome format. The LLM can classify intents using a task description and a few labeled examples in the prompt without needing a task specific fine tuning[15]. However, studies shows that this architecture has downsides. He and Garner found that only the largest models came close to trained systems on intent classification. Smaller models were not performing well. Models were weaker at filling the parameters and their results also dropped when the transcript has recognition errors [15]. Simões et al. compared three voice pipelines on Tello drone. STT with LLM pipeline reached 0.81 accuracy in 1.2 seconds and direct voice to function model reached 0.99 in 0.02 seconds [16]. So this way is slower and less accurate than a model trained for a fixed command set. Lim et al. connected language models that run on a local computer to a PX4 drone through ROS 2. Some of the models gave accurate flight commands in all tests while another model stayed at 38% [17]. This shows that results depends on which model is selected.
 
 
 ### 2.2.5 Comparison of the Architectures
  
 | Architecture | How it works | Strong side | Weak side |
 | --- | --- | --- | --- |
-| Rule based | Keywords are searched in the text | Simple and predictable [37] | Understands only the expected phrases |
-| Cascade | Speech recognizer then text classifier | Each model can be improved alone | Recognition errors pass to the next step [45] |
-| End to end | One model from audio to intent | Fast and accurate on a fixed command set [47] | Needs audio labeled with intents [46] |
-| Transcript with LLM | Speech recognizer then LLM with a prompt | New commands are added without training | Slower and weaker at slots [48], [49] |
+| Rule based | Keywords are searched in the text | Simple and predictable [12] | Understands only the expected phrases |
+| Cascade | Speech recognizer then text classifier | Each model can be improved alone | Recognition errors pass to the next step [18] |
+| End to end | One model from audio to intent | Fast and accurate on a fixed command set [14] | Needs audio labeled with intents [13] |
+| Transcript with LLM | Speech recognizer then LLM with a prompt | New commands are added without training | Slower and weaker at slots [15], [16] |
  
 The table shows that there is no single best architecture. Rule based and end to end systems are strong when the command set is small and fixed. The LLM based way is better when the commands change often or when the operator speaks freely. For a flying vehicle the output of every architecture should be checked before it is sent because a wrong intent becomes a wrong movement.
 
@@ -161,11 +161,11 @@ The system has two parts, a voice/intent layer and a vehicle control layer, join
 ## 3.1 Literature Review
 
 ### 3.1.1 Swarm Architecture and Topology
-A swarm's architecture sets how UAVs share telemetry and coordinate their flight paths [1], [2]. Swarm UAV architectures mainly divided into three parts and these are centralized systems, semi-centralized (Leader-Follower) systems and decentralized systems.
+A swarm's architecture sets how UAVs share telemetry and coordinate their flight paths [19], [20]. Swarm UAV architectures mainly divided into three parts and these are centralized systems, semi-centralized (Leader-Follower) systems and decentralized systems.
 
 #### Centralized Systems
 
-Early swarm systems are relied on one central control unit, usually a Ground Control Station (GCS) or an internal vehicle on swarm. This center control unit gathers all information collected from the whole members of the swarm. After that, it uses these informations to compute global paths of every members and sends waypoints to each drone. Centralized planning allows to find globally optimal routes, however it creates a single point of failure (SPOF) and increases calculation load on central unit [2], [3]. If the central control unit downs, the entire swarm loses coordination and downs.
+Early swarm systems are relied on one central control unit, usually a Ground Control Station (GCS) or an internal vehicle on swarm. This center control unit gathers all information collected from the whole members of the swarm. After that, it uses these informations to compute global paths of every members and sends waypoints to each drone. Centralized planning allows to find globally optimal routes, however it creates a single point of failure (SPOF) and increases calculation load on central unit [20], [21]. If the central control unit downs, the entire swarm loses coordination and downs.
 
 <p align="center">
   <img src="images/swarm_centralized.png" alt="Swarm Centralized Architecture" width="900" />
@@ -173,7 +173,7 @@ Early swarm systems are relied on one central control unit, usually a Ground Con
 
 #### Leader-Follower Systems
 
-To decrease problems of centralized system, leader-follower system came on to table. Many designs use a leader-follower hierarchy [4], [5], [6]. One defined or selected leader follows the flight path or task while the other drones adjust their velocity and heading to keep target positon and separation offsets [7]. This allows to keep local computation low for the followers, however the swarm still hinges on a single aircraft. If the leader fails or loses its link, the followers must either hold position or run a leader election process to pick a new leader.
+To decrease problems of centralized system, leader-follower system came on to table. Many designs use a leader-follower hierarchy [22], [23], [24]. One defined or selected leader follows the flight path or task while the other drones adjust their velocity and heading to keep target positon and separation offsets [25]. This allows to keep local computation low for the followers, however the swarm still hinges on a single aircraft. If the leader fails or loses its link, the followers must either hold position or run a leader election process to pick a new leader.
 
 <p align="center">
   <img src="images/swarm_leader_member.png" alt="Swarm Leader-Follower Architecture" width="700" />
@@ -181,7 +181,7 @@ To decrease problems of centralized system, leader-follower system came on to ta
 
 #### Fully Distributed Systems
 
-Recent trends on swarm research tend to peer-to-peer (P2P) mesh networks based on consensus theory [2], [7]. Each drone computes its own trajectory by their sensors (their state) and neighbors state that published by them, without need to full and latest information about swarm. When a one of the drone disconnects or fails, its neighbors remove it from their local neighbor list and continue the mission [1], [7]. Removing central coordination eliminates single points of failure and the swarm tolerates packet loss.
+Recent trends on swarm research tend to peer-to-peer (P2P) mesh networks based on consensus theory [20], [25]. Each drone computes its own trajectory by their sensors (their state) and neighbors state that published by them, without need to full and latest information about swarm. When a one of the drone disconnects or fails, its neighbors remove it from their local neighbor list and continue the mission [19], [25]. Removing central coordination eliminates single points of failure and the swarm tolerates packet loss.
 
 <p align="center">
   <img src="images/swarm_distributed.png" alt="Swarm Distributed Architecture" width="700" />
@@ -191,7 +191,7 @@ Recent trends on swarm research tend to peer-to-peer (P2P) mesh networks based o
 
 ### 3.1.2 Distributed Task Allocation
 
-When swarms are discussed, the main consideration is the synchronization between members. Task allocation means that synchronization between members when GCS sends command that change state of swarm. Task allocation are used in mission waypoints, search sectors, and formation slots across the fleet [1], [3]. In multi-UAV missions, it has two parts. One is spatial assignment and other one is temporal scheduling.
+When swarms are discussed, the main consideration is the synchronization between members. Task allocation means that synchronization between members when GCS sends command that change state of swarm. Task allocation are used in mission waypoints, search sectors, and formation slots across the fleet [19], [21]. In multi-UAV missions, it has two parts. One is spatial assignment and other one is temporal scheduling.
 
 #### Types of Allocation
 
@@ -215,25 +215,25 @@ Temporal allocation (timing and synchronization) are used when swarm need synchr
 
 ##### The Hungarian Algorithm (Centralized Benchmark)
 
-Centralized setups often frame task assignment as a bipartite matching problem and solve it with the Hungarian algorithm [2]. This calculates one to one assignment that minimizes cost function that has given, but it requires solving a full global cost matrix on one computer. With this calculation, it requires sending every drone's state to that central node adds telemetry latency and keeps a single point of failure [2], [8].
+Centralized setups often frame task assignment as a bipartite matching problem and solve it with the Hungarian algorithm [20]. This calculates one to one assignment that minimizes cost function that has given, but it requires solving a full global cost matrix on one computer. With this calculation, it requires sending every drone's state to that central node adds telemetry latency and keeps a single point of failure [20], [26].
 
 ##### Gossip Based Auctioning and Slot Matching
 
-Market based auction algorithms allows to UAVs  to bid on tasks or formation slots based on remaining battery life and proximity [1]. Each drone calculates its travel cost to available slots and broadcasts bids over gossip protocols. Auctions converge quickly at low compute cost, though transmission delays can still cause conflicting assignments that require consensus resolution [3].
+Market based auction algorithms allows to UAVs  to bid on tasks or formation slots based on remaining battery life and proximity [19]. Each drone calculates its travel cost to available slots and broadcasts bids over gossip protocols. Auctions converge quickly at low compute cost, though transmission delays can still cause conflicting assignments that require consensus resolution [21].
 
 ##### Consensus-Based Bundle Algorithm (CBBA)
 
-For multi task missions, the CBBA Algorithm handles assignment without a central coordinator [1], [2]. It runs on two phases: an auction phase, where each drone builds a local bundle of tasks ranked by score improvement, and a consensus phase, where immediate neighbors exchange bid lists to settle conflicts deterministically. CBBA avoids duplicate assignments even when communication links are lossy or the topology changes.
+For multi task missions, the CBBA Algorithm handles assignment without a central coordinator [19], [20]. It runs on two phases: an auction phase, where each drone builds a local bundle of tasks ranked by score improvement, and a consensus phase, where immediate neighbors exchange bid lists to settle conflicts deterministically. CBBA avoids duplicate assignments even when communication links are lossy or the topology changes.
 
 
 
 ### 3.1.3 Swarm Formation Control
 
-Formation control on swarms means that keeping swarm members on fixed geometrical form both moving and hovering. Swarm formation strategies generally take one of three forms based on how constraints are defined. These are rigid virtual structures, graph based distributed networks, and loose cohesive swarming [1], [2].
+Formation control on swarms means that keeping swarm members on fixed geometrical form both moving and hovering. Swarm formation strategies generally take one of three forms based on how constraints are defined. These are rigid virtual structures, graph based distributed networks, and loose cohesive swarming [19], [20].
 
 #### Virtual Structure Approaches
 
-The virtual structure approach acts the swarm as a single fixed body moving through the space. Each drone tracks fixed coordinate on that virtual frame as though physically coupled [9], [10]. Li and Liu [9] designed synchronized position controllers for these formations that minimize cross-coupling errors between aircraft. Wen et al. [10] attached rotating reference frames to a moving virtual leader to maintain asymptotic stability during complex 3D maneuvers. Tracking points on a fixed frame keeps the formation geometry accurate. Fixed frame occurs problem on narrow spaces. If one drone encounters a local obstacle or severe problem, the whole virtual frame must translate, rotate, or rescale, which increases control effort on control unit.
+The virtual structure approach acts the swarm as a single fixed body moving through the space. Each drone tracks fixed coordinate on that virtual frame as though physically coupled [27], [28]. Li and Liu [27] designed synchronized position controllers for these formations that minimize cross-coupling errors between aircraft. Wen et al. [28] attached rotating reference frames to a moving virtual leader to maintain asymptotic stability during complex 3D maneuvers. Tracking points on a fixed frame keeps the formation geometry accurate. Fixed frame occurs problem on narrow spaces. If one drone encounters a local obstacle or severe problem, the whole virtual frame must translate, rotate, or rescale, which increases control effort on control unit.
 
 <p align="center">
   <img src="images/swarm_virtual_formation.png" alt="Swarm Virtual Structure Formation" width="700" />
@@ -249,17 +249,17 @@ Graph-based methods replace fixed global frames with an interaction graph, where
 
 ##### Structural and Constraint-Based Graphs
 
-Structural graph methods acts the network topology as static distance constraints, without iterative consensus rounds. Persistent formation control, for example, models the interaction topology as a minimally weighted persistent graph [11], [12]. Each drone enforces these edge weights directly inside its movement controllers contrains or costs as fixed neighbor distances. Because it solves those constraints locally without multi-round consensus messages. With this feature, the swarm avoids convergence delays and inconsistency on lossy links.
+Structural graph methods acts the network topology as static distance constraints, without iterative consensus rounds. Persistent formation control, for example, models the interaction topology as a minimally weighted persistent graph [29], [30]. Each drone enforces these edge weights directly inside its movement controllers contrains or costs as fixed neighbor distances. Because it solves those constraints locally without multi-round consensus messages. With this feature, the swarm avoids convergence delays and inconsistency on lossy links.
 
 ##### Consensus-Based Dynamic Graphs
 
-Consensus-based graph methods coordinate drones dynamically by sharing position, velocity, and formation offsets over active communication links [5], [7], [13], [14]. Each swarm member runs a distributed feedback law that tries to reduce tracking error relative to its neighbors.
+Consensus-based graph methods coordinate drones dynamically by sharing position, velocity, and formation offsets over active communication links [23], [25], [31], [32]. Each swarm member runs a distributed feedback law that tries to reduce tracking error relative to its neighbors.
 
-Liu et al. [13] showed that consensus protocols over fixed graphs guarantee stability and velocity convergence during formation changes. When packet drops or range limits cause time-varying topologies, Dong et al. [7], [14] proved that formation tracking remains stable as long as the communication graph stays connected over time. Han et al. [5] showed that directed containment graphs keep follower drones inside the safe boundary spanned by moving leaders. Consensus allows to the formation deform around obstacles and recover without a central computer, when the network has enough network bandwidth to converge until control loop deadlines end.
+Liu et al. [31] showed that consensus protocols over fixed graphs guarantee stability and velocity convergence during formation changes. When packet drops or range limits cause time-varying topologies, Dong et al. [25], [32] proved that formation tracking remains stable as long as the communication graph stays connected over time. Han et al. [23] showed that directed containment graphs keep follower drones inside the safe boundary spanned by moving leaders. Consensus allows to the formation deform around obstacles and recover without a central computer, when the network has enough network bandwidth to converge until control loop deadlines end.
 
 #### Loose Formation Approaches
 
-When exact geometric slots are not needed, such as during open-field transit, wide-area search, or loitering, swarms use loose formation control [6], [12]. Decentralized cohesive controllers keep distances between swarm members within a safe minimum and maximum range. Bayezit and Fidan [12] implemented cohesive controllers with smooth switching functions and virtual target tracking to hold the group together without constant high-frequency adjustments. Hafez et al. [6] combined Reynolds flocking rules (separation, cohesion, and alignment) with predictive control so multirotor swarms can deform around obstacles. Loose formations lower actuator control, save battery, and lowers conserns about slot allocation when turbulence or obstacles deform the swarm formation.
+When exact geometric slots are not needed, such as during open-field transit, wide-area search, or loitering, swarms use loose formation control [24], [30]. Decentralized cohesive controllers keep distances between swarm members within a safe minimum and maximum range. Bayezit and Fidan [30] implemented cohesive controllers with smooth switching functions and virtual target tracking to hold the group together without constant high-frequency adjustments. Hafez et al. [24] combined Reynolds flocking rules (separation, cohesion, and alignment) with predictive control so multirotor swarms can deform around obstacles. Loose formations lower actuator control, save battery, and lowers conserns about slot allocation when turbulence or obstacles deform the swarm formation.
 
 <p align="center">
   <img src="images/swarm_loose_formation.png" alt="Swarm Loose Cohesive Formation" width="700" />
@@ -269,25 +269,25 @@ When exact geometric slots are not needed, such as during open-field transit, wi
 
 ### 3.1.4 Swarm Movement Controller Architectures
 
-Trajectory tracking in multirotor swarms generally uses one of three control strategies [15].
+Trajectory tracking in multirotor swarms generally uses one of three control strategies [33].
 
 #### Classical Cascaded Linear Tracking (PID and LQR)
 
-Cascaded PID and LQR architectures separate translational tracking from attitude dynamics [15]. They are very light to compute, but they rely on near hover assumptions when on multicopters and cannot handle fast maneuvers accurectly on high drag. Since linear controllers do not enforce hard limits on states or actuators, rapid setpoint changes risk actuator saturation and trajectory overshoot in close formations.
+Cascaded PID and LQR architectures separate translational tracking from attitude dynamics [33]. They are very light to compute, but they rely on near hover assumptions when on multicopters and cannot handle fast maneuvers accurectly on high drag. Since linear controllers do not enforce hard limits on states or actuators, rapid setpoint changes risk actuator saturation and trajectory overshoot in close formations.
 
 #### Nonlinear and Robust Controllers (SMC and Backstepping)
 
-Nonlinear schemes like Sliding Mode Control (SMC) and backstepping model 6-DOF airframe dynamics directly and reject wind disturbances [15], [16]. However, they are reactive, can cause high-frequency actuator chattering, and lack a built-in way to enforce velocity, acceleration, or separation limits over a future horizon.
+Nonlinear schemes like Sliding Mode Control (SMC) and backstepping model 6-DOF airframe dynamics directly and reject wind disturbances [33], [34]. However, they are reactive, can cause high-frequency actuator chattering, and lack a built-in way to enforce velocity, acceleration, or separation limits over a future horizon.
 
 #### Distributed Model Predictive Control (DMPC)
 
-Distributed Model Predictive Control (DMPC) avoids central processing bottlenecks by having each drone solve a constrained quadratic optimization problem locally over a receding horizon [6], [17]:
+Distributed Model Predictive Control (DMPC) avoids central processing bottlenecks by having each drone solve a constrained quadratic optimization problem locally over a receding horizon [24], [35]:
 
 ```math
 \min_{\mathbf{u}_i} \sum_{k=0}^{N_p} \left( \|\mathbf{x}_i(k) - \mathbf{x}_{ref,i}(k)\|_{\mathbf{Q}}^2 + \|\mathbf{u}_i(k)\|_{\mathbf{R}}^2 \right) \quad \text{s.t.} \quad \mathbf{x}_{min} \le \mathbf{x}_i \le \mathbf{x}_{max}, \quad \mathbf{u}_{min} \le \mathbf{u}_i \le \mathbf{u}_{max}
 ```
 
-Adding physical airframe tilt lag as a first-order acceleration filter in the state model lets DMPC account for motor and attitude inertia during prediction, which prevents overshoot and maintains safe separation between vehicles [15], [16].
+Adding physical airframe tilt lag as a first-order acceleration filter in the state model lets DMPC account for motor and attitude inertia during prediction, which prevents overshoot and maintains safe separation between vehicles [33], [34].
 
 
 ## 3.2 Technology Review & Architecture Rationale
@@ -309,103 +309,109 @@ Adding physical airframe tilt lag as a first-order acceleration filter in the st
 
 # 4. References
 
-[1] Y. Zhou, B. Rao, and W. Wang, "UAV swarm intelligence: Recent advances and future trends," *IEEE Access*, vol. 8, pp. 183856–183878, 2020, doi: 10.1109/ACCESS.2020.3028865.
+[1] D. R. Reddy, “Speech recognition by machine: A review,” Proceedings of the IEEE, c. 64, sayı 4, ss. 501–531, 1976.
 
-[2] Y. Alqudsi and M. Makaraci, "UAV swarms: research, challenges, and future directions," *Journal of Engineering and Applied Science*, vol. 72, no. 1, Art. no. 12, 2025, doi: 10.1186/s44147-025-00582-3.
+[2] S. Davis and P. Mermelstein, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences," IEEE Transactions on Acoustics, Speech, and Signal Processing, vol. 28, no. 4, pp. 357–366, Aug. 1980, doi: 10.1109/TASSP.1980.1163420.
 
-[3] R. W. Beard and T. W. McLain, "Multiple UAV cooperative search under collision avoidance and limited range communication constraints," in *Proc. 42nd IEEE Int. Conf. Decision and Control (CDC)*, Maui, HI, USA, Dec. 2003, vol. 1, pp. 25–30, doi: 10.1109/CDC.2003.1272530.
+[3] L. R. Rabiner, "A tutorial on hidden Markov models and selected applications in speech recognition," Proceedings of the IEEE, vol. 77, no. 2, pp. 257–286, Feb. 1989, doi: 10.1109/5.18626.
 
-[4] K. Choutri, M. Lagha, L. Dala, and M. Lipatov, "Quadrotors UAVs swarming control under leader-followers formation," in *Proc. 22nd Int. Conf. System Theory, Control and Computing (ICSTCC)*, Sinaia, Romania, Oct. 2018, pp. 794–799, doi: 10.1109/ICSTCC.2018.8540747.
+[4] G. Hinton et al., "Deep neural networks for acoustic modeling in speech recognition: The shared views of four research groups," IEEE Signal Processing Magazine, vol. 29, no. 6, pp. 82–97, Nov. 2012, doi: 10.1109/MSP.2012.2205597.
 
-[5] T. Han, M. Chi, Z.-H. Guan, B. Hu, J.-W. Xiao, and Y. Huang, "Distributed three-dimensional formation containment control of multiple unmanned aerial vehicle systems," *Asian Journal of Control*, vol. 19, no. 3, pp. 1103–1113, May 2017, doi: 10.1002/asjc.1445.
+[5] A. Graves, S. Fernández, F. Gomez, and J. Schmidhuber, "Connectionist temporal classification: Labelling unsegmented sequence data with recurrent neural networks," in Proc. 23rd Int. Conf. Machine Learning (ICML), 2006, pp. 369–376, doi: 10.1145/1143844.1143891.
 
-[6] A. T. Hafez, S. N. Givigi, and S. Yousefi, "Unmanned aerial vehicles formation using learning based model predictive control," *Asian Journal of Control*, vol. 20, no. 3, pp. 1014–1026, May 2018, doi: 10.1002/asjc.1774.
+[6] W. Chan, N. Jaitly, Q. Le, and O. Vinyals, "Listen, attend and spell: A neural network for large vocabulary conversational speech recognition," in Proc. IEEE Int. Conf. Acoustics, Speech and Signal Processing (ICASSP), 2016, pp. 4960–4964, doi: 10.1109/ICASSP.2016.7472621.
 
-[7] X. Dong, Y. Zhou, Z. Ren, and Y. Zhong, "Time-varying formation control for unmanned aerial vehicles with switching interaction topologies," *Control Engineering Practice*, vol. 46, pp. 26–36, Jan. 2016, doi: 10.1016/j.conengprac.2015.10.001.
+[7] A. Vaswani et al., "Attention is all you need," in Advances in Neural Information Processing Systems (NeurIPS), vol. 30, 2017, arXiv:1706.03762.
 
-[8] Z. Zhou, J. Feng, B. Gu, B. Ai, S. Mumtaz, J. Rodriguez, and M. Guizani, "When mobile crowd sensing meets UAV: Energy-efficient task assignment and route planning," *IEEE Transactions on Communications*, vol. 66, no. 11, pp. 5526–5538, Nov. 2018, doi: 10.1109/TCOMM.2018.2857461.
+[8] A. Baevski, H. Zhou, A. Mohamed, and M. Auli, "wav2vec 2.0: A framework for self-supervised learning of speech representations," in Advances in Neural Information Processing Systems (NeurIPS), vol. 33, 2020, arXiv:2006.11477.
 
-[9] N. H. M. Li and H. H. T. Liu, "Formation UAV flight control using virtual structure and motion synchronization," in *Proc. American Control Conf. (ACC)*, Seattle, WA, USA, Jun. 2008, pp. 1782–1787, doi: 10.1109/ACC.2008.4586750.
+[9] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever, "Robust speech recognition via large-scale weak supervision," in Proc. 40th Int. Conf. Machine Learning (ICML), PMLR vol. 202, 2023, pp. 28492–28518, arXiv:2212.04356.
 
-[10] J. Wen, G. Zhao, S. Huang, and C. Zhao, "UAV three-dimensional formation keeping controller design," in *Proc. Chinese Automation Congress (CAC)*, Hangzhou, China, Nov. 2019, pp. 4603–4608, doi: 10.1109/CAC48633.2019.8997342.
+[10] M. Barański, J. Jasiński, J. Bartolewska, S. Kacprzak, M. Witkowski, and K. Kowalczyk, "Investigation of Whisper ASR hallucinations induced by non-speech audio," in Proc. IEEE Int. Conf. Acoustics, Speech and Signal Processing (ICASSP), 2025, arXiv:2501.11378.
 
-[11] D. Yu and C. L. P. Chen, "Distributed generation and control of persistent formation for multi-agent systems," in *Proc. 4th Int. Conf. Information, Cybernetics and Computational Social Systems (ICCSS)*, Dalian, China, Jul. 2017, pp. 142–147, doi: 10.1109/ICCSS.2017.8091401.
+[11] V. Panayotov, G. Chen, D. Povey, and S. Khudanpur, "Librispeech: An ASR corpus based on public domain audio books," in Proc. IEEE Int. Conf. Acoustics, Speech and Signal Processing (ICASSP), 2015, pp. 5206–5210, doi: 10.1109/ICASSP.2015.7178964.
 
-[12] İ. Bayezit and B. Fidan, "Distributed cohesive motion control of flight vehicle formations," *IEEE Transactions on Industrial Electronics*, vol. 60, no. 12, pp. 5763–5772, Dec. 2013, doi: 10.1109/TIE.2012.2235391.
+[12] R. Contreras, A. Ayala, and F. Cruz, "Unmanned aerial vehicle control through domain-based automatic speech recognition," Computers, vol. 9, no. 3, Art. no. 75, 2020, doi: 10.3390/computers9030075.
 
-[13] L. Liu, X. Liang, C. Zhu, and L. He, "Distributed cooperative control for UAV swarm formation reconfiguration based on consensus theory," in *Proc. 2nd Int. Conf. Robotics and Automation Engineering (ICRAE)*, Shanghai, China, Dec. 2017, pp. 294–298, doi: 10.1109/ICRAE.2017.8291392.
+[13] L. Lugosch, M. Ravanelli, P. Ignoto, V. S. Tomar, and Y. Bengio, "Speech model pre-training for end-to-end spoken language understanding," in Proc. Interspeech, 2019, arXiv:1904.03670.
 
-[14] X. Dong, Y. Zhou, Z. Ren, and Y. Zhong, "Time-varying formation tracking for second-order multi-agent systems subjected to switching topologies with application to quadrotor formation flying," *IEEE Transactions on Industrial Electronics*, vol. 64, no. 6, pp. 5014–5024, Jun. 2017, doi: 10.1109/TIE.2016.2593656.
+[14] A. Henry, S. Rossato, C. Graff, S. Huet, and J.-E. Gomez-Balderas, "End-to-end voice intent recognition for spontaneous human-drone interaction with naive users," 2026, arXiv:2606.24910.
 
-[15] H. Mo and G. Farid, "Nonlinear and adaptive intelligent control techniques for quadrotor UAV – A survey," *Asian Journal of Control*, vol. 21, no. 2, pp. 989–1008, Mar. 2019, doi: 10.1002/asjc.1758.
+[15] M. He and P. N. Garner, "Can ChatGPT detect intent? Evaluating large language models for spoken language understanding," 2023, arXiv:2305.13512.
 
-[16] S. Islam, P. X. Liu, and A. El Saddik, "Robust control of four-rotor unmanned aerial vehicle with disturbance uncertainty," *IEEE Transactions on Industrial Electronics*, vol. 62, no. 3, pp. 1563–1571, Mar. 2015, doi: 10.1109/TIE.2014.2365441.
+[16] L. E. P. Simões, R. M. Silva, L. B. Rodrigues, and G. R. da Silva, "Evaluating voice command pipelines for drone control: From STT and LLM to direct classification and Siamese networks," 2024, arXiv:2407.08658.
 
-[17] Y. Liu, J. M. Montenbruck, D. Zelazo, M. Odelga, S. Rajappa, H. H. Bülthoff, F. Allgöwer, and A. Zell, "A distributed control approach to formation balancing and maneuvering of multiple multirotor UAVs," *IEEE Transactions on Robotics*, vol. 34, no. 4, pp. 870–882, Aug. 2018, doi: 10.1109/TRO.2018.2853606.
+[17] S. K. Lim et al., "Taking flight with dialogue: Enabling natural language control for PX4-based drone agent," 2025, arXiv:2506.07509.
 
-[18] Y. Fu, Y. Zhang, and X. Yu, "An advanced sense and collision avoidance strategy for unmanned aerial vehicles in landing phase," *IEEE Aerospace and Electronic Systems Magazine*, vol. 31, no. 9, pp. 40–52, Sep. 2016, doi: 10.1109/MAES.2016.150166.
+[18] E. Bastianelli, A. Vanzo, P. Swietojanski, and V. Rieser, "SLURP: A spoken language understanding resource package," in Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP), 2020, arXiv:2011.13205.
 
-[19] J. Wang and M. Xin, "Integrated optimal formation control of multiple unmanned aerial vehicles," *IEEE Transactions on Control Systems Technology*, vol. 21, no. 5, pp. 1731–1744, Sep. 2013, doi: 10.1109/TCST.2012.2218815.
+[19] Y. Zhou, B. Rao, and W. Wang, "UAV swarm intelligence: Recent advances and future trends," *IEEE Access*, vol. 8, pp. 183856–183878, 2020, doi: 10.1109/ACCESS.2020.3028865.
 
-[20] G.-C. Luo, J.-Q. Yu, Y.-S. Mei, and S.-Y. Zhang, "UAV path planning in mixed-obstacle environment via artificial potential field method improved by additional control force," *Asian Journal of Control*, vol. 17, no. 5, pp. 1600–1610, Sep. 2015, doi: 10.1002/asjc.960.
+[20] Y. Alqudsi and M. Makaraci, "UAV swarms: research, challenges, and future directions," *Journal of Engineering and Applied Science*, vol. 72, no. 1, Art. no. 12, 2025, doi: 10.1186/s44147-025-00582-3.
 
-[21] J. Zhang, J. Yan, and P. Zhang, "Fixed-wing UAV formation control design with collision avoidance based on an improved artificial potential field," *IEEE Access*, vol. 6, pp. 78342–78351, 2018, doi: 10.1109/ACCESS.2018.2885003.
+[21] R. W. Beard and T. W. McLain, "Multiple UAV cooperative search under collision avoidance and limited range communication constraints," in *Proc. 42nd IEEE Int. Conf. Decision and Control (CDC)*, Maui, HI, USA, Dec. 2003, vol. 1, pp. 25–30, doi: 10.1109/CDC.2003.1272530.
 
-[22] S.-C. Han, H. Bang, and C.-S. Yoo, "Proportional navigation-based collision avoidance for UAVs," *International Journal of Control, Automation, and Systems*, vol. 7, no. 4, pp. 553–565, Aug. 2009, doi: 10.1007/s12555-009-0407-1.
+[22] K. Choutri, M. Lagha, L. Dala, and M. Lipatov, "Quadrotors UAVs swarming control under leader-followers formation," in *Proc. 22nd Int. Conf. System Theory, Control and Computing (ICSTCC)*, Sinaia, Romania, Oct. 2018, pp. 794–799, doi: 10.1109/ICSTCC.2018.8540747.
 
-[23] Y. Lin and S. Saripalli, "Sampling-based path planning for UAV collision avoidance," *IEEE Transactions on Intelligent Transportation Systems*, vol. 18, no. 11, pp. 3179–3192, Nov. 2017, doi: 10.1109/TITS.2017.2673778.
+[23] T. Han, M. Chi, Z.-H. Guan, B. Hu, J.-W. Xiao, and Y. Huang, "Distributed three-dimensional formation containment control of multiple unmanned aerial vehicle systems," *Asian Journal of Control*, vol. 19, no. 3, pp. 1103–1113, May 2017, doi: 10.1002/asjc.1445.
 
-[24] D. R. Reddy, “Speech recognition by machine: A review,” Proceedings of the IEEE, c. 64, sayı 4, ss. 501–531, 1976.
+[24] A. T. Hafez, S. N. Givigi, and S. Yousefi, "Unmanned aerial vehicles formation using learning based model predictive control," *Asian Journal of Control*, vol. 20, no. 3, pp. 1014–1026, May 2018, doi: 10.1002/asjc.1774.
 
-[25] A. Baevski, H. Zhou, A. Mohamed ve M. Auli, “wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations,” 2020, arXiv:2006.11477.
+[25] X. Dong, Y. Zhou, Z. Ren, and Y. Zhong, "Time-varying formation control for unmanned aerial vehicles with switching interaction topologies," *Control Engineering Practice*, vol. 46, pp. 26–36, Jan. 2016, doi: 10.1016/j.conengprac.2015.10.001.
 
-[26] L. R. Rabiner, "A tutorial on hidden Markov models and selected applications in speech recognition," Proceedings of the IEEE, vol. 77, no. 2, pp. 257–286, Feb. 1989, doi: 10.1109/5.18626.
+[26] Z. Zhou, J. Feng, B. Gu, B. Ai, S. Mumtaz, J. Rodriguez, and M. Guizani, "When mobile crowd sensing meets UAV: Energy-efficient task assignment and route planning," *IEEE Transactions on Communications*, vol. 66, no. 11, pp. 5526–5538, Nov. 2018, doi: 10.1109/TCOMM.2018.2857461.
 
-[27] G. Hinton et al., "Deep neural networks for acoustic modeling in speech recognition: The shared views of four research groups," IEEE Signal Processing Magazine, vol. 29, no. 6, pp. 82–97, Nov. 2012, doi: 10.1109/MSP.2012.2205597.
+[27] N. H. M. Li and H. H. T. Liu, "Formation UAV flight control using virtual structure and motion synchronization," in *Proc. American Control Conf. (ACC)*, Seattle, WA, USA, Jun. 2008, pp. 1782–1787, doi: 10.1109/ACC.2008.4586750.
 
-[28] A. Graves, S. Fernández, F. Gomez, and J. Schmidhuber, "Connectionist temporal classification: Labelling unsegmented sequence data with recurrent neural networks," in Proc. 23rd Int. Conf. Machine Learning (ICML), 2006, pp. 369–376, doi: 10.1145/1143844.1143891.
+[28] J. Wen, G. Zhao, S. Huang, and C. Zhao, "UAV three-dimensional formation keeping controller design," in *Proc. Chinese Automation Congress (CAC)*, Hangzhou, China, Nov. 2019, pp. 4603–4608, doi: 10.1109/CAC48633.2019.8997342.
 
-[29] W. Chan, N. Jaitly, Q. Le, and O. Vinyals, "Listen, attend and spell: A neural network for large vocabulary conversational speech recognition," in Proc. IEEE Int. Conf. Acoustics, Speech and Signal Processing (ICASSP), 2016, pp. 4960–4964, doi: 10.1109/ICASSP.2016.7472621.
+[29] D. Yu and C. L. P. Chen, "Distributed generation and control of persistent formation for multi-agent systems," in *Proc. 4th Int. Conf. Information, Cybernetics and Computational Social Systems (ICCSS)*, Dalian, China, Jul. 2017, pp. 142–147, doi: 10.1109/ICCSS.2017.8091401.
 
-[30] A. Vaswani et al., "Attention is all you need," in Advances in Neural Information Processing Systems (NeurIPS), vol. 30, 2017, arXiv:1706.03762.
+[30] İ. Bayezit and B. Fidan, "Distributed cohesive motion control of flight vehicle formations," *IEEE Transactions on Industrial Electronics*, vol. 60, no. 12, pp. 5763–5772, Dec. 2013, doi: 10.1109/TIE.2012.2235391.
 
-[31] A. Baevski, H. Zhou, A. Mohamed, and M. Auli, "wav2vec 2.0: A framework for self-supervised learning of speech representations," in Advances in Neural Information Processing Systems (NeurIPS), vol. 33, 2020, arXiv:2006.11477.
+[31] L. Liu, X. Liang, C. Zhu, and L. He, "Distributed cooperative control for UAV swarm formation reconfiguration based on consensus theory," in *Proc. 2nd Int. Conf. Robotics and Automation Engineering (ICRAE)*, Shanghai, China, Dec. 2017, pp. 294–298, doi: 10.1109/ICRAE.2017.8291392.
 
-[32] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever, "Robust speech recognition via large-scale weak supervision," in Proc. 40th Int. Conf. Machine Learning (ICML), PMLR vol. 202, 2023, pp. 28492–28518, arXiv:2212.04356.
+[32] X. Dong, Y. Zhou, Z. Ren, and Y. Zhong, "Time-varying formation tracking for second-order multi-agent systems subjected to switching topologies with application to quadrotor formation flying," *IEEE Transactions on Industrial Electronics*, vol. 64, no. 6, pp. 5014–5024, Jun. 2017, doi: 10.1109/TIE.2016.2593656.
 
-[33] M. Barański, J. Jasiński, J. Bartolewska, S. Kacprzak, M. Witkowski, and K. Kowalczyk, "Investigation of Whisper ASR hallucinations induced by non-speech audio," in Proc. IEEE Int. Conf. Acoustics, Speech and Signal Processing (ICASSP), 2025, arXiv:2501.11378.
+[33] H. Mo and G. Farid, "Nonlinear and adaptive intelligent control techniques for quadrotor UAV – A survey," *Asian Journal of Control*, vol. 21, no. 2, pp. 989–1008, Mar. 2019, doi: 10.1002/asjc.1758.
 
-[34] V. Panayotov, G. Chen, D. Povey, and S. Khudanpur, "Librispeech: An ASR corpus based on public domain audio books," in Proc. IEEE Int. Conf. Acoustics, Speech and Signal Processing (ICASSP), 2015, pp. 5206–5210, doi: 10.1109/ICASSP.2015.7178964.
+[34] S. Islam, P. X. Liu, and A. El Saddik, "Robust control of four-rotor unmanned aerial vehicle with disturbance uncertainty," *IEEE Transactions on Industrial Electronics*, vol. 62, no. 3, pp. 1563–1571, Mar. 2015, doi: 10.1109/TIE.2014.2365441.
 
-[35] D. Tezza and M. Andujar, "The state-of-the-art of human–drone interaction: A survey," IEEE Access, vol. 7, pp. 167438–167454, 2019, doi: 10.1109/ACCESS.2019.2953900.
+[35] Y. Liu, J. M. Montenbruck, D. Zelazo, M. Odelga, S. Rajappa, H. H. Bülthoff, F. Allgöwer, and A. Zell, "A distributed control approach to formation balancing and maneuvering of multiple multirotor UAVs," *IEEE Transactions on Robotics*, vol. 34, no. 4, pp. 870–882, Aug. 2018, doi: 10.1109/TRO.2018.2853606.
 
-[36] R. A. Suárez Fernández, J. L. Sanchez-Lopez, C. Sampedro, H. Bavle, M. Molina, and P. Campoy, "Natural user interfaces for human-drone multi-modal interaction," in Proc. Int. Conf. Unmanned Aircraft Systems (ICUAS), Arlington, VA, USA, Jun. 2016, pp. 1013–1022, doi:10.1109/ICUAS.2016.7502665 .
+<!-- 
+These are citations that we used in previus revisions 
+These are here in case we use them again
 
-[37] R. Contreras, A. Ayala, and F. Cruz, "Unmanned aerial vehicle control through domain-based automatic speech recognition," Computers, vol. 9, no. 3, Art. no. 75, 2020, doi: 10.3390/computers9030075.
+[36] Y. Fu, Y. Zhang, and X. Yu, "An advanced sense and collision avoidance strategy for unmanned aerial vehicles in landing phase," *IEEE Aerospace and Electronic Systems Magazine*, vol. 31, no. 9, pp. 40–52, Sep. 2016, doi: 10.1109/MAES.2016.150166.
 
-[38] K. Choutri, M. Lagha, S. Meshoul, M. Batouche, Y. Kacel, and N. Mebarkia, "A multi-lingual speech recognition-based framework to human-drone interaction," Electronics, vol. 11, no. 12, Art. no. 1829, 2022, doi: 10.3390/electronics11121829.
+[37] J. Wang and M. Xin, "Integrated optimal formation control of multiple unmanned aerial vehicles," *IEEE Transactions on Control Systems Technology*, vol. 21, no. 5, pp. 1731–1744, Sep. 2013, doi: 10.1109/TCST.2012.2218815.
 
-[39] J.-S. Park and N. Geng, "In-vehicle speech recognition for voice-driven UAV control in a collaborative environment of MAV and UAV," Aerospace, vol. 10, no. 10, Art. no. 841, 2023, doi: 10.3390/aerospace10100841.
+[38] G.-C. Luo, J.-Q. Yu, Y.-S. Mei, and S.-Y. Zhang, "UAV path planning in mixed-obstacle environment via artificial potential field method improved by additional control force," *Asian Journal of Control*, vol. 17, no. 5, pp. 1600–1610, Sep. 2015, doi: 10.1002/asjc.960.
 
-[40] E. Tengan, T. Dietzen, S. Ruiz, M. Alkmim, J. Cardenuto, and T. van Waterschoot, "Speech enhancement using ego-noise references with a microphone array embedded in an unmanned aerial vehicle," in Proc. 24th Int. Congress on Acoustics (ICA), Gyeongju, South Korea, Oct. 2022, arXiv:2211.02690.
+[39] J. Zhang, J. Yan, and P. Zhang, "Fixed-wing UAV formation control design with collision avoidance based on an improved artificial potential field," *IEEE Access*, vol. 6, pp. 78342–78351, 2018, doi: 10.1109/ACCESS.2018.2885003.
 
-[41] P. Warden, "Speech commands: A dataset for limited-vocabulary speech recognition," 2018, arXiv:1804.03209.
+[40] S.-C. Han, H. Bang, and C.-S. Yoo, "Proportional navigation-based collision avoidance for UAVs," *International Journal of Control, Automation, and Systems*, vol. 7, no. 4, pp. 553–565, Aug. 2009, doi: 10.1007/s12555-009-0407-1.
 
-[42] A. Koubaa, A. Allouch, M. Alajlan, Y. Javed, A. Belghith, and M. Khalgui, "Micro air vehicle link (MAVLink) in a nutshell: A survey," IEEE Access, vol. 7, pp. 87658–87680, 2019, doi: 10.1109/ACCESS.2019.2924410.
+[41] Y. Lin and S. Saripalli, "Sampling-based path planning for UAV collision avoidance," *IEEE Transactions on Intelligent Transportation Systems*, vol. 18, no. 11, pp. 3179–3192, Nov. 2017, doi: 10.1109/TITS.2017.2673778.
 
-[43] S. Rella, "Essential guide to automatic speech recognition technology," NVIDIA Technical Blog, Aug. 8, 2022. [Online]. Available: https://developer.nvidia.com/blog/essential-guide-to-automatic-speech-recognition-technology/ (accessed Nov. 13, 2026).
-[44] Q. Chen, Z. Zhuo, and W. Wang, "BERT for joint intent classification and slot filling," 2019, arXiv:1902.10909.
+[42] D. Tezza and M. Andujar, "The state-of-the-art of human–drone interaction: A survey," IEEE Access, vol. 7, pp. 167438–167454, 2019, doi: 10.1109/ACCESS.2019.2953900.
 
-[45] E. Bastianelli, A. Vanzo, P. Swietojanski, and V. Rieser, "SLURP: A spoken language understanding resource package," in Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP), 2020, arXiv:2011.13205.
+[43] R. A. Suárez Fernández, J. L. Sanchez-Lopez, C. Sampedro, H. Bavle, M. Molina, and P. Campoy, "Natural user interfaces for human-drone multi-modal interaction," in Proc. Int. Conf. Unmanned Aircraft Systems (ICUAS), Arlington, VA, USA, Jun. 2016, pp. 1013–1022, doi:10.1109/ICUAS.2016.7502665 .
 
-[46] L. Lugosch, M. Ravanelli, P. Ignoto, V. S. Tomar, and Y. Bengio, "Speech model pre-training for end-to-end spoken language understanding," in Proc. Interspeech, 2019, arXiv:1904.03670.
+[44] K. Choutri, M. Lagha, S. Meshoul, M. Batouche, Y. Kacel, and N. Mebarkia, "A multi-lingual speech recognition-based framework to human-drone interaction," Electronics, vol. 11, no. 12, Art. no. 1829, 2022, doi: 10.3390/electronics11121829.
 
-[47] A. Henry, S. Rossato, C. Graff, S. Huet, and J.-E. Gomez-Balderas, "End-to-end voice intent recognition for spontaneous human-drone interaction with naive users," 2026, arXiv:2606.24910.
+[45] J.-S. Park and N. Geng, "In-vehicle speech recognition for voice-driven UAV control in a collaborative environment of MAV and UAV," Aerospace, vol. 10, no. 10, Art. no. 841, 2023, doi: 10.3390/aerospace10100841.
 
-[48] M. He and P. N. Garner, "Can ChatGPT detect intent? Evaluating large language models for spoken language understanding," 2023, arXiv:2305.13512.
+[46] E. Tengan, T. Dietzen, S. Ruiz, M. Alkmim, J. Cardenuto, and T. van Waterschoot, "Speech enhancement using ego-noise references with a microphone array embedded in an unmanned aerial vehicle," in Proc. 24th Int. Congress on Acoustics (ICA), Gyeongju, South Korea, Oct. 2022, arXiv:2211.02690.
 
-[49] L. E. P. Simões, R. M. Silva, L. B. Rodrigues, and G. R. da Silva, "Evaluating voice command pipelines for drone control: From STT and LLM to direct classification and Siamese networks," 2024, arXiv:2407.08658.
+[47] P. Warden, "Speech commands: A dataset for limited-vocabulary speech recognition," 2018, arXiv:1804.03209.
 
-[50] S. K. Lim et al., "Taking flight with dialogue: Enabling natural language control for PX4-based drone agent," 2025, arXiv:2506.07509.
+[48] A. Koubaa, A. Allouch, M. Alajlan, Y. Javed, A. Belghith, and M. Khalgui, "Micro air vehicle link (MAVLink) in a nutshell: A survey," IEEE Access, vol. 7, pp. 87658–87680, 2019, doi: 10.1109/ACCESS.2019.2924410.
 
+[49] S. Rella, "Essential guide to automatic speech recognition technology," NVIDIA Technical Blog, Aug. 8, 2022. [Online]. Available: https://developer.nvidia.com/blog/essential-guide-to-automatic-speech-recognition-technology/ (accessed Nov. 13, 2026).
+
+[50] Q. Chen, Z. Zhuo, and W. Wang, "BERT for joint intent classification and slot filling," 2019, arXiv:1902.10909.
+ -->
+ 
 </div>
