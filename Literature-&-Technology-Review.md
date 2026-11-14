@@ -418,8 +418,57 @@ Adding physical airframe tilt lag as a first-order acceleration filter in the st
 
 [25] A. Baevski, H. Zhou, A. Mohamed ve M. Auli, “wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations,” 2020, arXiv:2006.11477.
 
-[26] A. Henry, S. Rossato, C. Graff, S. Huet, and J.-E. Gomez-Balderas, “End-to-end voice intent recognition for spontaneous human-drone interaction with naive users,” *arXiv preprint arXiv:2606.24910*, Jun. 2026, doi: 10.48550/arXiv.2606.24910.
+[24] D. R. Reddy, "Speech recognition by machine: A review," Proceedings of the IEEE, vol. 64, no. 4, pp. 501–531, Apr. 1976, doi: 10.1109/PROC.1976.10158.
 
-[27] E. Bastianelli, A. Vanzo, P. Swietojanski, and V. Rieser, “SLURP: A spoken language understanding resource package,” arXiv preprint arXiv:2011.13205, Nov. 2020, doi: 10.48550/arXiv.2011.13205.
+[25] S. Davis and P. Mermelstein, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences," IEEE Transactions on Acoustics, Speech, and Signal Processing, vol. 28, no. 4, pp. 357–366, Aug. 1980, doi: 10.1109/TASSP.1980.1163420.
+
+[26] L. R. Rabiner, "A tutorial on hidden Markov models and selected applications in speech recognition," Proceedings of the IEEE, vol. 77, no. 2, pp. 257–286, Feb. 1989, doi: 10.1109/5.18626.
+
+[27] G. Hinton et al., "Deep neural networks for acoustic modeling in speech recognition: The shared views of four research groups," IEEE Signal Processing Magazine, vol. 29, no. 6, pp. 82–97, Nov. 2012, doi: 10.1109/MSP.2012.2205597.
+
+[28] A. Graves, S. Fernández, F. Gomez, and J. Schmidhuber, "Connectionist temporal classification: Labelling unsegmented sequence data with recurrent neural networks," in Proc. 23rd Int. Conf. Machine Learning (ICML), 2006, pp. 369–376, doi: 10.1145/1143844.1143891.
+
+[29] W. Chan, N. Jaitly, Q. Le, and O. Vinyals, "Listen, attend and spell: A neural network for large vocabulary conversational speech recognition," in Proc. IEEE Int. Conf. Acoustics, Speech and Signal Processing (ICASSP), 2016, pp. 4960–4964, doi: 10.1109/ICASSP.2016.7472621.
+
+[30] A. Vaswani et al., "Attention is all you need," in Advances in Neural Information Processing Systems (NeurIPS), vol. 30, 2017, arXiv:1706.03762.
+
+[31] A. Baevski, H. Zhou, A. Mohamed, and M. Auli, "wav2vec 2.0: A framework for self-supervised learning of speech representations," in Advances in Neural Information Processing Systems (NeurIPS), vol. 33, 2020, arXiv:2006.11477.
+
+[32] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever, "Robust speech recognition via large-scale weak supervision," in Proc. 40th Int. Conf. Machine Learning (ICML), PMLR vol. 202, 2023, pp. 28492–28518, arXiv:2212.04356.
+
+[33] M. Barański, J. Jasiński, J. Bartolewska, S. Kacprzak, M. Witkowski, and K. Kowalczyk, "Investigation of Whisper ASR hallucinations induced by non-speech audio," in Proc. IEEE Int. Conf. Acoustics, Speech and Signal Processing (ICASSP), 2025, arXiv:2501.11378.
+
+[34] V. Panayotov, G. Chen, D. Povey, and S. Khudanpur, "Librispeech: An ASR corpus based on public domain audio books," in Proc. IEEE Int. Conf. Acoustics, Speech and Signal Processing (ICASSP), 2015, pp. 5206–5210, doi: 10.1109/ICASSP.2015.7178964.
+
+[35] D. Tezza and M. Andujar, "The state-of-the-art of human–drone interaction: A survey," IEEE Access, vol. 7, pp. 167438–167454, 2019, doi: 10.1109/ACCESS.2019.2953900.
+
+[36] R. A. Suárez Fernández, J. L. Sanchez-Lopez, C. Sampedro, H. Bavle, M. Molina, and P. Campoy, "Natural user interfaces for human-drone multi-modal interaction," in Proc. Int. Conf. Unmanned Aircraft Systems (ICUAS), Arlington, VA, USA, Jun. 2016, pp. 1013–1022.
+
+[37] R. Contreras, A. Ayala, and F. Cruz, "Unmanned aerial vehicle control through domain-based automatic speech recognition," Computers, vol. 9, no. 3, Art. no. 75, 2020, doi: 10.3390/computers9030075.
+
+[38] K. Choutri, M. Lagha, S. Meshoul, M. Batouche, Y. Kacel, and N. Mebarkia, "A multi-lingual speech recognition-based framework to human-drone interaction," Electronics, vol. 11, no. 12, Art. no. 1829, 2022, doi: 10.3390/electronics11121829.
+
+[39] J.-S. Park and N. Geng, "In-vehicle speech recognition for voice-driven UAV control in a collaborative environment of MAV and UAV," Aerospace, vol. 10, no. 10, Art. no. 841, 2023, doi: 10.3390/aerospace10100841.
+
+[40] E. Tengan, T. Dietzen, S. Ruiz, M. Alkmim, J. Cardenuto, and T. van Waterschoot, "Speech enhancement using ego-noise references with a microphone array embedded in an unmanned aerial vehicle," in Proc. 24th Int. Congress on Acoustics (ICA), Gyeongju, South Korea, Oct. 2022, arXiv:2211.02690.
+
+[41] P. Warden, "Speech commands: A dataset for limited-vocabulary speech recognition," 2018, arXiv:1804.03209.
+
+[42] A. Koubaa, A. Allouch, M. Alajlan, Y. Javed, A. Belghith, and M. Khalgui, "Micro air vehicle link (MAVLink) in a nutshell: A survey," IEEE Access, vol. 7, pp. 87658–87680, 2019, doi: 10.1109/ACCESS.2019.2924410.
+
+[43] S. Rella, "Essential guide to automatic speech recognition technology," NVIDIA Technical Blog, Aug. 8, 2022. [Online]. Available: https://developer.nvidia.com/blog/essential-guide-to-automatic-speech-recognition-technology/ (accessed Nov. 13, 2026).
+[44] Q. Chen, Z. Zhuo, and W. Wang, "BERT for joint intent classification and slot filling," 2019, arXiv:1902.10909.
+
+[45] E. Bastianelli, A. Vanzo, P. Swietojanski, and V. Rieser, "SLURP: A spoken language understanding resource package," in Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP), 2020, arXiv:2011.13205.
+
+[46] L. Lugosch, M. Ravanelli, P. Ignoto, V. S. Tomar, and Y. Bengio, "Speech model pre-training for end-to-end spoken language understanding," in Proc. Interspeech, 2019, arXiv:1904.03670.
+
+[47] A. Henry, S. Rossato, C. Graff, S. Huet, and J.-E. Gomez-Balderas, "End-to-end voice intent recognition for spontaneous human-drone interaction with naive users," 2026, arXiv:2606.24910.
+
+[48] M. He and P. N. Garner, "Can ChatGPT detect intent? Evaluating large language models for spoken language understanding," 2023, arXiv:2305.13512.
+
+[49] L. E. P. Simões, R. M. Silva, L. B. Rodrigues, and G. R. da Silva, "Evaluating voice command pipelines for drone control: From STT and LLM to direct classification and Siamese networks," 2024, arXiv:2407.08658.
+
+[50] S. K. Lim et al., "Taking flight with dialogue: Enabling natural language control for PX4-based drone agent," 2025, arXiv:2506.07509.
 
 </div>
