@@ -122,14 +122,14 @@ This architecture is the oldest and the most basic one. System has list of keywo
 
 Rules are easy to add and their behavior is known beforehand. This is good for safety. However the down side is that the operator can only say the phrases that are in the list. Sentence that was not in list can not be interpreted.
 
-### 2.3.2 Cascade Architecture 
+### 2.2.2 Cascade Architecture
 In Cascade architecture, speech is first transcribed by an automatic speech recognition (ASR) module, then a natural language understanding module converts that text into a semantic frame consisting of an intent and its associated slots. An intent represents the action requested.A slot carries a value which is needed to interpret the action. For example, " Go to waypoint three " could be represented as GO_TO_WAYPOINT with waypoint_id = 3 . A text interface between speech and understanding is a characteristic of a cascade architecture. However, although ASR and NLU can be independently improved [26], this separation causes accumulated latency and transcription errors that propagate to the semantic output [27]. For example, if the phrase "waypoint three" is transcribed as "waypoint two", the module might identify the correct intent with a falsely extracted waypoint number.
 
 ### 2.2.3 End to End Architecture
-End to End architecture aims to unify ASR and NLU into a single deep neural architecture, trained by combining ASR and NLU level of recognition units []. It directly maps speech to meaning. No transcript needed at runtime. This is an important feature as it reduces the latency which is important in time critical environments[]. The trade off between cascade and End to End architecture is that in End to End architecture a wrong transcript cannot be passed downstream as if it were correct. The model is trained to get the meaning right even if it misses some words, this is the main advantage of End to End architecture compared to Cascade. However, it can still mishear a critical detail such as the word "three". The main problem with end to end architecture is the lack of data pairing audio and intent with semantic labels. It's harder to see mistakes of speech recognition because there is no intermediate script to look at. Pre training on larger speech datasets can reduce the amount of task specific labeled data needed[]. 
+End to End architecture aims to unify ASR and NLU into a single deep neural architecture, trained by combining ASR and NLU level of recognition units [46]. It directly maps speech to meaning. No transcript needed at runtime. This is an important feature as it reduces the latency which is important in time critical environments[47]. The trade off between cascade and End to End architecture is that in End to End architecture a wrong transcript cannot be passed downstream as if it were correct. The model is trained to get the meaning right even if it misses some words, this is the main advantage of End to End architecture compared to Cascade. However, it can still mishear a critical detail such as the word "three". The main problem with end to end architecture is the lack of data pairing audio and intent with semantic labels. It's harder to see mistakes of speech recognition because there is no intermediate script to look at. Pre training on larger speech datasets can reduce the amount of task specific labeled data needed[46]. 
 
 ### 2.2.4 Transcript plus LLM 
-This is the newest architecture. It is similar to the Cascade architecture in which an ASR first transcribes the sentences, then the LLM receives the transcript in a prompt that describes the supported intents and commands with parameters and expected outcome format.The LLM can classify intents using a task description and a few labeled examples in the prompt without needing a task specific fine tuning[]. However, studies show that  this architecture has some downsides. He and Garner found that only the largest models came close to trained systems on intent classification. Smaller models were not performing well. Models were weaker at filling the parameters and their results also dropped when the transcript has recognition errors [48]. Simões et al. compared three voice pipelines on Tello drone. STT with LLM pipeline reached 0.81 accuracy in 1.2 seconds and direct voice to function model reached 0.99 in 0.02 seconds [49]. So this way is slower and less accurate than a model trained for a fixed command set. Lim et al. connected language models that run on a local computer to a PX4 drone through ROS 2. Some of the models gave accurate flight commands in all tests while another model stayed at 38% [50]. This shows that results depends on which model is selected.
+This is the newest architecture. It is similar to the Cascade architecture in which an ASR first transcribes the sentences, then the LLM receives the transcript in a prompt that describes the supported intents and commands with parameters and expected outcome format.The LLM can classify intents using a task description and a few labeled examples in the prompt without needing a task specific fine tuning[48]. However, studies show that  this architecture has some downsides. He and Garner found that only the largest models came close to trained systems on intent classification. Smaller models were not performing well. Models were weaker at filling the parameters and their results also dropped when the transcript has recognition errors [48]. Simões et al. compared three voice pipelines on Tello drone. STT with LLM pipeline reached 0.81 accuracy in 1.2 seconds and direct voice to function model reached 0.99 in 0.02 seconds [49]. So this way is slower and less accurate than a model trained for a fixed command set. Lim et al. connected language models that run on a local computer to a PX4 drone through ROS 2. Some of the models gave accurate flight commands in all tests while another model stayed at 38% [50]. This shows that results depends on which model is selected.
 
 
 ### 2.2.5 Comparison of the Architectures
@@ -315,33 +315,33 @@ Adding physical airframe tilt lag as a first-order acceleration filter in the st
 
 [3] R. W. Beard and T. W. McLain, "Multiple UAV cooperative search under collision avoidance and limited range communication constraints," in *Proc. 42nd IEEE Int. Conf. Decision and Control (CDC)*, Maui, HI, USA, Dec. 2003, vol. 1, pp. 25–30, doi: 10.1109/CDC.2003.1272530.
 
-[4] K. Choutri, M. Lagha, L. Dala, and M. Lipatov, "Quadrotors UAVs swarming control under leader-followers formation," in *Proc. 22nd Int. Conf. System Theory, Control and Computing (ICSTCC)*, Sinaia, Romania, Oct. 2018, pp. 794–799, doi: 10.1109/ICSTCC.2018.8540702.
+[4] K. Choutri, M. Lagha, L. Dala, and M. Lipatov, "Quadrotors UAVs swarming control under leader-followers formation," in *Proc. 22nd Int. Conf. System Theory, Control and Computing (ICSTCC)*, Sinaia, Romania, Oct. 2018, pp. 794–799, doi: 10.1109/ICSTCC.2018.8540747.
 
 [5] T. Han, M. Chi, Z.-H. Guan, B. Hu, J.-W. Xiao, and Y. Huang, "Distributed three-dimensional formation containment control of multiple unmanned aerial vehicle systems," *Asian Journal of Control*, vol. 19, no. 3, pp. 1103–1113, May 2017, doi: 10.1002/asjc.1445.
 
 [6] A. T. Hafez, S. N. Givigi, and S. Yousefi, "Unmanned aerial vehicles formation using learning based model predictive control," *Asian Journal of Control*, vol. 20, no. 3, pp. 1014–1026, May 2018, doi: 10.1002/asjc.1774.
 
-[7] X. Dong, Y. Zhou, Z. Ren, and Y. Zhong, "Time-varying formation control for unmanned aerial vehicles with switching interaction topologies," *Control Engineering Practice*, vol. 46, pp. 26–36, Jan. 2016, doi: 10.1016/j.conengprac.2015.10.002.
+[7] X. Dong, Y. Zhou, Z. Ren, and Y. Zhong, "Time-varying formation control for unmanned aerial vehicles with switching interaction topologies," *Control Engineering Practice*, vol. 46, pp. 26–36, Jan. 2016, doi: 10.1016/j.conengprac.2015.10.001.
 
 [8] Z. Zhou, J. Feng, B. Gu, B. Ai, S. Mumtaz, J. Rodriguez, and M. Guizani, "When mobile crowd sensing meets UAV: Energy-efficient task assignment and route planning," *IEEE Transactions on Communications*, vol. 66, no. 11, pp. 5526–5538, Nov. 2018, doi: 10.1109/TCOMM.2018.2857461.
 
 [9] N. H. M. Li and H. H. T. Liu, "Formation UAV flight control using virtual structure and motion synchronization," in *Proc. American Control Conf. (ACC)*, Seattle, WA, USA, Jun. 2008, pp. 1782–1787, doi: 10.1109/ACC.2008.4586750.
 
-[10] J. Wen, G. Zhao, S. Huang, and C. Zhao, "UAV three-dimensional formation keeping controller design," in *Proc. Chinese Automation Congress (CAC)*, Hangzhou, China, Nov. 2019, pp. 4603–4608, doi: 10.1109/CAC48633.2019.8996921.
+[10] J. Wen, G. Zhao, S. Huang, and C. Zhao, "UAV three-dimensional formation keeping controller design," in *Proc. Chinese Automation Congress (CAC)*, Hangzhou, China, Nov. 2019, pp. 4603–4608, doi: 10.1109/CAC48633.2019.8997342.
 
 [11] D. Yu and C. L. P. Chen, "Distributed generation and control of persistent formation for multi-agent systems," in *Proc. 4th Int. Conf. Information, Cybernetics and Computational Social Systems (ICCSS)*, Dalian, China, Jul. 2017, pp. 142–147, doi: 10.1109/ICCSS.2017.8091401.
 
 [12] İ. Bayezit and B. Fidan, "Distributed cohesive motion control of flight vehicle formations," *IEEE Transactions on Industrial Electronics*, vol. 60, no. 12, pp. 5763–5772, Dec. 2013, doi: 10.1109/TIE.2012.2235391.
 
-[13] L. Liu, X. Liang, C. Zhu, and L. He, "Distributed cooperative control for UAV swarm formation reconfiguration based on consensus theory," in *Proc. 2nd Int. Conf. Robotics and Automation Engineering (ICRAE)*, Shanghai, China, Dec. 2017, pp. 294–298, doi: 10.1109/ICRAE.2017.8291398.
+[13] L. Liu, X. Liang, C. Zhu, and L. He, "Distributed cooperative control for UAV swarm formation reconfiguration based on consensus theory," in *Proc. 2nd Int. Conf. Robotics and Automation Engineering (ICRAE)*, Shanghai, China, Dec. 2017, pp. 294–298, doi: 10.1109/ICRAE.2017.8291392.
 
-[14] X. Dong, Y. Zhou, Z. Ren, and Y. Zhong, "Time-varying formation tracking for second-order multi-agent systems subjected to switching topologies with application to quadrotor formation flying," *IEEE Transactions on Industrial Electronics*, vol. 64, no. 6, pp. 5014–5024, Jun. 2017, doi: 10.1109/TIE.2016.2627019.
+[14] X. Dong, Y. Zhou, Z. Ren, and Y. Zhong, "Time-varying formation tracking for second-order multi-agent systems subjected to switching topologies with application to quadrotor formation flying," *IEEE Transactions on Industrial Electronics*, vol. 64, no. 6, pp. 5014–5024, Jun. 2017, doi: 10.1109/TIE.2016.2593656.
 
 [15] H. Mo and G. Farid, "Nonlinear and adaptive intelligent control techniques for quadrotor UAV – A survey," *Asian Journal of Control*, vol. 21, no. 2, pp. 989–1008, Mar. 2019, doi: 10.1002/asjc.1758.
 
-[16] S. Islam, P. X. Liu, and A. El Saddik, "Robust control of four-rotor unmanned aerial vehicle with disturbance uncertainty," *IEEE Transactions on Industrial Electronics*, vol. 62, no. 3, pp. 1563–1571, Mar. 2015, doi: 10.1109/TIE.2014.2365151.
+[16] S. Islam, P. X. Liu, and A. El Saddik, "Robust control of four-rotor unmanned aerial vehicle with disturbance uncertainty," *IEEE Transactions on Industrial Electronics*, vol. 62, no. 3, pp. 1563–1571, Mar. 2015, doi: 10.1109/TIE.2014.2365441.
 
-[17] Y. Liu, J. M. Montenbruck, D. Zelazo, M. Odelga, S. Rajappa, H. H. Bülthoff, F. Allgöwer, and A. Zell, "A distributed control approach to formation balancing and maneuvering of multiple multirotor UAVs," *IEEE Transactions on Robotics*, vol. 34, no. 4, pp. 870–882, Aug. 2018, doi: 10.1109/TRO.2018.2853706.
+[17] Y. Liu, J. M. Montenbruck, D. Zelazo, M. Odelga, S. Rajappa, H. H. Bülthoff, F. Allgöwer, and A. Zell, "A distributed control approach to formation balancing and maneuvering of multiple multirotor UAVs," *IEEE Transactions on Robotics*, vol. 34, no. 4, pp. 870–882, Aug. 2018, doi: 10.1109/TRO.2018.2853606.
 
 [18] Y. Fu, Y. Zhang, and X. Yu, "An advanced sense and collision avoidance strategy for unmanned aerial vehicles in landing phase," *IEEE Aerospace and Electronic Systems Magazine*, vol. 31, no. 9, pp. 40–52, Sep. 2016, doi: 10.1109/MAES.2016.150166.
 
@@ -358,10 +358,6 @@ Adding physical airframe tilt lag as a first-order acceleration filter in the st
 [24] D. R. Reddy, “Speech recognition by machine: A review,” Proceedings of the IEEE, c. 64, sayı 4, ss. 501–531, 1976.
 
 [25] A. Baevski, H. Zhou, A. Mohamed ve M. Auli, “wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations,” 2020, arXiv:2006.11477.
-
-[24] D. R. Reddy, "Speech recognition by machine: A review," Proceedings of the IEEE, vol. 64, no. 4, pp. 501–531, Apr. 1976, doi: 10.1109/PROC.1976.10158.
-
-[25] S. Davis and P. Mermelstein, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences," IEEE Transactions on Acoustics, Speech, and Signal Processing, vol. 28, no. 4, pp. 357–366, Aug. 1980, doi: 10.1109/TASSP.1980.1163420.
 
 [26] L. R. Rabiner, "A tutorial on hidden Markov models and selected applications in speech recognition," Proceedings of the IEEE, vol. 77, no. 2, pp. 257–286, Feb. 1989, doi: 10.1109/5.18626.
 
@@ -383,7 +379,7 @@ Adding physical airframe tilt lag as a first-order acceleration filter in the st
 
 [35] D. Tezza and M. Andujar, "The state-of-the-art of human–drone interaction: A survey," IEEE Access, vol. 7, pp. 167438–167454, 2019, doi: 10.1109/ACCESS.2019.2953900.
 
-[36] R. A. Suárez Fernández, J. L. Sanchez-Lopez, C. Sampedro, H. Bavle, M. Molina, and P. Campoy, "Natural user interfaces for human-drone multi-modal interaction," in Proc. Int. Conf. Unmanned Aircraft Systems (ICUAS), Arlington, VA, USA, Jun. 2016, pp. 1013–1022.
+[36] R. A. Suárez Fernández, J. L. Sanchez-Lopez, C. Sampedro, H. Bavle, M. Molina, and P. Campoy, "Natural user interfaces for human-drone multi-modal interaction," in Proc. Int. Conf. Unmanned Aircraft Systems (ICUAS), Arlington, VA, USA, Jun. 2016, pp. 1013–1022, doi:10.1109/ICUAS.2016.7502665 .
 
 [37] R. Contreras, A. Ayala, and F. Cruz, "Unmanned aerial vehicle control through domain-based automatic speech recognition," Computers, vol. 9, no. 3, Art. no. 75, 2020, doi: 10.3390/computers9030075.
 
