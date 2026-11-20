@@ -29,6 +29,7 @@
 - Yer Kontrol istasyonu, sesli komut kaydını klavye üzerinden basılı tutularak kullanılan ve değiştirilebilen bir kısayol tuşu ile başlatıp durdurabilmelidir. [M]
 - Yer Kontrol istasyonu, model dizinindeki konuşma tanıma modellerini otomatik algılamalı ve seçilen modele uygun motoru otomatik çalıştırmalıdır. [M]
 - Yer Kontrol istasyonu, konuşma tanıma modelini kayıt başladığında belleğe hazırlamalı ve boşta kaldığında bellekten otomatik kaldırabilmelidir. [S]
+- Yer Kontrol istasyonu, Sesli Komut Ayarları > Speech Recognition (STT) > Test Speech Recognition üzerinden sesten metne dönüşümü ve eşleşen komut/komut dizisini, araca komut göndermeden operatöre gösterebilmelidir. [S]
 
 
 <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;" />
@@ -248,6 +249,15 @@
 
 **REQ-CORE-090** <br>
 **Tanım:** Yer Kontrol İstasyonu, donanım hızlandırma kullanılamadığında konuşma tanıma işlemini otomatik olarak işlemci (CPU) üzerinden sürdürmelidir.
+
+**REQ-CORE-101** [S] <br>
+**Tanım:** Yer Kontrol İstasyonu, Sesli Komut Ayarları > Speech Recognition (STT) > Test Speech Recognition bölümünde, seçilen konuşma tanıma modeliyle elde edilen metni ve metnin yerleşik deterministik eşleyici tarafından çıkarılan tekil `Mission Intent` veya sıralı `Command Sequence` özetini operatöre göstermelidir. Bu tanılama testi bağlı araç gerektirmemeli; onay penceresi açmamalı veya araca komut göndermemelidir.
+
+**Kabul Ölçütleri:**
+- Test, etkin mikrofon ve kullanılabilir konuşma tanıma modeli olduğunda başlatılıp durdurulabilmeli; bağlı araç olmasa da çalışmalıdır.
+- Başarılı tanımada metin ile eşleşen komut veya komut dizisi sırasıyla gösterilmeli; metin eşleşmediğinde "No matching command" gösterilmelidir.
+- Çok kısa kayıt, başarısız veya boş transkripsiyon durumları test alanında hata olarak gösterilmeli; yeni test başladığında önceki sonuç temizlenmelidir.
+- Test, operasyonel sesli komut akışındaki onay ve yürütme aşamalarına girmemeli, hiçbir araca komut göndermemelidir. Araç bağlı değilse gösterilen duruma bağlı özet, komutun uygulanabilirliğinin doğrulanması olarak kabul edilmemelidir.
 
 
 
