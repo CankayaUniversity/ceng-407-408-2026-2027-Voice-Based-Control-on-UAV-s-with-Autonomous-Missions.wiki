@@ -1,6 +1,3 @@
-### Product Vision and Scope
-
-
 # 1. Business Requirements
 ## Background and opportunity
 ## Business objectives and success criteria
