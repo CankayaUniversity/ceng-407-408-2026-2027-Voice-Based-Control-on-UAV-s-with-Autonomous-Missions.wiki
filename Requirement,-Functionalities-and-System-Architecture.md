@@ -29,15 +29,13 @@
 - Yer Kontrol istasyonu, sesli komut kaydını klavye üzerinden basılı tutularak kullanılan ve değiştirilebilen bir kısayol tuşu ile başlatıp durdurabilmelidir. [M]
 - Yer Kontrol istasyonu, model dizinindeki konuşma tanıma modellerini otomatik algılamalı ve seçilen modele uygun motoru otomatik çalıştırmalıdır. [M]
 - Yer Kontrol istasyonu, konuşma tanıma modelini kayıt başladığında belleğe hazırlamalı ve boşta kaldığında bellekten otomatik kaldırabilmelidir. [S]
-<<<<<<< Updated upstream
 - Yer Kontrol istasyonu, Sesli Komut Ayarları > Speech Recognition (STT) > Test Speech Recognition üzerinden sesten metne dönüşümü ve eşleşen komut/komut dizisini, araca komut göndermeden operatöre gösterebilmelidir. [S]
-=======
 - Yer Kontrol istasyonu, Türkçe ve İngilizce doğal dil komutlarından regex kurallarına dayanmadan eylem tipi ve parametre çıkarımı (hız, mesafe, irtifa, yön, hedef vb.) yapabilmelidir. [M]
 - Yer Kontrol istasyonu, yüksek seviye ve bileşke görevleri aracın anlık durumuna göre deterministik sembolik genişletme katmanı üzerinden sıralı komut dizisine dönüştürebilmelidir. [S]
 - Yer Kontrol istasyonu, yerel NLU modellerini arayüzü bloklamadan arka plan iş parçacığında çalıştırmalı ve farklı yerel NLU motorlarını ortak bir arayüz üzerinden değiştirebilmelidir. [M]
 - Yer Kontrol istasyonu, komut alanı dışındaki (OOD) veya belirsiz transkriptleri güven eşiği ile reddedebilmelidir. [M]
 - Sistem, STT aşamasını pasif bırakarak Türkçe ve İngilizce standart bir kıyaslama veri seti üzerinden yerel NLU motorlarının doğruluk, gecikme ve bellek metriklerini ölçebilmelidir. [S]
->>>>>>> Stashed changes
+- Yer Kontrol istasyonu, onay penceresinde listelenen komut dizisindeki adımların operatör tarafından tek tek devre dışı bırakılabilmesini veya tekrar etkinleştirilebilmesini sağlamalıdır. [S]
 
 
 <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;" />
@@ -258,7 +256,6 @@
 **REQ-CORE-090** <br>
 **Tanım:** Yer Kontrol İstasyonu, donanım hızlandırma kullanılamadığında konuşma tanıma işlemini otomatik olarak işlemci (CPU) üzerinden sürdürmelidir.
 
-<<<<<<< Updated upstream
 **REQ-CORE-101** [S] <br>
 **Tanım:** Yer Kontrol İstasyonu, Sesli Komut Ayarları > Speech Recognition (STT) > Test Speech Recognition bölümünde, seçilen konuşma tanıma modeliyle elde edilen metni ve metnin yerleşik deterministik eşleyici tarafından çıkarılan tekil `Mission Intent` veya sıralı `Command Sequence` özetini operatöre göstermelidir. Bu tanılama testi bağlı araç gerektirmemeli; onay penceresi açmamalı veya araca komut göndermemelidir.
 
@@ -267,7 +264,7 @@
 - Başarılı tanımada metin ile eşleşen komut veya komut dizisi sırasıyla gösterilmeli; metin eşleşmediğinde "No matching command" gösterilmelidir.
 - Çok kısa kayıt, başarısız veya boş transkripsiyon durumları test alanında hata olarak gösterilmeli; yeni test başladığında önceki sonuç temizlenmelidir.
 - Test, operasyonel sesli komut akışındaki onay ve yürütme aşamalarına girmemeli, hiçbir araca komut göndermemelidir. Araç bağlı değilse gösterilen duruma bağlı özet, komutun uygulanabilirliğinin doğrulanması olarak kabul edilmemelidir.
-=======
+
 **REQ-CORE-102** <br>
 **Tanım:** Yer Kontrol İstasyonu, doğal dil anlama ve niyet ayrıştırma modellerini kullanıcı arayüzünü bloklamadan arka planda çalıştırmalı; modelin belleğe hazırlanması, belirli bir boşta kalma süresi sonunda bellekten kaldırılması ve donanım hızlandırma kullanılamadığında otomatik olarak işlemci (CPU) üzerinden çalışması özelliklerini desteklemelidir.
 
@@ -285,7 +282,9 @@
 
 **REQ-CORE-107** <br>
 **Tanım:** Sistem, konuşma tanıma aşamasını devre dışı bırakarak Türkçe ve İngilizce tekil, parametreli, bileşke, konuşma tanıma gürültülü ve kapsam dışı örnekleri içeren standart bir kıyaslama veri seti üzerinden yerel doğal dil anlama motorlarının doğruluk, parametre çıkarım başarımı, komut dizisi eşleşme oranı, hatalı kabul oranı, gecikme ve bellek tüketimi metriklerini tekrarlanabilir biçimde ölçebilmelidir.
->>>>>>> Stashed changes
+
+**REQ-CORE-108** [S] <br>
+**Tanım:** Yer Kontrol İstasyonu, onay penceresinde listelenen komut dizisindeki her bir adımın başlangıçta seçili gelmesini, operatörün herhangi bir adıma tıklayarak o adımı yürütme listesinden çıkarabilmesini veya tekrar etkinleştirebilmesini sağlamalıdır. Devre dışı bırakılan adımlar dinamik olarak yeniden numaralandırılmalı, aktif adım sayısı güncellenmeli ve operatör onay verdiğinde yalnızca seçili kalan komutlar sırasıyla yürütme hattına iletilmelidir. Tüm adımlar devre dışı bırakıldığında onay butonu pasif tutulmalıdır.
 
 
 
