@@ -23,8 +23,24 @@ The product therefore requires explicit command confirmation, vehicle-state chec
 
 # 2. Vision of the Solution
 ## Vision statement
-## Guiding assumptions and dependencies
+This project aims to add an offline voice-control interface that allows operators to utter commands in Turkish or English while allowing them to monitor flight information.
+The solution aims to reduce the effort required to interact with the interface without removing the operator's authority over the vehicle.
 
+The System shall interpret spoken instructions and show command or command sequence to the operators approval.
+Vehicle-state checks and clear execution feedback will support informed decisions. Ambigous or unsupported instructions will be rejected.
+
+The Long-term vision is to extend this functionalty to the operator supervised multi-UAV systems.
+Development will build on a single-UAV voice-controlled baseline with its' capabilities evaluated in the simulation before the consideration for real-world use.
+
+## Guiding assumptions and dependencies
+<ul>
+  <li>**Operator supervision:**</li>
+  <li>**Bounded language support:**</li>
+  <li>**Local processing:**</li>
+  <li>**Platform compatibility:**</li>
+  <li>**Simulation availability:**</li>
+  <li>**Multi-UAV prerequisites:**</li>
+</ul> 
 
 # 3. Scope of the Solution
 ## First product release: single-UAV voice baseline
