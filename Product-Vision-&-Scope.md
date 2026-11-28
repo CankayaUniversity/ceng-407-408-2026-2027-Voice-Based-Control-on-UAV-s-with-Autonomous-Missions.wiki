@@ -68,5 +68,16 @@ Further features may include waypoint-following and area-scan missions, independ
 
 # 4. Business Context
 ## Stakeholders
+The main user is the UAV operator. They need more intuitive way to issue routine commands while keeping their attention on the user interface. They also need to see exactly what the system understood and be able to say no before anything is sent.
+
+The project team builds and tests the voice-control workflow in QGC, from audio capture to command execution. The team is responsible for checking how it behaves when speech is unclear, a vehicle is not ready, or a command fails. The academic advisor and project reviewers will assess whether the demonstration meets its stated goals and whether the results are supported by simulation tests. In a later multi-UAV phase, the team will also need to evaluate coordination and fail-safe behavior as a separate piece of work.
+
 ## Project priorities
+Safety comes first. A fast voice interface is not useful if it can act on a misheard instruction: unsupported or uncertain commands should stop at the interpretation stage, and supported commands should still require operator approval and vehicle-state checks.
+
+Next is a dependable single-UAV demonstration. The team should get the defined Turkish and English commands working end to end in PX4 SITL, including clear feedback when something goes wrong. Local, offline operation matters too, but model speed and hardware limits may require a practical balance between responsiveness and recognition quality. Swarm features are a longer-term goal, not a reason to weaken the first release's safety checks or delay its verification.
+
 ## Deployment considerations
+The first release is meant to run on a ground station with QGC, a working microphone, local speech and language models, and a connection to a compatible PX4/MAVLink vehicle in simulation. The demonstration should not need an active internet connection. Before enabling voice control, the system needs to know that the microphone, models, and vehicle connection are available; otherwise, the operator should be able to see why the feature cannot be used.
+
+Testing should cover ordinary commands as well as noisy or unclear speech, missing parameters, lost connections, and failed command steps. The operator must retain QGC's existing controls throughout. A successful SITL demonstration shows that the workflow works in the tested environment; it does not make the system ready for physical flight. That would require separate testing and safety validation. A future multi-UAV deployment would also need its own checks for communication, synchronization, collision avoidance, and fail-safe behavior.
