@@ -1,17 +1,17 @@
 # 1. Business Requirements
 ## Background and opportunity
-UAV operators has many workloads, such as monitoring vehicle status, interpreting maps and telemetry, and issuing various commands from Ground Control Station (GCS).
-Voice control offers a new way of issuing commands this lightens the workload.
+UAV operators have many workloads, such as monitoring vehicle status, interpreting maps and telemetry, and issuing various commands from Ground Control Station (GCS).
+Voice control offers a new way of issuing commands that lightens the workload.
 The project also investigates how multiple UAVs can coordinate autonomous missions that may be impractical for a single vehicle.
 
 ## Business objectives and success criteria
 
 | Objective | Proposed evidence of success |
 |-----------|------------------------------|
-| Make UAV commands easier to issue without removing control from the operators | An operator can speak the supported commands, review their understood version, approve or reject them in the QGC |
-| Set up a safe, tested voice control baseline | None of the voice commands are dispatched without explicit confirmation; the defined unit, integratiın, and end-to-end PX4 SITL tests pass. |
+| Make UAV commands easier to issue without removing control from the operators | An operator can speak the supported Turkish and English commands, review their interpreted version, and approve or reject them in QGC with end-to-end interpretation latency within interactive limits. |
+| Set up a safe, tested voice control baseline | 0% of voice commands are dispatched without explicit operator confirmation; 100% of defined unit, integration, and end-to-end PX4 SITL tests pass, including failure cases. |
 | Operate without external services | The demonstration runs with speech processing and flight-control functions on local hardware and no active internet connection. |
-| Provide a foundation for autonom multi-UAV missions | Later releases demonstrate coordinated behavior in simulation against agreed safety and performance criteria. |
+| Provide a foundation for autonomous multi-UAV missions | Later releases demonstrate coordinated behavior in simulation against agreed safety and performance criteria. |
 
 ## Business risks
 
@@ -37,7 +37,7 @@ Development will start with a single-UAV voice-control baseline evaluated in sim
   <li><strong>Operator supervision:</strong> The operator is still responsible for selecting the vehicle, reviewing the interpreted command and its parameters, and approving or rejecting it. Voice command never bypasses operator confirmation or vehicles state checks.</li>
   <li><strong>Bounded language support:</strong> Turkish and English speech is interpreted within the defined command set. Ill-formed commands are rejected.</li>
   <li><strong>Local processing:</strong> Entire system will run on the ground station without a cloud service or active internet connection, thus suitable local models and sufficient computing resources must be available.</li>
-  <li><strong>Platform compatibility:</strong> The voice command interface depends on QGC(QGroundcontrol) for operator interaction and on a compatible PX4/MAVLink vehicle for telemetry and command execution.</li>
+  <li><strong>Platform compatibility:</strong> The voice command interface depends on QGC (QGroundControl) for operator interaction and on a compatible PX4/MAVLink vehicle for telemetry and command execution.</li>
   <li><strong>Simulation availability:</strong> PX4 software-in-the-loop (SITL) and a simulated flight environment are needed to verify command handling. Simulation will be used until physical flight is considered.</li>
   <li><strong>Multi-UAV prerequisites:</strong> Coordinated missions depend on reliable inter-vehicle communication, shared state, collision avoidance, and fail-safe behavior; these must be validated separately from the single-UAV baseline.</li>
 </ul>
