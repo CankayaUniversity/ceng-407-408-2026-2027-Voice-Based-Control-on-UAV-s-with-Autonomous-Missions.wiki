@@ -301,25 +301,25 @@
 **Tanım:** Sürü üyeleri, aktif üyelik listesini, durum bilgilerini ve mod geçişlerini komşu İHA'lar ile gossip protokolü üzerinden paylaşarak yerel komşuluk tablosunu güncel tutmalıdır.
 
 **REQ-CORE-025** <br>
-**Tanım:** Sürüye katılan veya durumu değişen bir üyenin bilgisi, gossip yayılımı üzerinden en fazla *TBD* süre içerisinde diğer tüm sürü üyelerine senkronlanmalıdır.
+**Tanım:** Sürüye katılan veya durumu değişen bir üyenin bilgisi, gossip yayılımı üzerinden en fazla 500 milisaniye içerisinde diğer tüm sürü üyelerine senkronlanmalıdır.
 
 **REQ-CORE-026** <br>
-**Tanım:** Bir sürü üyesinin sürüden ayrılması, fail-safe durumuna geçmesi veya komşularıyla haberleşmesinin *TBD* süre boyunca kesilmesi durumunda diğer üyeler, ilgili aracı yerel komşu listesinden çıkarmalı ve lider seçimine gerek duymaksızın görev icrasına devam etmelidir.
+**Tanım:** Bir sürü üyesinin sürüden ayrılması, fail-safe durumuna geçmesi veya komşularıyla haberleşmesinin 2000 milisaniye boyunca kesilmesi durumunda diğer üyeler, ilgili aracı yerel komşu listesinden çıkarmalı ve lider seçimine gerek duymaksızın görev icrasına devam etmelidir.
 
 **REQ-CORE-027** <br>
-**Tanım:** Komşuluk tablosu güncellendiğinde aktif sürü üyelik listesi en fazla *TBD* süre içerisinde tüm bağlı üyeler arasında senkronlanmalıdır.
+**Tanım:** Komşuluk tablosu güncellendiğinde aktif sürü üyelik listesi en fazla 1000 milisaniye içerisinde tüm bağlı üyeler arasında senkronlanmalıdır.
 
 **REQ-CORE-028** <br>
-**Tanım:** Sürü içerisindeki mod, formasyon veya hız vektörü komutları, bir lider üzerinden yönlendirilmek yerine eşler arası (P2P) gossip yayılımı ile tüm üyelere en fazla *TBD* süre içerisinde ulaştırılmalıdır.
+**Tanım:** Sürü içerisindeki mod, formasyon veya hız vektörü komutları, bir lider üzerinden yönlendirilmek yerine eşler arası (P2P) gossip yayılımı ile tüm üyelere en fazla 500 milisaniye içerisinde ulaştırılmalıdır.
 
 **REQ-CORE-029** <br>
-**Tanım:** Diğer tüm sürü üyeleriyle haberleşmesi *TBD* süre boyunca kesilen (ağdan izole kalan) bir sürü üyesi, önceden yapılandırılmış *TBD* güvenli durum davranışını uygulamalıdır.
+**Tanım:** Diğer tüm sürü üyeleriyle haberleşmesi 3000 milisaniye boyunca kesilen (ağdan izole kalan) bir sürü üyesi, önceden yapılandırılmış güvenli durum davranışını (Hold; ardından yapılandırılabilir süre sonunda RTL veya Land) uygulamalıdır.
 
 **REQ-CORE-030** <br>
-**Tanım:** Sürü üyeleri, birbirleriyle çarpışmayı önlemek amacıyla aralarında en az *TBD* güvenli ayırma mesafesini korumalıdır.
+**Tanım:** Sürü üyeleri, birbirleriyle çarpışmayı önlemek amacıyla aralarında en az 2.0 metre güvenli ayırma mesafesini korumalıdır.
 
 **REQ-CORE-031** <br>
-**Tanım:** Sürü üyeleri, algılanan veya harita üzerinde tanımlanmış engellerle çarpışmayı önlemek amacıyla engellerden en az *TBD* güvenli uzaklığı korumalıdır.
+**Tanım:** Sürü üyeleri, algılanan veya harita üzerinde tanımlanmış engellerle çarpışmayı önlemek amacıyla engellerden en az 2.5 metre güvenli uzaklığı korumalıdır.
 
 **REQ-CORE-032** <br>
 **Tanım:** Sürü; kama, yatay düz çizgi, dikey düz çizgi, kare, yuvarlak ve yay formasyonlarında hareket edebilmelidir.
@@ -331,7 +331,7 @@
 **Tanım:** Sürü üyeleri, formasyon oluşturma ve formasyon değiştirme sırasında üyeler arası ve engellere karşı tanımlanmış güvenli mesafeleri korumalıdır.
 
 **REQ-CORE-035** <br>
-**Tanım:** Sürü, belirli bir formasyon uygulamadan, üyeler arası mesafeyi *TBD* alt ve üst sınırları içerisinde tutarak birlikte hareket edebilmelidir.
+**Tanım:** Sürü, belirli bir formasyon uygulamadan, üyeler arası mesafeyi 2.5 metre alt ve 8.0 metre üst sınırları içerisinde tutarak birlikte hareket edebilmelidir.
 
 **REQ-CORE-036** <br>
 **Tanım:** Yer Kontrol İstasyonu, operatörün joystick üzerinden seçilen sürünün hareketini kontrol edebilmesini sağlamalıdır.
@@ -346,10 +346,10 @@
 **Tanım:** Her sürü, o sürünün çalışma davranışını belirleyen tek bir aktif sürü moduna sahip olmalıdır.
 
 **REQ-CORE-040** <br>
-**Tanım:** Yer Kontrol İstasyonu, operatörün seçilen sürünün aktif modunu desteklenen *TBD* sürü modlarından biriyle değiştirebilmesini sağlamalıdır.
+**Tanım:** Yer Kontrol İstasyonu, operatörün seçilen sürünün aktif modunu desteklenen sürü modlarından (Faz 1: Hold, Takeoff, Formation, Cohesion, Land, Joystick Control; Faz 2: Mission - Path Planning, Mission - Area Scan) biriyle değiştirebilmesini sağlamalıdır.
 
 **REQ-CORE-041** <br>
-**Tanım:** Sürü modu değiştirildiğinde, fail-safe durumunda olmayan tüm sürü üyeleri yeni moda en fazla *TBD* süre içerisinde senkronlanmalıdır.
+**Tanım:** Sürü modu değiştirildiğinde, fail-safe durumunda olmayan tüm sürü üyeleri yeni moda en fazla 500 milisaniye içerisinde senkronlanmalıdır.
 
 **REQ-CORE-042** <br>
 **Tanım:** Yer Kontrol İstasyonu, operatörün seçilen sürünün üyelerini belirleyerek sürüyü iki veya daha fazla alt sürüye ayırabilmesini sağlamalıdır.
@@ -367,10 +367,10 @@
 **Tanım:** Yer Kontrol İstasyonu, operatörün harita üzerinde bir tarama alanı tanımlayabilmesini ve bu alanı seçilen sürüye görev olarak atayabilmesini sağlamalıdır.
 
 **REQ-CORE-047** <br>
-**Tanım:** Sürü, kendisine atanan tarama alanını, görev için uygun üyeleri arasında *TBD* iş bölümü ölçütlerine göre paylaştırabilmelidir.
+**Tanım:** Sürü, kendisine atanan tarama alanını, görev için uygun üyeleri arasında CBBA (Consensus-Based Bundle Algorithm) tabanlı dağıtık görev paylaşımı ölçütlerine göre paylaştırabilmelidir.
 
 **REQ-CORE-048** <br>
-**Tanım:** Sürü üyeleri, kendilerine atanan tarama bölgelerini *TBD* kapsama ve tamamlanma ölçütlerine uygun şekilde tarayabilmelidir.
+**Tanım:** Sürü üyeleri, kendilerine atanan tarama bölgelerini en az %95 alan kapsama ve tüm alt bölgelerin tamamlanması ölçütlerine uygun şekilde tarayabilmelidir.
 
 **REQ-CORE-049** <br>
 **Tanım:** Yer Kontrol İstasyonu, sürüleri ve bu sürülere ait üyelerin konumlarını harita üzerinde, sürü aidiyetleri ayırt edilebilir şekilde görüntülemelidir.
@@ -379,16 +379,16 @@
 **Tanım:** Yer Kontrol İstasyonu, seçilen sürünün üyelerini, aktif modunu, formasyonunu ve görev durumunu operatöre gösterebilmelidir.
 
 **REQ-CORE-051** <br>
-**Tanım:** Yer Kontrol İstasyonu, seçilen sürü üyelerinin konum, irtifa, hız, batarya ve haberleşme durumu verilerini en fazla *TBD* güncelleme aralığıyla görüntüleyebilmelidir.
+**Tanım:** Yer Kontrol İstasyonu, seçilen sürü üyelerinin konum, irtifa, hız, batarya ve haberleşme durumu verilerini en fazla 200 milisaniye (en az 5 Hz) güncelleme aralığıyla görüntüleyebilmelidir.
 
 **REQ-CORE-052** <br>
-**Tanım:** Fail-safe durumuna geçen bir sürü üyesi, diğer üyelerle çarpışmayı önleyen ve kendi fail-safe davranışıyla uyumlu olan *TBD* ayrılma prosedürünü uygulamalıdır.
+**Tanım:** Fail-safe durumuna geçen bir sürü üyesi, diğer üyelerle çarpışmayı önleyen ve kendi fail-safe davranışıyla uyumlu olan ayrılma prosedürünü (dikey +3.0 metre katman ayrımı veya güvenli yatay uzaklaşma, komşulara FAILSAFE yayını ve ardından PX4 RTL/Land) uygulamalıdır.
 
 **REQ-CORE-053** <br>
-**Tanım:** Bir üyenin sürüden ayrılması durumunda sürü, üyelik bilgisini en fazla *TBD* süre içerisinde güncellemeli ve formasyon ile görev dağılımını kalan üyelere göre yeniden düzenlemelidir.
+**Tanım:** Bir üyenin sürüden ayrılması durumunda sürü, üyelik bilgisini en fazla 2000 milisaniye içerisinde güncellemeli ve formasyon ile görev dağılımını kalan üyelere göre yeniden düzenlemelidir.
 
 **REQ-CORE-054** <br>
-**Tanım:** Sürü, Yer Kontrol İstasyonu ile haberleşmenin *TBD* süre boyunca sağlanamaması durumunu bağlantı kaybı olarak algılamalıdır.
+**Tanım:** Sürü, Yer Kontrol İstasyonu ile haberleşmenin 5000 milisaniye boyunca sağlanamaması durumunu bağlantı kaybı olarak algılamalıdır.
 
 **REQ-CORE-055** <br>
 **Tanım:** Yer Kontrol İstasyonu ile bağlantı kaybı algılandığında sürü üyeleri, bağlantı kaybı için önceden yapılandırılmış fail-safe davranışını uygulamalıdır.
