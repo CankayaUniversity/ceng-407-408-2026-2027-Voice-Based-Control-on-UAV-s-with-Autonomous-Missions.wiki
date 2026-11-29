@@ -1,12 +1,12 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-11-29 13:36 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-11-29 13:45 UTC*
 
 ## 1. Milestone Özeti
 
 | Milestone | Başlangıç | Bitiş (Due) | Durum (Kapalı / Toplam) |
 | :--- | :---: | :---: | :---: |
-| **#1** Handling Basic Commands with Voice | `2026-10-20` | `2026-12-20` | 25 / 42 |
+| **#1** Handling Basic Commands with Voice | `2026-10-20` | `2026-12-20` | 26 / 42 |
 | **#2** Swarm Basic Formation Control and Mode Synchronicity | `2026-10-20` | `2027-02-15` | 1 / 26 |
 | **#3** Basic Object Tracking with Drone | `2027-01-01` | `2027-02-15` | 0 / 2 |
 | **#4** Local NLU & Advanced Intent Parsing | `2026-12-01` | `2027-02-28` | 0 / 28 |
@@ -91,7 +91,7 @@ gantt
     #113 Add explicit cancellation/stop contract to V… :t113, 2026-12-10, 2026-12-15
     #56 End-to-End SITL verification test for Phase 1… :t56, 2026-12-14, 2026-12-20
     section Bağımsız Görevler / Bug / Araştırma
-    #1 Research on Voice Command Process :active, t1, 2026-10-20, 2026-12-20
+    #1 Research on Voice Command Process :done, t1, 2026-10-20, 2026-11-06
     #2 Research on Decision of Using MCP and LangGrap… :active, t2, 2026-10-20, 2026-12-20
     #3 Defining Speech-to-Text Models (STT) :active, t3, 2026-10-20, 2026-12-20
     #4 Defining Language Model on Voice Command Match… :active, t4, 2026-10-20, 2026-12-20
@@ -254,7 +254,7 @@ gantt
 
 | Task Kodu | Tür | Açıklaması | Story Point | Atanan Kişi | Bağlı Gereksinim | Başlangıç | Bitiş | Durum |
 | :--- | :--- | :--- | :---: | :--- | :--- | :---: | :---: | :--- |
-| [#1](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/1) | Research | Research on Voice Command Process | - | Sümeyye Gültekin | M#1 | `2026-10-20` | `2026-12-20` | Açık |
+| [#1](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/1) | Research | Research on Voice Command Process | - | Sümeyye Gültekin | M#1 | `2026-10-20` | `2026-11-06` | Tamamlandı |
 | [#2](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/2) | Research | Research on Decision of Using MCP and LangGraph on Language Model | - | Aybars Tecimer | M#1 | `2026-10-20` | `2026-12-20` | Açık |
 | [#3](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/3) | Research | Defining Speech-to-Text Models (STT) | - | Sümeyye Gültekin, Aybars Tecimer | M#1 | `2026-10-20` | `2026-12-20` | Açık |
 | [#4](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/4) | Research | Defining Language Model on Voice Command Matching | - | Sümeyye Gültekin, Aybars Tecimer | M#1 | `2026-10-20` | `2026-12-20` | Açık |
