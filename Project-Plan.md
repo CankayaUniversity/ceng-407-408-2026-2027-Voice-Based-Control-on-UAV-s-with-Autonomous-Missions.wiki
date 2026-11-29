@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-11-29 13:22 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-11-29 13:32 UTC*
 
 ## 1. Milestone Özeti
 
@@ -15,70 +15,43 @@
 
 ## 2. Gantt Şemaları
 
-### 2.1 Genel Özet (İş Paketleri Seviyesi)
+> **Renk Kodları:** Yeşil = Tamamlandı · Mavi = Devam Ediyor · İndigo = Planlandı · Kırmızı = Bug · Elmas = Milestone Hedefi
+
+### 2.1 Genel Özet (Gereksinimler Seviyesi)
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
-    title Proje Genel Zaman Çizelgesi (İş Paketleri)
+    title Proje Genel Zaman Çizelgesi (Gereksinimler)
     dateFormat YYYY-MM-DD
     axisFormat %Y-%m
     section M#1 Handling Basic Commands with Voice
-    #1 Research on Voice Command Process :o1, 2026-10-20, 2026-12-20
-    #2 Research on Decision of Using MCP and La… :o2, 2026-10-20, 2026-12-20
-    #3 Defining Speech-to-Text Models (STT) :o3, 2026-10-20, 2026-12-20
-    #4 Defining Language Model on Voice Command… :o4, 2026-10-20, 2026-12-20
     #31 Audio Capture & Signal Preprocessing :done, o31, 2026-11-01, 2026-11-05
-    #38 Implement minimum duration validation (… :done, o38, 2026-11-01, 2026-11-06
     #32 Speech Recognition & Intent Parsing :done, o32, 2026-11-01, 2026-11-20
     #33 Operator Confirmation Interface :done, o33, 2026-11-01, 2026-11-24
-    #34 Command Execution & Validation Engine :o34, 2026-11-01, 2026-12-20
-    #62 Integrate whisper.cpp v1.9.5 CMake buil… :done, o62, 2026-11-05, 2026-11-06
-    #63 Implement WhisperEngine backend (lifecy… :done, o63, 2026-11-05, 2026-11-06
-    #74 Address remaining voice-command review… :done, o74, 2026-11-20, 1d
-    #109 Missing vehicle capability and telemet… :o109, 2026-11-30, 2026-12-04
-    #110 MoveCommand Offboard mode-switch windo… :o110, 2026-12-01, 2026-12-07
-    #111 Missing upper safety bounds in Command… :o111, 2026-12-04, 2026-12-08
+    #34 Command Execution & Validation Engine :active, o34, 2026-11-01, 2026-12-20
+    M#1 Hedef Teslim :milestone, m1, 2026-12-20, 0d
     section M#2 Swarm Basic Formation Control and M…
-    #10 Research on Swarm Movement Controller M… :o10, 2026-10-20, 2026-12-31
-    #11 Research on Swarm Hierarchy and Mode Co… :o11, 2026-10-20, 2026-12-31
-    #25 Research on PX4 Multicopter Controller… :done, o25, 2026-10-24, 1d
-    #26 Research on How PX4 Controlling from Of… :o26, 2026-10-24, 2026-12-31
-    #27 Research on LQR Based Controllers :o27, 2026-10-24, 2026-12-31
-    #28 Research on MCP Based Controllers :o28, 2026-10-24, 2026-12-31
-    #117 Multi-UAV SITL Simulation & Simple ROS… :o117, 2027-01-01, 2027-01-14
-    #120 Leaderless P2P Gossip Network & Asynch… :o120, 2027-01-01, 2027-01-25
-    #125 C++ Distributed MPC (DMPC) Controller… :o125, 2027-01-05, 2027-02-05
-    #133 GCS-to-Swarm MAVLink Bridge, Map Visua… :o133, 2027-01-12, 2027-02-08
-    #129 Phase 1 Swarm Flight Modes, Geometric… :o129, 2027-01-12, 2027-02-15
-    section M#3 Basic Object Tracking with Drone
-    #5 Research on Selecting Object Detection M… :o5, 2027-01-01, 2027-01-15
-    #6 Research on Selecting Object Tracking Mo… :o6, 2027-01-01, 2027-01-15
+    #117 Multi-UAV SITL Simulation & Simple ROS 2 O… :o117, 2027-01-01, 2027-01-14
+    #120 Leaderless P2P Gossip Network & Asynchrono… :o120, 2027-01-01, 2027-01-25
+    #125 C++ Distributed MPC (DMPC) Controller & In… :o125, 2027-01-05, 2027-02-05
+    #133 GCS-to-Swarm MAVLink Bridge, Map Visualiza… :o133, 2027-01-12, 2027-02-08
+    #129 Phase 1 Swarm Flight Modes, Geometric Form… :o129, 2027-01-12, 2027-02-15
+    M#2 Hedef Teslim :milestone, m2, 2027-02-15, 0d
     section M#4 Local NLU & Advanced Intent Parsing
-    #77 NLU Parser Lifecycle, Factory & Async W… :o77, 2026-12-01, 2026-12-18
-    #78 Neuro-Symbolic Deterministic HTN / Goal… :o78, 2026-12-01, 2026-12-20
-    #79 Bilingual UAV NLU Benchmark Dataset & S… :o79, 2026-12-10, 2027-01-05
-    #80 Native C++ Local NLU Parser Backends &… :o80, 2027-01-06, 2027-02-28
+    #77 NLU Parser Lifecycle, Factory & Async Worke… :o77, 2026-12-01, 2026-12-18
+    #78 Neuro-Symbolic Deterministic HTN / Goal Exp… :o78, 2026-12-01, 2026-12-20
+    #79 Bilingual UAV NLU Benchmark Dataset & STT-B… :o79, 2026-12-10, 2027-01-05
+    #80 Native C++ Local NLU Parser Backends & Comp… :o80, 2027-01-06, 2027-02-28
+    M#4 Hedef Teslim :milestone, m4, 2027-02-28, 0d
     section M#5 Swarm Obstacle Avoidance, Autonomou…
-    #137 External Obstacle Perception (LiDAR &… :o137, 2027-02-16, 2027-03-18
-    #140 Swarm Waypoint Path Planning & CBBA Di… :o140, 2027-03-10, 2027-04-15
-    #144 Leaderless Dynamic Sub-Swarms (Split/M… :o144, 2027-03-19, 2027-04-30
+    #137 External Obstacle Perception (LiDAR & Dept… :o137, 2027-02-16, 2027-03-18
+    #140 Swarm Waypoint Path Planning & CBBA Distri… :o140, 2027-03-10, 2027-04-15
+    #144 Leaderless Dynamic Sub-Swarms (Split/Merge… :o144, 2027-03-19, 2027-04-30
+    M#5 Hedef Teslim :milestone, m5, 2027-04-30, 0d
     section M#6 Voice-to-Swarm Command Integration
-    #148 Voice Command Routing to Swarm Orchest… :o148, 2027-03-15, 2027-05-15
-    section Altyapı & Diğer İşler
-    #7 Deciding Base Autopilot Version to Fork :done, o7, 2026-10-20, 2026-10-22
-    #8 Deciding Base Ground Control Station Ver… :done, o8, 2026-10-20, 2026-10-21
-    #9 Configuring the Repository Settings :done, o9, 2026-10-20, 1d
-    #12 Changing QGroundControl Mavlink Fetch M… :done, o12, 2026-10-21, 2026-10-22
-    #13 Creating Ability to Create Custom Mavli… :done, o13, 2026-10-21, 2026-10-22
-    #14 Changing Px4 Mavlink Fetch Method :done, o14, 2026-10-21, 2026-10-23
-    #18 Autopilot Targets are not Compiling :done, o18, 2026-10-23, 1d
-    #19 Solving Px4 Compiling Dependency on .gi… :done, o19, 2026-10-23, 1d
-    #20 Fixing OpticalFlow Compile Error :done, o20, 2026-10-23, 1d
-    #21 Fixing UAvionix Dialect Based Compile E… :done, o21, 2026-10-23, 1d
-    #22 Mavlink Branch Absent Helper Headers oc… :done, o22, 2026-10-23, 1d
-    #29 Creating Functionalities and Requiremen… :done, o29, 2026-10-28, 2026-11-06
-    #35 Define Command interface with pre/post-… :done, o35, 2026-11-01, 1d
-    #66 Preparing Product Vision & Scope :o66, 2026-11-16, 2026-12-06
+    #148 Voice Command Routing to Swarm Orchestrati… :o148, 2027-03-15, 2027-05-15
+    M#6 Hedef Teslim :milestone, m6, 2027-05-15, 0d
 ```
 
 ### 2.2 Milestone Bazlı Detaylı Görev (Task) Gantt Şemaları
@@ -86,169 +59,205 @@ gantt
 #### Milestone #1 — Handling Basic Commands with Voice
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title M#1 Handling Basic Commands with Voice
     dateFormat YYYY-MM-DD
     axisFormat %Y-%m-%d
-    section REQ #31 Audio Capture & Signal Preprocess…
-    #50 Implement microphone device sel… (3SP - Bartu Özcan) :done, t50, 2026-11-01, 2026-11-02
-    #37 Build audio capture module prod… (3SP - Bartu Özcan) :done, t37, 2026-11-01, 2026-11-04
-    #39 Implement noise cancellation fo… (5SP - Bartu Özcan) :done, t39, 2026-11-01, 2026-11-04
-    #36 Implement Push-to-Talk UI butto… (2SP - Bartu Özcan) :done, t36, 2026-11-01, 2026-11-05
-    #52 Implement voice level test for… (2SP - Bartu Özcan) :done, t52, 2026-11-02, 2026-11-04
-    #54 Implement safety timeout and me… (2SP - Bartu Özcan) :done, t54, 2026-11-03, 2026-11-04
-    #55 Audio streaming interface and f… (3SP - Bartu Özcan) :done, t55, 2026-11-03, 2026-11-04
-    #57 Implement software resampling,… (3SP - Bartu Özcan) :done, t57, 2026-11-04, 2026-11-05
-    section REQ #32 Speech Recognition & Intent Parsi…
-    #40 Implement SpeechToTextInterface… (5SP - Bartu Özcan) :done, t40, 2026-11-01, 2026-11-06
-    #41 Implement IntentParserInterface… (5SP - Efe Çekiç) :done, t41, 2026-11-01, 2026-11-20
-    #42 Add UI notifications for STT an… (2SP - Efe Çekiç) :done, t42, 2026-11-01, 2026-11-20
-    #58 Extend VoiceCommandManager with… (5SP - Bartu Özcan) :done, t58, 2026-11-04, 2026-11-06
-    #61 Implement SttModelResolver and… (5SP - Bartu Özcan) :done, t61, 2026-11-05, 2026-11-06
-    #73 Add Intent Parsing test for STT… (1SP - Efe Çekiç) :done, t73, 2026-11-20, 1d
+    section REQ #31 Audio Capture & Signal Preprocessing
+    #50 Implement microphone device selection in sett… :done, t50, 2026-11-01, 2026-11-02
+    #37 Build audio capture module producing 16 kHz 1… :done, t37, 2026-11-01, 2026-11-04
+    #39 Implement noise cancellation for captured aud… :done, t39, 2026-11-01, 2026-11-04
+    #36 Implement Push-to-Talk UI button and press/re… :done, t36, 2026-11-01, 2026-11-05
+    #52 Implement voice level test for Voice Command… :done, t52, 2026-11-02, 2026-11-04
+    #54 Implement safety timeout and memory limits fo… :done, t54, 2026-11-03, 2026-11-04
+    #55 Audio streaming interface and frame emission… :done, t55, 2026-11-03, 2026-11-04
+    #57 Implement software resampling, channel downmi… :done, t57, 2026-11-04, 2026-11-05
+    section REQ #32 Speech Recognition & Intent Parsing
+    #40 Implement SpeechToTextInterface, SttEngineFac… :done, t40, 2026-11-01, 2026-11-06
+    #41 Implement IntentParserInterface, MissionInten… :done, t41, 2026-11-01, 2026-11-20
+    #42 Add UI notifications for STT and intent mappi… :done, t42, 2026-11-01, 2026-11-20
+    #58 Extend VoiceCommandManager with background ST… :done, t58, 2026-11-04, 2026-11-06
+    #61 Implement SttModelResolver and VoiceCommandSe… :done, t61, 2026-11-05, 2026-11-06
+    #73 Add Intent Parsing test for STT in Voice Comm… :done, t73, 2026-11-20, 1d
     section REQ #33 Operator Confirmation Interface
-    #43 Design confirmation modal popup… (2SP - Bartu Özcan) :done, t43, 2026-11-01, 2026-11-24
-    #44 Bind Approve/Reject button even… (2SP - Bartu Özcan) :done, t44, 2026-11-01, 2026-11-24
-    #107 Support per-step toggling and r… (3SP - Bartu Özcan) :done, t107, 2026-11-21, 2026-11-24
-    section REQ #34 Command Execution & Validation En…
-    #45 Define Command interface with p… (3SP - Efe Çekiç) :done, t45, 2026-11-01, 2026-11-21
-    #46 Implement sequential Command Qu… (5SP - Efe Çekiç) :t46, 2026-11-22, 2026-12-06
-    #47 Implement 3000ms post-condition… (3SP - Atanacak) :t47, 2026-12-01, 2026-12-08
-    #48 Build execution abort handling… (2SP - Atanacak) :t48, 2026-12-06, 2026-12-10
-    #114 Move parameter validation from… (3SP - Bartu Özcan) :t114, 2026-12-07, 2026-12-13
-    #49 Integrate UI notifications for… (2SP - Atanacak) :t49, 2026-12-08, 2026-12-12
-    #112 Return descriptive failure reas… (2SP - Atanacak) :t112, 2026-12-09, 2026-12-13
-    #113 Add explicit cancellation/stop… (3SP - Atanacak) :t113, 2026-12-10, 2026-12-15
-    #56 End-to-End SITL verification te… (5SP - Efe Çekiç, Aybars Tecimer) :t56, 2026-12-14, 2026-12-20
+    #43 Design confirmation modal popup listing parse… :done, t43, 2026-11-01, 2026-11-24
+    #44 Bind Approve/Reject button events to executio… :done, t44, 2026-11-01, 2026-11-24
+    #107 Support per-step toggling and refined QGC co… :done, t107, 2026-11-21, 2026-11-24
+    section REQ #34 Command Execution & Validation Engi…
+    #45 Define Command interface with pre/post-condit… :done, t45, 2026-11-01, 2026-11-21
+    #46 Implement sequential Command Queue runner wit… :active, t46, 2026-11-22, 2026-12-06
+    #47 Implement 3000ms post-condition timeout watch… :t47, 2026-12-01, 2026-12-08
+    #48 Build execution abort handling for broken com… :t48, 2026-12-06, 2026-12-10
+    #114 Move parameter validation from CommandRegist… :t114, 2026-12-07, 2026-12-13
+    #49 Integrate UI notifications for execution stat… :t49, 2026-12-08, 2026-12-12
+    #112 Return descriptive failure reasons from Voic… :t112, 2026-12-09, 2026-12-13
+    #113 Add explicit cancellation/stop contract to V… :t113, 2026-12-10, 2026-12-15
+    #56 End-to-End SITL verification test for Phase 1… :t56, 2026-12-14, 2026-12-20
     section Bağımsız Görevler / Bug / Araştırma
-    #1 Research on Voice Command Proce… (Research - Sümeyye Gültekin) :t1, 2026-10-20, 2026-12-20
-    #2 Research on Decision of Using M… (Research - Aybars Tecimer) :t2, 2026-10-20, 2026-12-20
-    #3 Defining Speech-to-Text Models… (Research - Sümeyye Gültekin, Aybars Tecimer) :t3, 2026-10-20, 2026-12-20
-    #4 Defining Language Model on Voic… (Research - Sümeyye Gültekin, Aybars Tecime… :t4, 2026-10-20, 2026-12-20
-    #38 Implement minimum duration vali… (1SP - Bartu Özcan) :done, t38, 2026-11-01, 2026-11-06
-    #62 Integrate whisper.cpp v1.9.5 CM… (2SP - Bartu Özcan) :done, t62, 2026-11-05, 2026-11-06
-    #63 Implement WhisperEngine backend… (3SP - Bartu Özcan) :done, t63, 2026-11-05, 2026-11-06
-    #74 Address remaining voice-command… (Bug - Efe Çekiç) :done, t74, 2026-11-20, 1d
-    #109 Missing vehicle capability and… (2SP - Bartu Özcan) :t109, 2026-11-30, 2026-12-04
-    #110 MoveCommand Offboard mode-switc… (3SP - Bartu Özcan) :t110, 2026-12-01, 2026-12-07
-    #111 Missing upper safety bounds in… (2SP - Bartu Özcan) :t111, 2026-12-04, 2026-12-08
+    #1 Research on Voice Command Process :active, t1, 2026-10-20, 2026-12-20
+    #2 Research on Decision of Using MCP and LangGrap… :active, t2, 2026-10-20, 2026-12-20
+    #3 Defining Speech-to-Text Models (STT) :active, t3, 2026-10-20, 2026-12-20
+    #4 Defining Language Model on Voice Command Match… :active, t4, 2026-10-20, 2026-12-20
+    #38 Implement minimum duration validation (<500ms… :done, t38, 2026-11-01, 2026-11-06
+    #62 Integrate whisper.cpp v1.9.5 CMake build, Spe… :done, t62, 2026-11-05, 2026-11-06
+    #63 Implement WhisperEngine backend (lifecycle &… :done, t63, 2026-11-05, 2026-11-06
+    #74 Address remaining voice-command review commen… :done, t74, 2026-11-20, 1d
+    #109 Missing vehicle capability and telemetry che… :crit, t109, 2026-11-30, 2026-12-04
+    #110 MoveCommand Offboard mode-switch window and… :crit, t110, 2026-12-01, 2026-12-07
+    #111 Missing upper safety bounds in CommandRegist… :crit, t111, 2026-12-04, 2026-12-08
+    M#1 Hedef Teslim :milestone, md1, 2026-12-20, 0d
 ```
 
 #### Milestone #2 — Swarm Basic Formation Control and Mode Synchronicity
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title M#2 Swarm Basic Formation Control and Mode Synchronic…
     dateFormat YYYY-MM-DD
     axisFormat %Y-%m-%d
-    section REQ #117 Multi-UAV SITL Simulation & Simpl…
-    #118 Build multi-UAV PX4 SITL Gazebo… (5SP - Atanacak) :t118, 2027-01-01, 2027-01-09
-    #119 Implement simple ROS 2 (px4_msg… (3SP - Atanacak) :t119, 2027-01-10, 2027-01-14
-    section REQ #120 Leaderless P2P Gossip Network & A…
-    #121 Define swarm_msgs ROS 2 interfa… (2SP - Atanacak) :t121, 2027-01-01, 2027-01-04
-    #122 Implement P2P gossip messaging… (3SP - Atanacak) :t122, 2027-01-05, 2027-01-11
-    #123 Implement logical-clock asynchr… (3SP - Atanacak) :t123, 2027-01-12, 2027-01-18
-    #124 Implement peer timeout pruning,… (3SP - Atanacak) :t124, 2027-01-19, 2027-01-25
-    section REQ #125 C++ Distributed MPC (DMPC) Contro…
-    #126 Implement C++ DMPC state-space… (5SP - Atanacak) :t126, 2027-01-05, 2027-01-16
-    #127 Implement parametric mode-depen… (3SP - Atanacak) :t127, 2027-01-17, 2027-01-24
-    #128 Integrate gossip N-step traject… (5SP - Atanacak) :t128, 2027-01-25, 2027-02-05
-    section REQ #129 Phase 1 Swarm Flight Modes, Geome…
-    #130 Implement T_sync synchronous Ta… (3SP - Atanacak) :t130, 2027-01-12, 2027-01-20
-    #131 Implement 6 geometric formation… (5SP - Atanacak) :t131, 2027-01-21, 2027-02-03
-    #132 Integrate Phase 1 Swarm stack a… (5SP - Atanacak) :t132, 2027-02-06, 2027-02-15
-    section REQ #133 GCS-to-Swarm MAVLink Bridge, Map…
-    #134 Define custom MAVLink swarm mes… (3SP - Atanacak) :t134, 2027-01-12, 2027-01-22
-    #135 Implement QGC swarm map visuali… (5SP - Atanacak) :t135, 2027-01-23, 2027-02-08
+    section REQ #117 Multi-UAV SITL Simulation & Simple…
+    #118 Build multi-UAV PX4 SITL Gazebo scene with u… :t118, 2027-01-01, 2027-01-09
+    #119 Implement simple ROS 2 (px4_msgs) Offboard v… :t119, 2027-01-10, 2027-01-14
+    section REQ #120 Leaderless P2P Gossip Network & Asy…
+    #121 Define swarm_msgs ROS 2 interface contracts… :t121, 2027-01-01, 2027-01-04
+    #122 Implement P2P gossip messaging and asynchron… :t122, 2027-01-05, 2027-01-11
+    #123 Implement logical-clock asynchronous distrib… :t123, 2027-01-12, 2027-01-18
+    #124 Implement peer timeout pruning, isolated-nod… :t124, 2027-01-19, 2027-01-25
+    section REQ #125 C++ Distributed MPC (DMPC) Controll…
+    #126 Implement C++ DMPC state-space model (first-… :t126, 2027-01-05, 2027-01-16
+    #127 Implement parametric mode-dependent cost fun… :t127, 2027-01-17, 2027-01-24
+    #128 Integrate gossip N-step trajectory sharing a… :t128, 2027-01-25, 2027-02-05
+    section REQ #129 Phase 1 Swarm Flight Modes, Geometr…
+    #130 Implement T_sync synchronous Takeoff, Hold,… :t130, 2027-01-12, 2027-01-20
+    #131 Implement 6 geometric formation graphs, Cohe… :t131, 2027-01-21, 2027-02-03
+    #132 Integrate Phase 1 Swarm stack and run multi-… :t132, 2027-02-06, 2027-02-15
+    section REQ #133 GCS-to-Swarm MAVLink Bridge, Map Vi…
+    #134 Define custom MAVLink swarm messages, onboar… :t134, 2027-01-12, 2027-01-22
+    #135 Implement QGC swarm map visualization, mode/… :t135, 2027-01-23, 2027-02-08
     section Bağımsız Görevler / Bug / Araştırma
-    #10 Research on Swarm Movement Cont… (Research - Bartu Özcan, Efe Çekiç, Mehmet… :t10, 2026-10-20, 2026-12-31
-    #11 Research on Swarm Hierarchy and… (Research - Bartu Özcan, Efe Çekiç) :t11, 2026-10-20, 2026-12-31
-    #25 Research on PX4 Multicopter Con… (Research - Bartu Özcan, Efe Çekiç, Mehmet… :done, t25, 2026-10-24, 1d
-    #26 Research on How PX4 Controlling… (Research - Bartu Özcan, Efe Çekiç, Mehmet… :t26, 2026-10-24, 2026-12-31
-    #27 Research on LQR Based Controlle… (Research - Bartu Özcan, Efe Çekiç, Mehmet… :t27, 2026-10-24, 2026-12-31
-    #28 Research on MCP Based Controlle… (Research - Bartu Özcan, Efe Çekiç, Mehmet… :t28, 2026-10-24, 2026-12-31
+    #10 Research on Swarm Movement Controller Methodo… :active, t10, 2026-10-20, 2026-12-31
+    #11 Research on Swarm Hierarchy and Mode Consensu… :active, t11, 2026-10-20, 2026-12-31
+    #25 Research on PX4 Multicopter Controller Mechan… :done, t25, 2026-10-24, 1d
+    #26 Research on How PX4 Controlling from Offboard… :active, t26, 2026-10-24, 2026-12-31
+    #27 Research on LQR Based Controllers :active, t27, 2026-10-24, 2026-12-31
+    #28 Research on MCP Based Controllers :active, t28, 2026-10-24, 2026-12-31
+    M#2 Hedef Teslim :milestone, md2, 2027-02-15, 0d
 ```
 
 #### Milestone #3 — Basic Object Tracking with Drone
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title M#3 Basic Object Tracking with Drone
     dateFormat YYYY-MM-DD
     axisFormat %Y-%m-%d
     section Bağımsız Görevler / Bug / Araştırma
-    #5 Research on Selecting Object De… (Research - Mehmet Ekin Yıldırım) :t5, 2027-01-01, 2027-01-15
-    #6 Research on Selecting Object Tr… (Research - Mehmet Ekin Yıldırım) :t6, 2027-01-01, 2027-01-15
+    #5 Research on Selecting Object Detection Model :t5, 2027-01-01, 2027-01-15
+    #6 Research on Selecting Object Tracking Model :t6, 2027-01-01, 2027-01-15
+    M#3 Hedef Teslim :milestone, md3, 2027-02-15, 0d
 ```
 
 #### Milestone #4 — Local NLU & Advanced Intent Parsing
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title M#4 Local NLU & Advanced Intent Parsing
     dateFormat YYYY-MM-DD
     axisFormat %Y-%m-%d
-    section REQ #77 NLU Parser Lifecycle, Factory & A…
-    #81 Extend IntentParserInterface li… (3SP - Atanacak) :t81, 2026-12-01, 2026-12-10
-    #84 Move intent parsing onto VoiceC… (3SP - Atanacak) :t84, 2026-12-11, 2026-12-18
-    section REQ #78 Neuro-Symbolic Deterministic HTN…
-    #82 Extend MissionIntent schema for… (2SP - Atanacak) :t82, 2026-12-01, 2026-12-08
-    #85 Implement deterministic C++ Goa… (3SP - Atanacak) :t85, 2026-12-09, 2026-12-20
-    section REQ #79 Bilingual UAV NLU Benchmark Datas…
-    #83 Create bilingual (TR/EN) UAV NL… (3SP - Atanacak) :t83, 2026-12-10, 2026-12-22
-    #86 Implement STT-bypass C++ Intent… (3SP - Atanacak) :t86, 2026-12-23, 2027-01-05
-    section REQ #80 Native C++ Local NLU Parser Backe…
-    #87 Integrate ONNX Runtime C++ via… (3SP - Atanacak) :t87, 2027-01-06, 2027-01-14
-    #88 Define UAV DSL grammar, C++ Dsl… (3SP - Atanacak) :t88, 2027-01-06, 2027-01-14
-    #89 Integrate llama.cpp via CMake w… (3SP - Atanacak) :t89, 2027-01-06, 2027-01-14
-    #90 Implement Gliner2IntentParser (… (5SP - Atanacak) :t90, 2027-01-15, 2027-02-02
-    #91 Implement Seq2SeqDslIntentParse… (5SP - Atanacak) :t91, 2027-01-15, 2027-02-02
-    #92 Implement LlamaIntentParser (To… (5SP - Atanacak) :t92, 2027-01-15, 2027-02-02
-    #99 Run STT-bypass benchmark and re… (1SP - Atanacak) :t99, 2027-02-03, 2027-02-05
-    #100 Run STT-bypass benchmark and re… (1SP - Atanacak) :t100, 2027-02-03, 2027-02-05
-    #102 Run STT-bypass benchmark and re… (1SP - Atanacak) :t102, 2027-02-03, 2027-02-05
-    #103 Implement regex-free TieredInte… (3SP - Atanacak) :t103, 2027-02-06, 2027-02-18
-    #104 Publish comparative NLU benchma… (2SP - Atanacak) :t104, 2027-02-19, 2027-02-28
+    section REQ #77 NLU Parser Lifecycle, Factory & Asy…
+    #81 Extend IntentParserInterface lifecycle and im… :t81, 2026-12-01, 2026-12-10
+    #84 Move intent parsing onto VoiceCommandWorker (… :t84, 2026-12-11, 2026-12-18
+    section REQ #78 Neuro-Symbolic Deterministic HTN /…
+    #82 Extend MissionIntent schema for parameterized… :t82, 2026-12-01, 2026-12-08
+    #85 Implement deterministic C++ GoalExpander (Neu… :t85, 2026-12-09, 2026-12-20
+    section REQ #79 Bilingual UAV NLU Benchmark Dataset…
+    #83 Create bilingual (TR/EN) UAV NLU benchmark da… :t83, 2026-12-10, 2026-12-22
+    #86 Implement STT-bypass C++ IntentParserBenchmar… :t86, 2026-12-23, 2027-01-05
+    section REQ #80 Native C++ Local NLU Parser Backend…
+    #87 Integrate ONNX Runtime C++ via CMake (QGC_ENA… :t87, 2027-01-06, 2027-01-14
+    #88 Define UAV DSL grammar, C++ DslToIntentConver… :t88, 2027-01-06, 2027-01-14
+    #89 Integrate llama.cpp via CMake with shared ggm… :t89, 2027-01-06, 2027-01-14
+    #90 Implement Gliner2IntentParser (GLiNER2 / GLiN… :t90, 2027-01-15, 2027-02-02
+    #91 Implement Seq2SeqDslIntentParser (mT5 / Flan-… :t91, 2027-01-15, 2027-02-02
+    #92 Implement LlamaIntentParser (Tool-Use / Extra… :t92, 2027-01-15, 2027-02-02
+    #99 Run STT-bypass benchmark and record metrics f… :t99, 2027-02-03, 2027-02-05
+    #100 Run STT-bypass benchmark and record metrics… :t100, 2027-02-03, 2027-02-05
+    #102 Run STT-bypass benchmark and record metrics… :t102, 2027-02-03, 2027-02-05
+    #103 Implement regex-free TieredIntentParser and… :t103, 2027-02-06, 2027-02-18
+    #104 Publish comparative NLU benchmark report, se… :t104, 2027-02-19, 2027-02-28
     section Bağımsız Görevler / Bug / Araştırma
-    #95 Define MissionIntent GBNF gramm… (2SP - Atanacak) :t95, 2027-01-15, 2027-01-22
-    #93 Implement GLiNER2 C++ tokenizer… (3SP - Atanacak) :t93, 2027-01-15, 2027-01-25
-    #94 Build synthetic TR/EN Utterance… (3SP - Atanacak) :t94, 2027-01-15, 2027-01-25
-    #98 Implement llama.cpp C++ LlamaIn… (3SP - Atanacak) :t98, 2027-01-23, 2027-02-02
-    #96 Implement GLiNER2 span/schema p… (2SP - Atanacak) :t96, 2027-01-26, 2027-02-02
-    #97 Implement C++ CTranslate2 Seq2S… (2SP - Atanacak) :t97, 2027-01-26, 2027-02-02
+    #95 Define MissionIntent GBNF grammar, system pro… :t95, 2027-01-15, 2027-01-22
+    #93 Implement GLiNER2 C++ tokenizer and ONNX enco… :t93, 2027-01-15, 2027-01-25
+    #94 Build synthetic TR/EN Utterance->DSL dataset… :t94, 2027-01-15, 2027-01-25
+    #98 Implement llama.cpp C++ LlamaIntentParser wit… :t98, 2027-01-23, 2027-02-02
+    #96 Implement GLiNER2 span/schema post-processing… :t96, 2027-01-26, 2027-02-02
+    #97 Implement C++ CTranslate2 Seq2SeqDslIntentPar… :t97, 2027-01-26, 2027-02-02
+    M#4 Hedef Teslim :milestone, md4, 2027-02-28, 0d
 ```
 
 #### Milestone #5 — Swarm Obstacle Avoidance, Autonomous Missions & Sub-Swarms
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title M#5 Swarm Obstacle Avoidance, Autonomous Missions & S…
     dateFormat YYYY-MM-DD
     axisFormat %Y-%m-%d
-    section REQ #137 External Obstacle Perception (LiD…
-    #138 Build obstacle SITL world and e… (5SP - Atanacak) :t138, 2027-02-16, 2027-03-03
-    #139 Integrate real-time obstacle co… (5SP - Atanacak) :t139, 2027-03-04, 2027-03-18
-    section REQ #140 Swarm Waypoint Path Planning & CB…
-    #141 Implement QGC swarm waypoint pl… (5SP - Atanacak) :t141, 2027-03-10, 2027-03-26
-    #143 Implement QGC polygon scan-area… (3SP - Atanacak) :t143, 2027-03-27, 2027-04-12
-    #142 Implement CBBA distributed area… (5SP - Atanacak) :t142, 2027-03-27, 2027-04-15
-    section REQ #144 Leaderless Dynamic Sub-Swarms (Sp…
-    #145 Implement leaderless P2P sub-sw… (5SP - Atanacak) :t145, 2027-03-19, 2027-04-10
-    #146 Implement collision-free fail-s… (5SP - Atanacak) :t146, 2027-04-11, 2027-04-30
+    section REQ #137 External Obstacle Perception (LiDAR…
+    #138 Build obstacle SITL world and externally con… :t138, 2027-02-16, 2027-03-03
+    #139 Integrate real-time obstacle constraints (>=… :t139, 2027-03-04, 2027-03-18
+    section REQ #140 Swarm Waypoint Path Planning & CBBA…
+    #141 Implement QGC swarm waypoint planning and Mi… :t141, 2027-03-10, 2027-03-26
+    #143 Implement QGC polygon scan-area drawing, ass… :t143, 2027-03-27, 2027-04-12
+    #142 Implement CBBA distributed area partitioning… :t142, 2027-03-27, 2027-04-15
+    section REQ #144 Leaderless Dynamic Sub-Swarms (Spli…
+    #145 Implement leaderless P2P sub-swarm Split/Mer… :t145, 2027-03-19, 2027-04-10
+    #146 Implement collision-free fail-safe separatio… :t146, 2027-04-11, 2027-04-30
+    M#5 Hedef Teslim :milestone, md5, 2027-04-30, 0d
 ```
 
 #### Milestone #6 — Voice-to-Swarm Command Integration
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title M#6 Voice-to-Swarm Command Integration
     dateFormat YYYY-MM-DD
     axisFormat %Y-%m-%d
-    section REQ #148 Voice Command Routing to Swarm Or…
-    #149 Generalize VoiceCommandInterfac… (3SP - Atanacak) :t149, 2027-03-15, 2027-03-28
-    #150 Implement Phase 1 swarm voice c… (3SP - Atanacak) :t150, 2027-03-29, 2027-04-12
-    #151 Implement Phase 2 swarm voice c… (3SP - Atanacak) :t151, 2027-04-20, 2027-05-04
-    #152 End-to-end multi-UAV SITL verif… (3SP - Atanacak) :t152, 2027-05-05, 2027-05-15
+    section REQ #148 Voice Command Routing to Swarm Orch…
+    #149 Generalize VoiceCommandInterface and QueueRu… :t149, 2027-03-15, 2027-03-28
+    #150 Implement Phase 1 swarm voice commands (SetS… :t150, 2027-03-29, 2027-04-12
+    #151 Implement Phase 2 swarm voice commands (Spli… :t151, 2027-04-20, 2027-05-04
+    #152 End-to-end multi-UAV SITL verification of vo… :t152, 2027-05-05, 2027-05-15
+    M#6 Hedef Teslim :milestone, md6, 2027-05-15, 0d
+```
+
+#### Milestone Dışı — Altyapı, Kurulum ve Dokümantasyon
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
+gantt
+    title Altyapı, Kurulum ve Dokümantasyon
+    dateFormat YYYY-MM-DD
+    axisFormat %Y-%m-%d
+    section Altyapı & Diğer İşler
+    #9 Configuring the Repository Settings :done, t9, 2026-10-20, 1d
+    #8 Deciding Base Ground Control Station Version t… :done, t8, 2026-10-20, 2026-10-21
+    #7 Deciding Base Autopilot Version to Fork :done, t7, 2026-10-20, 2026-10-22
+    #12 Changing QGroundControl Mavlink Fetch Method :done, t12, 2026-10-21, 2026-10-22
+    #13 Creating Ability to Create Custom Mavlink Dia… :done, t13, 2026-10-21, 2026-10-22
+    #14 Changing Px4 Mavlink Fetch Method :done, t14, 2026-10-21, 2026-10-23
+    #18 Autopilot Targets are not Compiling :done, t18, 2026-10-23, 1d
+    #19 Solving Px4 Compiling Dependency on .git fold… :done, t19, 2026-10-23, 1d
+    #20 Fixing OpticalFlow Compile Error :done, t20, 2026-10-23, 1d
+    #21 Fixing UAvionix Dialect Based Compile Errors :done, t21, 2026-10-23, 1d
+    #22 Mavlink Branch Absent Helper Headers occurs m… :done, t22, 2026-10-23, 1d
+    #35 Define Command interface with pre/post-condit… :done, t35, 2026-11-01, 1d
+    #66 Preparing Product Vision & Scope :active, t66, 2026-11-16, 2026-12-06
 ```
 
 ## 3. Tüm İş Paketleri ve Görevler
