@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-11-29 13:32 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-11-29 13:36 UTC*
 
 ## 1. Milestone Özeti
 
@@ -15,12 +15,9 @@
 
 ## 2. Gantt Şemaları
 
-> **Renk Kodları:** Yeşil = Tamamlandı · Mavi = Devam Ediyor · İndigo = Planlandı · Kırmızı = Bug · Elmas = Milestone Hedefi
-
 ### 2.1 Genel Özet (Gereksinimler Seviyesi)
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title Proje Genel Zaman Çizelgesi (Gereksinimler)
     dateFormat YYYY-MM-DD
@@ -59,7 +56,6 @@ gantt
 #### Milestone #1 — Handling Basic Commands with Voice
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title M#1 Handling Basic Commands with Voice
     dateFormat YYYY-MM-DD
@@ -112,7 +108,6 @@ gantt
 #### Milestone #2 — Swarm Basic Formation Control and Mode Synchronicity
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title M#2 Swarm Basic Formation Control and Mode Synchronic…
     dateFormat YYYY-MM-DD
@@ -149,7 +144,6 @@ gantt
 #### Milestone #3 — Basic Object Tracking with Drone
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title M#3 Basic Object Tracking with Drone
     dateFormat YYYY-MM-DD
@@ -163,7 +157,6 @@ gantt
 #### Milestone #4 — Local NLU & Advanced Intent Parsing
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title M#4 Local NLU & Advanced Intent Parsing
     dateFormat YYYY-MM-DD
@@ -202,7 +195,6 @@ gantt
 #### Milestone #5 — Swarm Obstacle Avoidance, Autonomous Missions & Sub-Swarms
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title M#5 Swarm Obstacle Avoidance, Autonomous Missions & S…
     dateFormat YYYY-MM-DD
@@ -223,7 +215,6 @@ gantt
 #### Milestone #6 — Voice-to-Swarm Command Integration
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title M#6 Voice-to-Swarm Command Integration
     dateFormat YYYY-MM-DD
@@ -239,7 +230,6 @@ gantt
 #### Milestone Dışı — Altyapı, Kurulum ve Dokümantasyon
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3b82f6', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'sectionBkgColor': '#f8fafc', 'altSectionBkgColor': '#eef2ff', 'sectionBkgColor2': '#f1f5f9', 'gridColor': '#e2e8f0', 'todayLineColor': '#ef4444', 'taskBkgColor': '#6366f1', 'taskBorderColor': '#4f46e5', 'taskTextColor': '#ffffff', 'taskTextOutsideColor': '#1e293b', 'activeTaskBkgColor': '#0ea5e9', 'activeTaskBorderColor': '#0284c7', 'doneTaskBkgColor': '#10b981', 'doneTaskBorderColor': '#059669', 'critBkgColor': '#f43f5e', 'critBorderColor': '#e11d48'}}}%%
 gantt
     title Altyapı, Kurulum ve Dokümantasyon
     dateFormat YYYY-MM-DD
