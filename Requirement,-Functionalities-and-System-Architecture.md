@@ -36,6 +36,8 @@
 - Yer Kontrol istasyonu, komut alanı dışındaki (OOD) veya belirsiz transkriptleri güven eşiği ile reddedebilmelidir. [M]
 - Sistem, STT aşamasını pasif bırakarak Türkçe ve İngilizce standart bir kıyaslama veri seti üzerinden yerel NLU motorlarının doğruluk, gecikme ve bellek metriklerini ölçebilmelidir. [S]
 - Yer Kontrol istasyonu, onay penceresinde listelenen komut dizisindeki adımların operatör tarafından tek tek devre dışı bırakılabilmesini veya tekrar etkinleştirilebilmesini sağlamalıdır. [S]
+- Yer Kontrol istasyonu, onaylanan sesli komut dizisinin adım bazlı yürütme durumunu (beklemede, yürütülüyor, tamamlandı, başarısız ve başarısızlık sebebi) sol alt köşede açılıp kapanabilen bir görev takip penceresinde gerçek zamanlı gösterebilmeli ve aktif komut yokken listenin temizlenebilmesini sağlamalıdır. [S]
+- Yer Kontrol istasyonu, sesli komut sonuç ve uyarılarını kullanıcı etkileşimini engellemeyen ve belirlenen süre sonunda kendiliğinden kapanan bir bildirim (toast) bileşeni ile gösterebilmelidir. [S]
 
 
 <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;" />
@@ -285,6 +287,18 @@
 
 **REQ-CORE-108** [S] <br>
 **Tanım:** Yer Kontrol İstasyonu, onay penceresinde listelenen komut dizisindeki her bir adımın başlangıçta seçili gelmesini, operatörün herhangi bir adıma tıklayarak o adımı yürütme listesinden çıkarabilmesini veya tekrar etkinleştirebilmesini sağlamalıdır. Devre dışı bırakılan adımlar dinamik olarak yeniden numaralandırılmalı, aktif adım sayısı güncellenmeli ve operatör onay verdiğinde yalnızca seçili kalan komutlar sırasıyla yürütme hattına iletilmelidir. Tüm adımlar devre dışı bırakıldığında onay butonu pasif tutulmalıdır.
+
+**REQ-CORE-109** [S] <br>
+**Tanım:** Yer Kontrol İstasyonu, operatör komut dizisini onayladıktan sonra FlyView sol alt köşesinde tıklanarak açılıp gizlenebilen bir sesli komut görev takip penceresi sunmalı ve komut onaylandığında bu pencereyi otomatik olarak açmalıdır. Liste boş olduğunda pencere içinde `"No active voice command tasks"` metni gösterilmeli; onaylanan adımların durumları ise gerçek zamanlı olarak şu görsel biçimlerle takip edilebilmelidir:
+- **Yürütülüyor (`Executing`):** Mavi vurgu ve yanında dönen ilerleme göstergesi.
+- **Tamamlandı (`Completed`):** Yeşil vurgu ve tamamlandı simgesi.
+- **Beklemede (`Pending`):** Gri vurgu (henüz sırası gelmemiş veya önceki adım başarısız olduğu için çalıştırılmamış adımlar).
+- **Başarısız (`Failed`):** Kırmızı vurgu, hata simgesi ve varsa başarısızlık sebebi (`failureReason`).
+
+Pencerede ayrıca bir temizleme (`Clear`) butonu bulunmalı; bu buton yalnızca aktif çalışan bir sesli komut yokken (`!isExecuting` ve liste boş değilken) etkinleştirilmeli ve tıklandığında listedeki öğeleri temizlemelidir.
+
+**REQ-CORE-110** [S] <br>
+**Tanım:** Yer Kontrol İstasyonu, sesli komut başarı ve uyarı mesajlarını (`REQ-CORE-004`, `REQ-CORE-007`, `REQ-CORE-009`, `REQ-CORE-018`, `REQ-CORE-021`, `REQ-CORE-022`, `REQ-CORE-085`) bloklayıcı modal pop-up pencereleri açmadan yalnızca arayüzün üst-orta bölümünde, harita ve uçuş kontrollerini engellemeden görsel durum simgesi, kalan süre ilerleme çubuğu ve manuel kapatma seçeneği sunan ve belirlenen süre sonunda (başarı için 3.2 s, uyarı için 4.5 s) otomatik olarak kaybolan bir toast bildirimi ile göstermelidir.
 
 
 
