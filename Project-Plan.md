@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-01 14:20 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-01 15:38 UTC*
 
 ## 1. Milestone Özeti
 
@@ -331,7 +331,7 @@ gantt
 | [#61](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/61) | Task | Implement SttModelResolver and VoiceCommandSettings STT model/memory configuration | 5 | Bartu Özcan | [#32](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/32) / REQ-CORE-081, REQ-CORE-082, REQ-CORE-083 | `2026-11-05` | `2026-11-06` | Tamamlandı |
 | [#62](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/62) | Task | Integrate whisper.cpp v1.9.5 CMake build, SpeechToTextInterface, and SttEngineFactory | 2 | Bartu Özcan | REQ-CORE-081, REQ-CORE-084 | `2026-11-05` | `2026-11-06` | Tamamlandı |
 | [#63](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/63) | Task | Implement WhisperEngine backend (lifecycle & batch PCM inference) and unit tests | 3 | Bartu Özcan | REQ-CORE-006, REQ-CORE-083, REQ-CORE-084 | `2026-11-05` | `2026-11-06` | Tamamlandı |
-| [#66](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/66) | Task | Preparing Product Vision & Scope | 3 | Bartu Özcan, Sümeyye Gültekin, Efe Çekiç, Aybars Tecimer, Mehmet Ekin Yıldırım | - | `2026-11-16` | `2026-12-06` | Açık |
+| [#66](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/66) | Task | Preparing Product Vision & Scope | 3 | Efe Çekiç | - | `2026-11-16` | `2026-12-06` | Açık |
 | [#73](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/73) | Task | Add Intent Parsing test for STT in Voice Command Settings/Speech Recognition: | 1 | Efe Çekiç | [#32](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/32) / REQ-CORE-101 | `2026-11-20` | `2026-11-20` | Tamamlandı |
 | [#74](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/74) | Bug | Address remaining voice-command review comments from PR #72 | - | Efe Çekiç | M#1 | `2026-11-20` | `2026-11-20` | Tamamlandı |
 | [#76](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/76) | Epic | Local NLU & Intent Parsing Architecture Evaluation (Phase 2) | - | Atanacak | M#4 | `2026-11-20` | `2027-02-28` | Açık |
