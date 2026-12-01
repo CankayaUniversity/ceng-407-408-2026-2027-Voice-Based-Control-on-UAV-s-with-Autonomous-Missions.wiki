@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-11-30 17:59 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-01 00:37 UTC*
 
 ## 1. Milestone Özeti
 
@@ -83,11 +83,11 @@ gantt
     section REQ #34 Command Execution & Validation Engi…
     #45 Define Command interface with pre/post-condit… :done, t45, 2026-11-01, 2026-11-21
     #46 Implement sequential Command Queue runner wit… :done, t46, 2026-11-22, 2026-12-06
-    #155 Add collapsible bottom-left voice command ex… :active, t155, 2026-11-30, 2026-12-20
     #47 Implement 3000ms post-condition timeout watch… :done, t47, 2026-12-01, 2026-12-08
     #48 Build execution abort handling for broken com… :t48, 2026-12-06, 2026-12-10
     #114 Move parameter validation from CommandRegist… :done, t114, 2026-12-07, 2026-12-13
     #49 Integrate UI notifications for execution stat… :t49, 2026-12-08, 2026-12-12
+    #155 Add collapsible bottom-left voice command ex… :t155, 2026-12-08, 2026-12-12
     #112 Return descriptive failure reasons from Voic… :t112, 2026-12-09, 2026-12-13
     #113 Add explicit cancellation/stop contract to V… :t113, 2026-12-10, 2026-12-15
     #56 End-to-End SITL verification test for Phase 1… :t56, 2026-12-14, 2026-12-20
@@ -384,4 +384,4 @@ gantt
 | [#150](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/150) | Task | Implement Phase 1 swarm voice commands (SetSwarmMode, SetFormation, Swarm Takeoff/Land/Hold) | 3 | Atanacak | [#148](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/148) / M#6 | `2027-03-29` | `2027-04-12` | Açık |
 | [#151](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/151) | Task | Implement Phase 2 swarm voice commands (SplitSwarm, MergeSwarm, ScanArea, SelectedWaypoint) | 3 | Atanacak | [#148](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/148) / M#6 | `2027-04-20` | `2027-05-04` | Açık |
 | [#152](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/152) | Task | End-to-end multi-UAV SITL verification of voice-controlled swarm operations | 3 | Atanacak | [#148](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/148) / M#6 | `2027-05-05` | `2027-05-15` | Açık |
-| [#155](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/155) | Task | Add collapsible bottom-left voice command execution tracker panel | 3 | Bartu Özcan | [#34](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/34) / REQ-CORE-109 | `2026-11-30` | `2026-12-20` | Açık |
+| [#155](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/155) | Task | Add collapsible bottom-left voice command execution tracker panel | 3 | Bartu Özcan | [#34](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/34) / REQ-CORE-109 | `2026-12-08` | `2026-12-12` | Açık |
