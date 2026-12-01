@@ -38,6 +38,8 @@
 - Yer Kontrol istasyonu, onay penceresinde listelenen komut dizisindeki adımların operatör tarafından tek tek devre dışı bırakılabilmesini veya tekrar etkinleştirilebilmesini sağlamalıdır. [S]
 - Yer Kontrol istasyonu, onaylanan sesli komut dizisinin adım bazlı yürütme durumunu (beklemede, yürütülüyor, tamamlandı, başarısız ve başarısızlık sebebi) sol alt köşede açılıp kapanabilen bir görev takip penceresinde gerçek zamanlı gösterebilmeli ve aktif komut yokken listenin temizlenebilmesini sağlamalıdır. [S]
 - Yer Kontrol istasyonu, sesli komut sonuç ve uyarılarını kullanıcı etkileşimini engellemeyen ve belirlenen süre sonunda kendiliğinden kapanan bir bildirim (toast) bileşeni ile gösterebilmelidir. [S]
+- Sistem, NLU aşamasını devre dışı bırakarak Türkçe ve İngilizce standart bir ses kıyaslama veri seti üzerinden yerel konuşma tanıma motorlarının doğruluk, halüsinasyon, gecikme ve bellek metriklerini ölçebilmelidir. [S]
+- Yer Kontrol istasyonu, konuşma tanıma öncesinde ses kaydındaki sessizlikleri yerel ses etkinliği algılama (VAD) ile kırpabilmeli, ses seviyesini normalize edebilmeli ve konuşma içermeyen kayıtları reddederek halüsinasyon üretimini önleyebilmelidir. [M]
 
 
 <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;" />
@@ -299,6 +301,12 @@ Pencerede ayrıca bir temizleme (`Clear`) butonu bulunmalı; bu buton yalnızca 
 
 **REQ-CORE-110** [S] <br>
 **Tanım:** Yer Kontrol İstasyonu, sesli komut başarı ve uyarı mesajlarını (`REQ-CORE-004`, `REQ-CORE-007`, `REQ-CORE-009`, `REQ-CORE-018`, `REQ-CORE-021`, `REQ-CORE-022`, `REQ-CORE-085`) bloklayıcı modal pop-up pencereleri açmadan yalnızca arayüzün üst-orta bölümünde, harita ve uçuş kontrollerini engellemeden görsel durum simgesi, kalan süre ilerleme çubuğu ve manuel kapatma seçeneği sunan ve belirlenen süre sonunda (başarı için 3.2 s, uyarı için 4.5 s) otomatik olarak kaybolan bir toast bildirimi ile göstermelidir.
+
+**REQ-CORE-111** [S] <br>
+**Tanım:** Sistem, doğal dil anlama (NLU) aşamasını devre dışı bırakarak Türkçe ve İngilizce temiz, gürültülü, İHA alan terminolojili ve konuşma-dışı örnekleri içeren standart bir ses kıyaslama veri seti üzerinden yerel konuşma tanıma motorlarının kelime/karakter hata oranı (WER/CER), alan terimi doğruluğu, halüsinasyon oranı, gecikme (RTF, p50/p95) ve bellek tüketimi metriklerini tekrarlanabilir biçimde ölçebilmelidir.
+
+**REQ-CORE-112** [M] <br>
+**Tanım:** Yer Kontrol İstasyonu, konuşma tanıma öncesinde ses kaydındaki başlangıç ve bitiş sessizliklerini yerel ses etkinliği algılama (VAD) ile kırpmalı, ses seviyesini normalize etmeli ve konuşma içermeyen kayıtları konuşma tanıma motoruna iletmeden reddederek halüsinasyon üretimini önlemelidir.
 
 
 
