@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-01 00:37 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-01 14:14 UTC*
 
 ## 1. Milestone Özeti
 
@@ -9,7 +9,7 @@
 | **#1** Handling Basic Commands with Voice | `2026-10-20` | `2026-12-20` | 35 / 43 |
 | **#2** Swarm Basic Formation Control and Mode Synchronicity | `2026-10-20` | `2027-02-15` | 1 / 26 |
 | **#3** Basic Object Tracking with Drone | `2027-01-01` | `2027-02-15` | 0 / 2 |
-| **#4** Local NLU & Advanced Intent Parsing | `2026-12-10` | `2027-02-28` | 0 / 28 |
+| **#4** Local NLU & Advanced Intent Parsing | `2026-12-10` | `2027-02-28` | 0 / 29 |
 | **#5** Swarm Obstacle Avoidance, Autonomous Missions & Sub-Swarms | `2027-02-16` | `2027-04-30` | 0 / 11 |
 | **#6** Voice-to-Swarm Command Integration | `2027-03-15` | `2027-05-15` | 0 / 6 |
 
@@ -385,3 +385,4 @@ gantt
 | [#151](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/151) | Task | Implement Phase 2 swarm voice commands (SplitSwarm, MergeSwarm, ScanArea, SelectedWaypoint) | 3 | Atanacak | [#148](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/148) / M#6 | `2027-04-20` | `2027-05-04` | Açık |
 | [#152](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/152) | Task | End-to-end multi-UAV SITL verification of voice-controlled swarm operations | 3 | Atanacak | [#148](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/148) / M#6 | `2027-05-05` | `2027-05-15` | Açık |
 | [#155](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/155) | Task | Add collapsible bottom-left voice command execution tracker panel | 3 | Bartu Özcan | [#34](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/34) / REQ-CORE-109 | `2026-12-08` | `2026-12-12` | Açık |
+| [#156](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/156) | Epic | Local STT Engine Evaluation, Audio Preprocessing & Model Optimization (Phase 2) | - | Atanacak | REQ-CORE-111, REQ-CORE-112 | `2026-12-08` | `2027-02-28` | Açık |
