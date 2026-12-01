@@ -1,12 +1,12 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-01 15:39 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-01 15:52 UTC*
 
 ## 1. Milestone Özeti
 
 | Milestone | Başlangıç | Bitiş (Due) | Durum (Kapalı / Toplam) |
 | :--- | :---: | :---: | :---: |
-| **#1** Handling Basic Commands with Voice | `2026-10-20` | `2026-12-20` | 35 / 43 |
+| **#1** Handling Basic Commands with Voice | `2026-10-20` | `2026-12-20` | 35 / 44 |
 | **#2** Swarm Basic Formation Control and Mode Synchronicity | `2026-10-20` | `2027-02-15` | 1 / 26 |
 | **#3** Basic Object Tracking with Drone | `2027-01-01` | `2027-02-15` | 0 / 2 |
 | **#4** Local NLU & Advanced Intent Parsing | `2026-12-08` | `2027-02-28` | 0 / 47 |
@@ -105,6 +105,7 @@ gantt
     #63 Implement WhisperEngine backend (lifecycle &… :done, t63, 2026-11-05, 2026-11-06
     #74 Address remaining voice-command review commen… :done, t74, 2026-11-20, 1d
     #109 Missing vehicle capability and telemetry che… :done, t109, 2026-11-30, 2026-12-04
+    #175 AudioDeviceManager fails to select default a… :crit, t175, 2026-12-01, 2026-12-06
     #110 MoveCommand Offboard mode-switch window and… :done, t110, 2026-12-01, 2026-12-07
     #111 Missing upper safety bounds in CommandRegist… :done, t111, 2026-12-04, 2026-12-08
     M#1 Hedef Teslim :milestone, md1, 2026-12-20, 0d
@@ -426,3 +427,4 @@ gantt
 | [#172](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/172) | Task | Fine-tune Whisper (small / large-v3-turbo) with LoRA on TR/EN UAV domain and export to GGML & CTranslate2 INT8 | 5 | Atanacak | [#160](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/160) / REQ-CORE-006, REQ-CORE-081, REQ-CORE-082… | `2027-02-01` | `2027-02-14` | Açık |
 | [#173](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/173) | Task | Run comparative STT benchmark across WhisperEngine (baseline & fine-tuned), FasterWhisperEngine, and OnnxSttEngine | 2 | Atanacak | [#160](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/160) / REQ-CORE-006, REQ-CORE-081, REQ-CORE-082… | `2027-02-15` | `2027-02-20` | Açık |
 | [#174](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/174) | Task | Publish comparative STT benchmark report, select Phase 2 default STT architecture, and finalize ADR-0009 / ADR-0017 | 2 | Atanacak | [#160](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/160) / REQ-CORE-006, REQ-CORE-081, REQ-CORE-082… | `2027-02-21` | `2027-02-28` | Açık |
+| [#175](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/175) | Bug | AudioDeviceManager fails to select default audio device on first launch, hiding Voice Command button | 2 | Atanacak | [#30](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/30) / REQ-CORE-071, REQ-CORE-079 | `2026-12-01` | `2026-12-06` | Açık |
