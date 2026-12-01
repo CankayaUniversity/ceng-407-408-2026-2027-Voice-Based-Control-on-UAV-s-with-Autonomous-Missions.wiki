@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-01 14:14 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-01 14:16 UTC*
 
 ## 1. Milestone Özeti
 
@@ -9,7 +9,7 @@
 | **#1** Handling Basic Commands with Voice | `2026-10-20` | `2026-12-20` | 35 / 43 |
 | **#2** Swarm Basic Formation Control and Mode Synchronicity | `2026-10-20` | `2027-02-15` | 1 / 26 |
 | **#3** Basic Object Tracking with Drone | `2027-01-01` | `2027-02-15` | 0 / 2 |
-| **#4** Local NLU & Advanced Intent Parsing | `2026-12-10` | `2027-02-28` | 0 / 29 |
+| **#4** Local NLU & Advanced Intent Parsing | `2026-12-08` | `2027-02-28` | 0 / 47 |
 | **#5** Swarm Obstacle Avoidance, Autonomous Missions & Sub-Swarms | `2027-02-16` | `2027-04-30` | 0 / 11 |
 | **#6** Voice-to-Swarm Command Integration | `2027-03-15` | `2027-05-15` | 0 / 6 |
 
@@ -36,10 +36,14 @@ gantt
     #129 Phase 1 Swarm Flight Modes, Geometric Form… :o129, 2027-01-12, 2027-02-15
     M#2 Hedef Teslim :milestone, m2, 2027-02-15, 0d
     section M#4 Local NLU & Advanced Intent Parsing
+    #157 Bilingual UAV Audio Benchmark Dataset & NL… :o157, 2026-12-08, 2026-12-27
     #79 Bilingual UAV NLU Benchmark Dataset & STT-B… :o79, 2026-12-10, 2027-01-05
     #77 NLU Parser Lifecycle, Factory & Async Worke… :o77, 2026-12-21, 2027-01-05
     #78 Neuro-Symbolic Deterministic HTN / Goal Exp… :o78, 2026-12-21, 2027-01-05
+    #158 Audio Signal Preprocessing, Neural Noise S… :o158, 2026-12-28, 2027-01-22
+    #159 Multi-Engine Native C++ STT Backends (ONNX… :o159, 2027-01-06, 2027-02-02
     #80 Native C++ Local NLU Parser Backends & Comp… :o80, 2027-01-06, 2027-02-28
+    #160 UAV-Domain STT Model Fine-Tuning, Comparat… :o160, 2027-01-20, 2027-02-28
     M#4 Hedef Teslim :milestone, m4, 2027-02-28, 0d
     section M#5 Swarm Obstacle Avoidance, Autonomou…
     #137 External Obstacle Perception (LiDAR & Dept… :o137, 2027-02-16, 2027-03-18
@@ -162,6 +166,10 @@ gantt
     title M#4 Local NLU & Advanced Intent Parsing
     dateFormat YYYY-MM-DD
     axisFormat %Y-%m-%d
+    section REQ #157 Bilingual UAV Audio Benchmark Datas…
+    #161 Create bilingual (TR/EN) UAV speech benchmar… :t161, 2026-12-08, 2026-12-17
+    #162 Implement standalone C++ SttBenchmark runner… :t162, 2026-12-15, 2026-12-23
+    #163 Run baseline STT benchmark on current Whispe… :t163, 2026-12-24, 2026-12-27
     section REQ #79 Bilingual UAV NLU Benchmark Dataset…
     #83 Create bilingual (TR/EN) UAV NLU benchmark da… :t83, 2026-12-10, 2026-12-22
     #86 Implement STT-bypass C++ IntentParserBenchmar… :t86, 2026-12-23, 2027-01-05
@@ -171,6 +179,11 @@ gantt
     section REQ #78 Neuro-Symbolic Deterministic HTN /…
     #82 Extend MissionIntent schema for parameterized… :t82, 2026-12-21, 2026-12-26
     #85 Implement deterministic C++ GoalExpander (Neu… :t85, 2026-12-27, 2027-01-05
+    section REQ #158 Audio Signal Preprocessing, Neural…
+    #164 Audit existing DspNoiseFilter A/B impact and… :t164, 2026-12-28, 2027-01-03
+    #165 Integrate local neural VAD (Silero VAD) for… :t165, 2027-01-04, 2027-01-12
+    #166 Implement RnNoiseFilter backend behind Noise… :t166, 2027-01-08, 2027-01-17
+    #167 Optimize WhisperEngine decoding parameters a… :t167, 2027-01-16, 2027-01-22
     section REQ #80 Native C++ Local NLU Parser Backend…
     #87 Integrate ONNX Runtime C++ via CMake (QGC_ENA… :t87, 2027-01-06, 2027-01-14
     #88 Define UAV DSL grammar, C++ DslToIntentConver… :t88, 2027-01-06, 2027-01-14
@@ -183,6 +196,15 @@ gantt
     #102 Run STT-bypass benchmark and record metrics… :t102, 2027-02-03, 2027-02-05
     #103 Implement regex-free TieredIntentParser and… :t103, 2027-02-06, 2027-02-18
     #104 Publish comparative NLU benchmark report, se… :t104, 2027-02-19, 2027-02-28
+    section REQ #159 Multi-Engine Native C++ STT Backend…
+    #168 Extend SttEngineType, SttEngineFactory, and… :t168, 2027-01-06, 2027-01-12
+    #169 Implement FasterWhisperEngine (CTranslate2 C… :t169, 2027-01-13, 2027-02-02
+    #170 Implement OnnxSttEngine (ONNX Runtime / Sher… :t170, 2027-01-13, 2027-02-02
+    section REQ #160 UAV-Domain STT Model Fine-Tuning, C…
+    #171 Build TR/EN UAV speech fine-tuning dataset (… :t171, 2027-01-20, 2027-01-31
+    #172 Fine-tune Whisper (small / large-v3-turbo) w… :t172, 2027-02-01, 2027-02-14
+    #173 Run comparative STT benchmark across Whisper… :t173, 2027-02-15, 2027-02-20
+    #174 Publish comparative STT benchmark report, se… :t174, 2027-02-21, 2027-02-28
     section Bağımsız Görevler / Bug / Araştırma
     #95 Define MissionIntent GBNF grammar, system pro… :t95, 2027-01-15, 2027-01-22
     #93 Implement GLiNER2 C++ tokenizer and ONNX enco… :t93, 2027-01-15, 2027-01-25
@@ -386,3 +408,21 @@ gantt
 | [#152](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/152) | Task | End-to-end multi-UAV SITL verification of voice-controlled swarm operations | 3 | Atanacak | [#148](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/148) / M#6 | `2027-05-05` | `2027-05-15` | Açık |
 | [#155](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/155) | Task | Add collapsible bottom-left voice command execution tracker panel | 3 | Bartu Özcan | [#34](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/34) / REQ-CORE-109 | `2026-12-08` | `2026-12-12` | Açık |
 | [#156](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/156) | Epic | Local STT Engine Evaluation, Audio Preprocessing & Model Optimization (Phase 2) | - | Atanacak | REQ-CORE-111, REQ-CORE-112 | `2026-12-08` | `2027-02-28` | Açık |
+| [#157](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/157) | Requirement | Bilingual UAV Audio Benchmark Dataset & NLU-Bypass STT Evaluation Harness | - | Atanacak | [#156](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/156) / REQ-CORE-078, REQ-CORE-081, REQ-CORE-111 | `2026-12-08` | `2026-12-27` | Açık |
+| [#158](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/158) | Requirement | Audio Signal Preprocessing, Neural Noise Suppression & Whisper Decoding Optimization | - | Atanacak | [#156](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/156) / REQ-CORE-005, REQ-CORE-006, REQ-CORE-007, REQ-CORE-072… | `2026-12-28` | `2027-01-22` | Açık |
+| [#159](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/159) | Requirement | Multi-Engine Native C++ STT Backends (ONNX Runtime & Faster-Whisper / CTranslate2) | - | Atanacak | [#156](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/156) / REQ-CORE-006, REQ-CORE-082, REQ-CORE-083, REQ-CORE-086… | `2027-01-06` | `2027-02-02` | Açık |
+| [#160](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/160) | Requirement | UAV-Domain STT Model Fine-Tuning, Comparative Benchmarking & Production Selection | - | Atanacak | [#156](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/156) / REQ-CORE-006, REQ-CORE-081, REQ-CORE-082, REQ-CORE-083… | `2027-01-20` | `2027-02-28` | Açık |
+| [#161](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/161) | Task | Create bilingual (TR/EN) UAV speech benchmark dataset (clean, noisy, domain & non-speech) | 3 | Atanacak | [#157](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/157) / REQ-CORE-078, REQ-CORE-081, REQ-CORE-111 | `2026-12-08` | `2026-12-17` | Açık |
+| [#162](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/162) | Task | Implement standalone C++ SttBenchmark runner and metric reporter (NLU-bypass) | 3 | Atanacak | [#157](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/157) / REQ-CORE-078, REQ-CORE-081, REQ-CORE-111 | `2026-12-15` | `2026-12-23` | Açık |
+| [#163](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/163) | Task | Run baseline STT benchmark on current WhisperEngine (tiny, base, small, medium, large-v3-turbo) | 1 | Atanacak | [#157](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/157) / REQ-CORE-078, REQ-CORE-081, REQ-CORE-111 | `2026-12-24` | `2026-12-27` | Açık |
+| [#164](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/164) | Task | Audit existing DspNoiseFilter A/B impact and add RMS/peak audio normalization stage | 2 | Atanacak | [#158](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/158) / REQ-CORE-005, REQ-CORE-006, REQ-CORE-007… | `2026-12-28` | `2027-01-03` | Açık |
+| [#165](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/165) | Task | Integrate local neural VAD (Silero VAD) for silence trimming and non-speech rejection | 3 | Atanacak | [#158](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/158) / REQ-CORE-007, REQ-CORE-112 | `2027-01-04` | `2027-01-12` | Açık |
+| [#166](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/166) | Task | Implement RnNoiseFilter backend behind NoiseFilterInterface and benchmark vs DspNoiseFilter | 3 | Atanacak | [#158](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/158) / REQ-CORE-005, REQ-CORE-006, REQ-CORE-007… | `2027-01-08` | `2027-01-17` | Açık |
+| [#167](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/167) | Task | Optimize WhisperEngine decoding parameters and no-speech / hallucination filtering | 2 | Atanacak | [#158](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/158) / REQ-CORE-005, REQ-CORE-006, REQ-CORE-007… | `2027-01-16` | `2027-01-22` | Açık |
+| [#168](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/168) | Task | Extend SttEngineType, SttEngineFactory, and SttModelResolver for ONNX and CTranslate2 models | 2 | Atanacak | [#159](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/159) / REQ-CORE-006, REQ-CORE-082, REQ-CORE-083… | `2027-01-06` | `2027-01-12` | Açık |
+| [#169](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/169) | Task | Implement FasterWhisperEngine (CTranslate2 C++ backend) behind SpeechToTextInterface | 5 | Atanacak | [#159](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/159) / REQ-CORE-089, REQ-CORE-090 | `2027-01-13` | `2027-02-02` | Açık |
+| [#170](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/170) | Task | Implement OnnxSttEngine (ONNX Runtime / Sherpa-ONNX C++ backend) behind SpeechToTextInterface | 5 | Atanacak | [#159](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/159) / REQ-CORE-089, REQ-CORE-090 | `2027-01-13` | `2027-02-02` | Açık |
+| [#171](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/171) | Task | Build TR/EN UAV speech fine-tuning dataset (strictly disjoint from benchmark test set) | 3 | Atanacak | [#160](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/160) / REQ-CORE-006, REQ-CORE-081, REQ-CORE-082… | `2027-01-20` | `2027-01-31` | Açık |
+| [#172](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/172) | Task | Fine-tune Whisper (small / large-v3-turbo) with LoRA on TR/EN UAV domain and export to GGML & CTranslate2 INT8 | 5 | Atanacak | [#160](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/160) / REQ-CORE-006, REQ-CORE-081, REQ-CORE-082… | `2027-02-01` | `2027-02-14` | Açık |
+| [#173](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/173) | Task | Run comparative STT benchmark across WhisperEngine (baseline & fine-tuned), FasterWhisperEngine, and OnnxSttEngine | 2 | Atanacak | [#160](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/160) / REQ-CORE-006, REQ-CORE-081, REQ-CORE-082… | `2027-02-15` | `2027-02-20` | Açık |
+| [#174](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/174) | Task | Publish comparative STT benchmark report, select Phase 2 default STT architecture, and finalize ADR-0009 / ADR-0017 | 2 | Atanacak | [#160](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/160) / REQ-CORE-006, REQ-CORE-081, REQ-CORE-082… | `2027-02-21` | `2027-02-28` | Açık |
