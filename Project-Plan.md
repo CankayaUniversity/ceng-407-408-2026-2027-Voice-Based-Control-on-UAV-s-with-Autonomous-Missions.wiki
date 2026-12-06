@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-06 10:20 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-06 10:36 UTC*
 
 ## 1. Milestone Özeti
 
@@ -109,7 +109,7 @@ gantt
     #110 MoveCommand Offboard mode-switch window and… :done, t110, 2026-12-01, 2026-12-07
     #111 Missing upper safety bounds in CommandRegist… :done, t111, 2026-12-04, 2026-12-08
     #177 VoiceCommandQueueRunner crashes with QList -… :crit, t177, 2026-12-04, 2026-12-10
-    #178 Migrate whisper.cpp from git submodule to CP… :active, t178, 2026-12-06, 2026-12-20
+    #178 Migrate whisper.cpp from git submodule to CP… :active, t178, 2026-12-04, 2026-12-10
     M#1 Hedef Teslim :milestone, md1, 2026-12-20, 0d
 ```
 
@@ -431,4 +431,4 @@ gantt
 | [#174](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/174) | Task | Publish comparative STT benchmark report, select Phase 2 default STT architecture, and finalize ADR-0009 / ADR-0017 | 2 | Atanacak | [#160](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/160) / REQ-CORE-006, REQ-CORE-081, REQ-CORE-082… | `2027-02-21` | `2027-02-28` | Açık |
 | [#175](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/175) | Bug | AudioDeviceManager fails to select default audio device on first launch, hiding Voice Command button | 2 | Bartu Özcan | [#30](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/30) / REQ-CORE-071, REQ-CORE-079 | `2026-12-01` | `2026-12-06` | Tamamlandı |
 | [#177](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/177) | Bug | VoiceCommandQueueRunner crashes with QList::at out-of-range after step without post-condition | 1 | Bartu Özcan | [#30](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/30) / REQ-CORE-015, REQ-CORE-019 | `2026-12-04` | `2026-12-10` | Açık |
-| [#178](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/178) | Task | Migrate whisper.cpp from git submodule to CPM (CMake Package Manager) | 2 | Atanacak | [#30](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/30) / REQ-CORE-089, REQ-CORE-090 | `2026-12-06` | `2026-12-20` | Açık |
+| [#178](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/178) | Task | Migrate whisper.cpp from git submodule to CPM (CMake Package Manager) | 2 | Atanacak | [#30](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/30) / REQ-CORE-089, REQ-CORE-090 | `2026-12-04` | `2026-12-10` | Açık |
