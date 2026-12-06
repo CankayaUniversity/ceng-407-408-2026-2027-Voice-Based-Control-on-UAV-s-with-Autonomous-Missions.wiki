@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-05 00:25 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-06 00:27 UTC*
 
 ## 1. Milestone Özeti
 
@@ -88,7 +88,7 @@ gantt
     #45 Define Command interface with pre/post-condit… :done, t45, 2026-11-01, 2026-11-21
     #46 Implement sequential Command Queue runner wit… :done, t46, 2026-11-22, 2026-12-06
     #47 Implement 3000ms post-condition timeout watch… :done, t47, 2026-12-01, 2026-12-08
-    #48 Build execution abort handling for broken com… :t48, 2026-12-06, 2026-12-10
+    #48 Build execution abort handling for broken com… :active, t48, 2026-12-06, 2026-12-10
     #114 Move parameter validation from CommandRegist… :done, t114, 2026-12-07, 2026-12-13
     #49 Integrate UI notifications for execution stat… :t49, 2026-12-08, 2026-12-12
     #155 Add collapsible bottom-left voice command ex… :t155, 2026-12-08, 2026-12-12
