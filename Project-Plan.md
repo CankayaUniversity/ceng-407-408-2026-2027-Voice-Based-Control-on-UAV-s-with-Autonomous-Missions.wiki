@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-07 00:27 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-08 00:25 UTC*
 
 ## 1. Milestone Özeti
 
@@ -36,7 +36,7 @@ gantt
     #129 Phase 1 Swarm Flight Modes, Geometric Form… :o129, 2027-01-12, 2027-02-15
     M#2 Hedef Teslim :milestone, m2, 2027-02-15, 0d
     section M#4 Local NLU & Advanced Intent Parsing
-    #157 Bilingual UAV Audio Benchmark Dataset & NL… :o157, 2026-12-08, 2026-12-27
+    #157 Bilingual UAV Audio Benchmark Dataset & NL… :active, o157, 2026-12-08, 2026-12-27
     #79 Bilingual UAV NLU Benchmark Dataset & STT-B… :o79, 2026-12-10, 2027-01-05
     #77 NLU Parser Lifecycle, Factory & Async Worke… :o77, 2026-12-21, 2027-01-05
     #78 Neuro-Symbolic Deterministic HTN / Goal Exp… :o78, 2026-12-21, 2027-01-05
@@ -170,7 +170,7 @@ gantt
     dateFormat YYYY-MM-DD
     axisFormat %Y-%m-%d
     section REQ #157 Bilingual UAV Audio Benchmark Datas…
-    #161 Create bilingual (TR/EN) UAV speech benchmar… :t161, 2026-12-08, 2026-12-17
+    #161 Create bilingual (TR/EN) UAV speech benchmar… :active, t161, 2026-12-08, 2026-12-17
     #162 Implement standalone C++ SttBenchmark runner… :t162, 2026-12-15, 2026-12-23
     #163 Run baseline STT benchmark on current Whispe… :t163, 2026-12-24, 2026-12-27
     section REQ #79 Bilingual UAV NLU Benchmark Dataset…
