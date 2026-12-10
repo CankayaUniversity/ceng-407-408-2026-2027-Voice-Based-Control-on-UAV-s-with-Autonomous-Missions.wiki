@@ -15,7 +15,7 @@
 ## Component Level
 
 <p align="center">
-  <img src="images/system_architecture_level_3.png" alt="Component Level Image" width="700" />
+  <img src="images/system_architecture_level_3.png" alt="Component Level Image" width="900" />
 </p>
 
 # Design Decisions
