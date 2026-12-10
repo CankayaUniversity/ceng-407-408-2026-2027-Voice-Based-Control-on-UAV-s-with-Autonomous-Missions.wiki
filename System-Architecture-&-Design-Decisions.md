@@ -1,10 +1,26 @@
 # System Architecture
 
+## System Level
 
+<p align="center">
+  <img src="images/system_architecture_system_level.png" alt="System Level Image" width="700" />
+</p>
+
+## Container Level
+
+<p align="center">
+  <img src="images/system_architecture_container_level.png" alt="Container Level Image" width="700" />
+</p>
+
+## Component Level
+
+<p align="center">
+  <img src="images/system_architecture_level_3.png" alt="Component Level Image" width="700" />
+</p>
 
 # Design Decisions
 
-## 1. Core Architecture
+## Core Architecture
 
 ### Ground-Side Voice Processing & Intermediate Intent Layer
 #### What Is?
@@ -21,7 +37,7 @@ Audio processing, speech recognition, intent parsing, swarm coordination, and fl
 #### Potential Alternatives
 - Cloud speech and language APIs require a live internet connection, introduce variable network latency, and expose operational audio and data to third parties.
 
-## 2. Safety & Command Execution
+## Safety & Command Execution
 
 ### Operator Confirmation
 #### What Is?
@@ -47,7 +63,7 @@ Only a final acceptance result from the autopilot counts as an acknowledgement. 
 - Counting intermediate progress responses as success is unsafe if the autopilot later rejects or aborts the maneuver.
 - Building multi-stage acknowledgement tracking upfront adds complexity before any supported command needs it.
 
-## 3. Audio, Speech & Intent Pipeline
+## Audio, Speech & Intent Pipeline
 
 ### Batch Push-to-Talk, Background Processing & Unified Audio Format
 #### What Is?
@@ -76,7 +92,7 @@ Intent parsing also uses a swappable local layer. A fast rule-based parser cover
 - Cloud language models violate the offline requirement.
 - Letting a neural model plan multi-step flight actions directly makes sequences unpredictable.
 
-## 4. Build & Resource Management
+## Build & Resource Management
 
 ### Modular Shared Machine Learning Runtimes
 #### What Is?
@@ -86,7 +102,7 @@ Speech and language backends share native runtime integrations controlled by opt
 - Integrating runtimes separately per subsystem duplicates dependencies, bloats the binary, and creates build conflicts.
 - Enabling machine learning dependencies unconditionally slows down builds when voice control is not needed.
 
-## 5. Flight Control & Swarm
+## Flight Control & Swarm
 
 ### Offboard Velocity & Acceleration Control
 #### What Is?
