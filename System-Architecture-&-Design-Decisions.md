@@ -18,6 +18,19 @@
   <img src="images/system_architecture_level_3.png" alt="Component Level Image" width="900" />
 </p>
 
+## Voice Manager
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ff9b332d-8749-4e0d-969f-17dca7e1581d" alt="Voice Manager Image" width="900" />
+</p>
+
+## Swarm Controller
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/bc9d2fd0-a1c3-4041-b456-13ef3724c5e8" alt="Swarm Controller Image" width="900 />
+
+</p>
+
 # Design Decisions
 
 ## Core Architecture
