@@ -27,7 +27,7 @@
 ## Swarm Controller
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/bc9d2fd0-a1c3-4041-b456-13ef3724c5e8" alt="Swarm Controller Image" width="900 />
+  <img src="https://github.com/user-attachments/assets/bc9d2fd0-a1c3-4041-b456-13ef3724c5e8" alt="Swarm Controller Image" width="900" />
 
 </p>
 
