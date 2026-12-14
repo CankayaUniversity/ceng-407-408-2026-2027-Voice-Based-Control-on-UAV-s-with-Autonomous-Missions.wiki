@@ -1,0 +1,285 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,fit}
+
+% A compact, high-contrast theme for the 16:9 presentation.
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{087E89}
+\definecolor{mist}{HTML}{ECF5F6}
+\definecolor{slate}{HTML}{526679}
+\definecolor{amber}{HTML}{A96127}
+\setbeamersize{text margin left=0.65cm,text margin right=0.65cm}
+\setbeamercolor{normal text}{fg=navy,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{title}{fg=navy}
+\setbeamercolor{subtitle}{fg=teal}
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamercolor{block title}{fg=white,bg=navy}
+\setbeamercolor{block body}{fg=navy,bg=mist}
+\setbeamercolor{block title alerted}{fg=white,bg=amber}
+\setbeamercolor{block body alerted}{fg=navy,bg=mist}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+%  \hspace*{0.65cm}{\color{slate}\scriptsize CENG 407 \enspace|\enspace UAV Voice Control}%
+  \hfill{\color{slate}\scriptsize\insertframenumber/\inserttotalframenumber}%
+  \hspace*{0.65cm}\vspace{0.18cm}%
+}
+
+\title{Voice Based Control on UAVs with Autonomous Missions}
+\subtitle{CENG 407 Project Presentation}
+\author
+    {
+      Aybars Tecimer 202311071 \texorpdfstring{\\}{, }
+      Bartu Özcan 202211051 \texorpdfstring{\\}{, }
+      Efe Çekiç 202311026 \texorpdfstring{\\}{, }
+      Mehmet Ekin Yıldırım 202211075 \texorpdfstring{\\}{, }
+      Sümeyye Gültekin 202211029
+    }
+\institute{Advisor: Serdar Arslan}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{Introduction}
+\begin{frame}{Introduction}
+  \begin{block}{Project idea}
+    Add an offline voice interface to QGroundControl (QGC), then investigate
+    operator-supervised autonomous missions with multiple UAVs.
+  \end{block}
+
+  \vspace{0.15cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{First focus: one UAV}
+        \begin{itemize}
+          \item Speak a supported Turkish or English flight instruction.
+          \item Review the interpreted command before it can be sent.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Longer-term focus: cooperation}
+        \begin{itemize}
+          \item Coordinate UAVs on missions that exceed one vehicle's capacity.
+          \item Evaluate synchronization and collision-aware behavior in simulation.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  \centering\textcolor{teal}{\bfseries The operator remains in control throughout.}
+\end{frame}
+
+\section{Problem and Motivation}
+\begin{frame}{Problem and Motivation}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Operator workload}
+        Maps, telemetry, and flight controls compete for attention in a ground
+        control station. Voice can make routine commands easier to issue.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Speech ambiguity}
+        Noise, accents, and transcription errors can change an action or a
+        parameter. A misheard command must not become an unintended maneuver.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Mission scale}
+        A single UAV has limited endurance and coverage. Multiple UAVs add
+        communication, synchronization, and collision risks.
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.35cm}
+  \begin{alertblock}{Design challenge}
+    Reduce interaction effort without sacrificing operator authority or flight
+    safety; evaluate multi-UAV coordination as a separate problem.
+  \end{alertblock}
+\end{frame}
+
+\section{Objectives and Scope}
+\begin{frame}{Objectives and Scope}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.61\textwidth}
+      \begin{block}{First release: supervised single-UAV control}
+        \begin{itemize}
+          \item Capture push-to-talk audio and interpret supported Turkish and
+            English commands locally, without cloud services.
+          \item Show the action and parameters for explicit operator approval
+            or rejection in QGC.
+          \item Check vehicle state before each approved step; report outcomes
+            and stop a sequence if a step fails.
+          \item Verify normal and failure paths using PX4 software-in-the-loop
+            (SITL) simulation.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{block}{Bounded command set}
+        Arm/disarm, takeoff, land, return-to-launch, hold, change altitude,
+        and change heading.
+      \end{block}
+      \begin{alertblock}{Not in the first release}
+        Swarm flight, open-ended conversation, and physical-flight readiness.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  {\small\textcolor{teal}{\bfseries Later phase:} supervised, coordinated
+    multi-UAV modes and missions, validated separately in simulation.}
+\end{frame}
+
+\section{Literature and Technology Review}
+\begin{frame}{Literature and Technology Review}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Speech and intent}
+        \begin{itemize}
+          \item Whisper handles multiple languages but may transcribe
+            non-speech audio~[9, 10].
+          \item Speech-to-text $\rightarrow$ intent exposes what was
+            heard. Bounded rules are inspectable but miss unfamiliar
+            phrasing~[12].
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Multi-UAV coordination}
+        \begin{itemize}
+          \item Centralized and leader-follower designs depend on a key
+            node; peer-to-peer coordination does not~[19, 20].
+          \item Distributed predictive control can account for future
+            trajectories and separation constraints~[35].
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \begin{block}{Technology direction}
+    \textbf{Now:} local Whisper and bounded intent matching in QGC; MAVLink
+    to PX4 SITL and Gazebo. \quad
+    \textbf{Later:} onboard peer-to-peer coordination and distributed MPC.
+  \end{block}
+  {\tiny References: [9] Radford et al.\ (2023); [10] Barański et al.\
+  (2025); [12] Contreras et al.\ (2020); [19] Zhou et al.\ (2020);
+  [20] Alqudsi and Makaraci (2025); [35] Liu et al.\ (2018).}
+\end{frame}
+
+\section{Requirements}
+\begin{frame}{Requirements}
+  \begin{alertblock}{Non-negotiable safety rule}
+    No voice command is dispatched without explicit operator confirmation.
+  \end{alertblock}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Input and interpretation}
+        \begin{itemize}
+          \item Push-to-talk with local Turkish/English recognition.
+          \item Interpret only supported actions and valid parameters.
+          \item Reject unclear, unsupported, or missing information; display
+            what the system understood.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Execution and feedback}
+        \begin{itemize}
+          \item Require a connected, ready vehicle and check preconditions
+            immediately before each step.
+          \item Execute approved steps in order; stop on failure.
+          \item Show rejections, failures, and execution results to the operator.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  {\small\textcolor{teal}{\bfseries Verification target:} offline PX4 SITL
+    tests covering valid commands, unclear speech, unavailable vehicles, and
+    failed steps.}
+\end{frame}
+
+\section{System Architecture}
+\begin{frame}{System Architecture}
+  \centering
+  \begin{tikzpicture}[
+      component/.style={draw=teal,thick,rounded corners=3pt,fill=mist,
+        text=navy,align=center,font=\small,minimum height=0.88cm,
+        text width=2.00cm},
+      flight/.style={component,draw=navy,fill=white},
+      link/.style={-{Latex[length=2.2mm]},thick,draw=teal}
+    ]
+    \node[component] (audio) at (1.15,0) {Push-to-talk\\audio};
+    \node[component] (stt) at (3.83,0) {Local speech\\recognition};
+    \node[component] (intent) at (6.51,0) {Intent and\\parameters};
+    \node[component] (review) at (9.19,0) {Operator review\\and approval};
+    \node[component] (queue) at (11.87,0) {State-aware\\command queue};
+    \draw[link] (audio) -- (stt);
+    \draw[link] (stt) -- (intent);
+    \draw[link] (intent) -- (review);
+    \draw[link] (review) -- (queue);
+
+    \node[flight] (px4) at (11.87,-1.55) {PX4 SITL\\MAVLink};
+    \node[flight] (gazebo) at (9.19,-1.55) {Gazebo\\simulation};
+    \draw[link] (queue) -- (px4);
+    \draw[<->,thick,draw=teal] (px4) -- (gazebo);
+    \node[draw=navy,dashed,rounded corners=5pt,fit=(audio)(queue),
+      inner sep=0.14cm,
+      label={[font=\scriptsize,text=slate]above:Ground station / QGroundControl}] {};
+  \end{tikzpicture}
+
+  \vspace{0.25cm}
+  \begin{block}{Safety boundary}
+    The ground station keeps speech processing local, asks for approval,
+    then checks each command against current vehicle state. PX4 executes
+    approved commands in simulation; telemetry and outcomes return to QGC.
+  \end{block}
+  {\small\textcolor{teal}{\bfseries Separate future extension:} each swarm
+    member coordinates with peers and runs its own onboard controller.}
+\end{frame}
+
+\section{Current Progress and Demonstration}
+\begin{frame}{Current Progress and Demonstration}
+  \includegraphics[scale=0.18]{images/SampleView1.png}
+\end{frame}
+
+%\section{Project Plan and Next Steps}
+%\begin{frame}{Project Plan and Next Steps}
+%\end{frame}
+
+\section{Conclusion and Questions}
+\begin{frame}{Conclusion and Questions}
+  \begin{block}{Takeaway}
+    Voice should be a safer way to request a flight action, not a shortcut
+    around the operator or the vehicle's safety checks.
+  \end{block}
+
+  \vspace{0.15cm}
+  \begin{itemize}
+    \setlength{\itemsep}{0.35cm}
+    \item \textbf{First release:} offline, bilingual voice requests for one
+      UAV, with visible interpretation, approval, and state-aware execution.
+    \item \textbf{Evidence:} PX4 SITL testing must cover both successful
+      commands and failure paths; simulation is not physical-flight clearance.
+    \item \textbf{Longer-term vision:} supervised, leaderless multi-UAV
+      coordination requires its own safety and performance validation.
+  \end{itemize}
+
+  \vfill
+  \centering{\Large\bfseries\textcolor{teal}{Questions?}}
+\end{frame}
+
+\end{document}
