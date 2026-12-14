@@ -274,7 +274,7 @@ gantt
     #22 Mavlink Branch Absent Helper Headers occurs m… :done, t22, 2026-10-23, 1d
     #35 Define Command interface with pre/post-condit… :done, t35, 2026-11-01, 1d
     #66 Preparing Product Vision & Scope :done, t66, 2026-11-16, 2026-12-06
-    #182 Preparing System Architecture & Design Decis… :active, t182, 2026-12-10, 2026-12-13
+    #182 Preparing System Architecture & Design Decis… :done, t182, 2026-12-10, 2026-12-13
 ```
 
 ## 3. Tüm İş Paketleri ve Görevler
@@ -433,4 +433,4 @@ gantt
 | [#175](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/175) | Bug | AudioDeviceManager fails to select default audio device on first launch, hiding Voice Command button | 2 | Bartu Özcan | [#30](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/30) / REQ-CORE-071, REQ-CORE-079 | `2026-12-01` | `2026-12-06` | Tamamlandı |
 | [#177](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/177) | Bug | VoiceCommandQueueRunner crashes with QList::at out-of-range after step without post-condition | 1 | Bartu Özcan | [#30](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/30) / REQ-CORE-015, REQ-CORE-019 | `2026-12-04` | `2026-12-10` | Tamamlandı |
 | [#178](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/178) | Task | Migrate whisper.cpp from git submodule to CPM (CMake Package Manager) | 2 | Bartu Özcan | [#30](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/30) / REQ-CORE-089, REQ-CORE-090 | `2026-12-04` | `2026-12-10` | Tamamlandı |
-| [#182](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/182) | Task | Preparing System Architecture & Design Decisions | - | Bartu Özcan, Mehmet Ekin Yıldırım | - | `2026-12-10` | `2026-12-13` | Açık |
+| [#182](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/182) | Task | Preparing System Architecture & Design Decisions | - | Bartu Özcan, Mehmet Ekin Yıldırım | - | `2026-12-10` | `2026-12-13` | Tamamlandı |
