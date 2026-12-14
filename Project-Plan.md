@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-13 00:31 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-14 00:32 UTC*
 
 ## 1. Milestone Özeti
 
@@ -94,7 +94,7 @@ gantt
     #155 Add collapsible bottom-left voice command ex… :done, t155, 2026-12-08, 2026-12-12
     #112 Return descriptive failure reasons from Voic… :done, t112, 2026-12-09, 2026-12-13
     #113 Add explicit cancellation/stop contract to V… :done, t113, 2026-12-10, 2026-12-15
-    #56 End-to-End SITL verification test for Phase 1… :t56, 2026-12-14, 2026-12-20
+    #56 End-to-End SITL verification test for Phase 1… :active, t56, 2026-12-14, 2026-12-20
     section Bağımsız Görevler / Bug / Araştırma
     #1 Research on Voice Command Process :done, t1, 2026-10-20, 2026-11-06
     #2 Research on Decision of Using MCP and LangGrap… :done, t2, 2026-10-20, 2026-11-06
