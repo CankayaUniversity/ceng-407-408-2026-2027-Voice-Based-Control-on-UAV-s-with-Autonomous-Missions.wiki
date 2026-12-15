@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-14 18:02 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-15 00:30 UTC*
 
 ## 1. Milestone Özeti
 
@@ -171,7 +171,7 @@ gantt
     axisFormat %Y-%m-%d
     section REQ #157 Bilingual UAV Audio Benchmark Datas…
     #161 Create bilingual (TR/EN) UAV speech benchmar… :active, t161, 2026-12-08, 2026-12-17
-    #162 Implement standalone C++ SttBenchmark runner… :t162, 2026-12-15, 2026-12-23
+    #162 Implement standalone C++ SttBenchmark runner… :active, t162, 2026-12-15, 2026-12-23
     #163 Run baseline STT benchmark on current Whispe… :t163, 2026-12-24, 2026-12-27
     section REQ #79 Bilingual UAV NLU Benchmark Dataset…
     #83 Create bilingual (TR/EN) UAV NLU benchmark da… :active, t83, 2026-12-10, 2026-12-22
