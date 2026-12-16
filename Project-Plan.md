@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-16 00:25 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-16 19:14 UTC*
 
 ## 1. Milestone Özeti
 
@@ -9,9 +9,10 @@
 | **#1** Handling Basic Commands with Voice | `2026-10-20` | `2026-12-20` | 43 / 46 |
 | **#2** Swarm Basic Formation Control and Mode Synchronicity | `2026-10-20` | `2027-02-15` | 1 / 26 |
 | **#3** Basic Object Tracking with Drone | `2027-01-01` | `2027-02-15` | 0 / 2 |
-| **#4** Local NLU & Advanced Intent Parsing | `2026-12-08` | `2027-02-28` | 2 / 47 |
+| **#4** Local NLU & Advanced Intent Parsing | `2026-12-08` | `2027-02-28` | 2 / 48 |
 | **#5** Swarm Obstacle Avoidance, Autonomous Missions & Sub-Swarms | `2027-02-16` | `2027-04-30` | 0 / 11 |
 | **#6** Voice-to-Swarm Command Integration | `2027-03-15` | `2027-05-15` | 0 / 6 |
+| **#7** Voice (STT & NLU) Datasets & Comparative Benchmarking | `2027-02-01` | `2027-05-15` | 0 / 1 |
 
 ## 2. Gantt Şemaları
 
@@ -38,7 +39,7 @@ gantt
     section M#4 Local NLU & Advanced Intent Parsing
     #157 Bilingual UAV Audio Benchmark Dataset & NL… :active, o157, 2026-12-08, 2026-12-27
     #79 Bilingual UAV NLU Benchmark Dataset & STT-B… :active, o79, 2026-12-10, 2027-01-05
-    #77 NLU Parser Lifecycle, Factory & Async Worke… :o77, 2026-12-21, 2027-01-05
+    #77 NLU Parser Lifecycle, Factory & Async Worke… :o77, 2026-12-21, 2027-01-12
     #78 Neuro-Symbolic Deterministic HTN / Goal Exp… :o78, 2026-12-21, 2027-01-05
     #158 Audio Signal Preprocessing, Neural Noise S… :o158, 2026-12-28, 2027-01-22
     #159 Multi-Engine Native C++ STT Backends (ONNX… :o159, 2027-01-06, 2027-02-14
@@ -179,6 +180,7 @@ gantt
     section REQ #77 NLU Parser Lifecycle, Factory & Asy…
     #81 Extend IntentParserInterface lifecycle and im… :t81, 2026-12-21, 2026-12-28
     #84 Move intent parsing onto VoiceCommandWorker (… :t84, 2026-12-29, 2027-01-05
+    #184 Implement NluModelManager and Voice Command… :t184, 2027-01-06, 2027-01-12
     section REQ #78 Neuro-Symbolic Deterministic HTN /…
     #82 Extend MissionIntent schema for parameterized… :t82, 2026-12-21, 2026-12-26
     #85 Implement deterministic C++ GoalExpander (Neu… :t85, 2026-12-27, 2027-01-05
@@ -434,3 +436,5 @@ gantt
 | [#177](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/177) | Bug | VoiceCommandQueueRunner crashes with QList::at out-of-range after step without post-condition | 1 | Bartu Özcan | [#30](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/30) / REQ-CORE-015, REQ-CORE-019 | `2026-12-04` | `2026-12-10` | Tamamlandı |
 | [#178](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/178) | Task | Migrate whisper.cpp from git submodule to CPM (CMake Package Manager) | 2 | Bartu Özcan | [#30](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/30) / REQ-CORE-089, REQ-CORE-090 | `2026-12-04` | `2026-12-10` | Tamamlandı |
 | [#182](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/182) | Task | Preparing System Architecture & Design Decisions | - | Bartu Özcan, Mehmet Ekin Yıldırım | - | `2026-12-10` | `2026-12-13` | Tamamlandı |
+| [#183](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/183) | Epic | Bilingual UAV Speech & NLU Datasets, Comparative Benchmarking & Tiered Evaluation | - | Atanacak | M#7 | `2027-02-01` | `2027-05-15` | Açık |
+| [#184](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/184) | Task | Implement NluModelManager and Voice Command Settings UI for model-driven NLU selection | 3 | Bartu Özcan | [#77](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/77) / REQ-CORE-101, REQ-CORE-102, REQ-CORE-103, REQ-CORE-113 | `2027-01-06` | `2027-01-12` | Açık |
