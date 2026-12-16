@@ -89,7 +89,7 @@ While the operator holds Push-to-Talk (disabled when no vehicle is connected), a
 
 ### Pluggable Local Speech Recognition & Voice Activity Detection
 #### What Is?
-Speech recognition sits behind a swappable local backend that discovers installed models automatically, lets operators select any supported STT model from Voice Command Settings while resolving the compatible engine automatically, pre-loads the active model on Push-to-Talk press, and unloads it after an idle timeout. Audio goes through optional normalization and voice activity detection first, and offline bilingual benchmarks quantify trade-offs across all implemented engines to recommend default profiles.
+Speech recognition runs behind a swappable local layer. It finds installed speech models on its own, lets the operator switch between them in settings while matching the right backend automatically, pre-loads the active model on Push-to-Talk press, and unloads it after an idle timeout. Audio passes through optional normalization and voice activity detection first, and offline bilingual benchmarks compare the available backends to guide default settings.
 
 #### Potential Alternatives
 - Hardcoding one speech engine and model means changing code whenever a model is upgraded or swapped.
@@ -98,7 +98,7 @@ Speech recognition sits behind a swappable local backend that discovers installe
 
 ### Modular, Neuro-Symbolic Local Intent Parsing
 #### What Is?
-Intent parsing uses the same model-driven selection architecture as speech recognition: `NluModelResolver` and `NluModelManager` discover local NLU models (`GLiNER2/ONNX`, `Seq2Seq/CTranslate2`, `SLM/llama.cpp`) alongside the built-in deterministic baseline, and operators switch active models directly from Voice Command Settings while `IntentParserFactory` resolves the matching C++ engine at runtime. Offline bilingual benchmarks evaluate all implemented backends and tiered cascades to guide recommended default profiles, while a deterministic state-aware layer (`GoalExpander`) expands high-level goals into ordered flight steps so neural models cannot hallucinate invalid sequences.
+Intent parsing follows the same swappable local design as speech recognition. The ground station discovers installed local intent models automatically and lets the operator pick between the built-in rule-based parser and multiple local neural parsing approaches in settings, loading the matching backend at runtime. Offline bilingual benchmarks compare these approaches to guide default settings, while a deterministic state-aware layer expands high-level goals into ordered flight steps so neural parsers cannot invent invalid command sequences.
 
 #### Potential Alternatives
 - Extending regex or rule lists breaks down with natural phrasing, combined parameters, and transcription errors.

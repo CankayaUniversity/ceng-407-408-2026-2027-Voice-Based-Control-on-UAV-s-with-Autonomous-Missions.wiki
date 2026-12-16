@@ -33,7 +33,7 @@
 - Yer Kontrol istasyonu, Türkçe ve İngilizce doğal dil komutlarından regex kurallarına dayanmadan eylem tipi ve parametre çıkarımı (hız, mesafe, irtifa, yön, hedef vb.) yapabilmelidir. [M]
 - Yer Kontrol istasyonu, yüksek seviye ve bileşke görevleri aracın anlık durumuna göre deterministik sembolik genişletme katmanı üzerinden sıralı komut dizisine dönüştürebilmelidir. [S]
 - Yer Kontrol istasyonu, yerel NLU modellerini arayüzü bloklamadan arka plan iş parçacığında çalıştırmalı ve farklı yerel NLU motorlarını ortak bir arayüz üzerinden değiştirebilmelidir. [M]
-- Yer Kontrol istasyonu, Sesli Komut Ayarları üzerinden `models/nlu/` dizinindeki yerel NLU modellerini otomatik algılayabilmeli, operatörün model seçebilmesini sağlamalı ve seçilen modele uygun NLU ayrıştırma motorunu çalışma zamanında otomatik yükleyip değiştirebilmelidir. [M]
+- Yer Kontrol istasyonu, Sesli Komut Ayarları üzerinden yerel doğal dil anlama (NLU) modellerini ve yerleşik kural tabanlı eşleyiciyi listeleyebilmeli, operatörün model seçebilmesini sağlamalı ve seçilen modele uygun ayrıştırma motorunu çalışma zamanında otomatik değiştirebilmelidir. [M]
 - Yer Kontrol istasyonu, komut alanı dışındaki (OOD) veya belirsiz transkriptleri güven eşiği ile reddedebilmelidir. [M]
 - Sistem, STT aşamasını pasif bırakarak Türkçe ve İngilizce standart bir kıyaslama veri seti üzerinden yerel NLU motorlarının doğruluk, gecikme ve bellek metriklerini ölçebilmelidir. [S]
 - Yer Kontrol istasyonu, onay penceresinde listelenen komut dizisindeki adımların operatör tarafından tek tek devre dışı bırakılabilmesini veya tekrar etkinleştirilebilmesini sağlamalıdır. [S]
@@ -310,7 +310,7 @@ Pencerede ayrıca bir temizleme (`Clear`) butonu bulunmalı; bu buton yalnızca 
 **Tanım:** Yer Kontrol İstasyonu, konuşma tanıma öncesinde ses kaydındaki başlangıç ve bitiş sessizliklerini yerel ses etkinliği algılama (VAD) ile kırpmalı, ses seviyesini normalize etmeli ve konuşma içermeyen kayıtları konuşma tanıma motoruna iletmeden reddederek halüsinasyon üretimini önlemelidir.
 
 **REQ-CORE-113** [M] <br>
-**Tanım:** Yer Kontrol İstasyonu, Sesli Komut Ayarları altında **Intent Parsing (NLU)** bölümü sunmalı; `NluModelResolver` ve `NluModelManager` aracılığıyla `models/nlu/` dizinindeki desteklenen yerel NLU model paketlerini (GLiNER2/ONNX, Seq2Seq/CTranslate2, SLM/llama.cpp GGUF) ve yerleşik deterministik eşleyiciyi (`DeterministicMatcher`) otomatik keşfetmeli, seçilen modele uygun ayrıştırma motorunu `IntentParserFactory` ile otomatik çözüp çalışma zamanında sıcak geçiş (`hot-swap`) ile değiştirmeli ve NLU model seçimi (`nluSelectedModel`), bellek boşta kalma süresi (`nluIdleUnloadTimeout`), GPU hızlandırma (`nluUseGpu`) ve güven eşiği (`nluConfidenceThreshold`) ayarlarını kalıcı olarak saklamalıdır.
+**Tanım:** Yer Kontrol İstasyonu, Sesli Komut Ayarları içerisinde konuşma tanıma model seçimine paralel bir Doğal Dil Anlama (NLU) yapılandırma bölümü sunmalıdır. Sistem, model dizinindeki desteklenen yerel doğal dil anlama modellerini yerleşik kural tabanlı eşleyici seçeneğiyle birlikte otomatik listelemeli, operatörün seçtiği modele uygun ayrıştırma motorunu çalışma zamanında yeniden başlatma gerektirmeden devreye almalı ve model seçimi, bellek boşta kalma süresi, donanım hızlandırma (CPU geri dönüşlü) ile güven eşiği ayarlarını kalıcı olarak saklamalıdır.
 
 
 
