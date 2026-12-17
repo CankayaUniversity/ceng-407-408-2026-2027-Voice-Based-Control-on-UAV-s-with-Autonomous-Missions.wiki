@@ -80,7 +80,7 @@ Only a final acceptance result from the autopilot counts as an acknowledgement. 
 
 ### Batch Push-to-Talk, Background Processing & Unified Audio Format
 #### What Is?
-While the operator holds Push-to-Talk (disabled when no vehicle is connected), audio is buffered and converted at capture to mono 16 kHz format. Once the button is released, recognition and parsing run on a background thread so the interface stays responsive and models get the full utterance.
+While the operator holds Push-to-Talk (disabled when no vehicle is connected), audio is buffered and converted at capture to mono 16 kHz format. On Push-to-Talk press, speech and intent models pre-warm sequentially (speech recognition first, then intent parsing), and once the button is released, recognition and parsing run on dedicated background worker threads per stage so the interface stays responsive and models get the full utterance without overlapping load spikes.
 
 #### Potential Alternatives
 - Streaming partial transcripts adds state complexity and can trigger unstable matches mid-sentence.
