@@ -20,7 +20,7 @@
 - Yer Kontrol istasyonu, tek sesli komut ile birden çok komut eşleşmesini destekleyebilmelidir. [S]
 - Yer Kontrol istasyonu, tek sesli komut ile birden çok komut eşleşmesini sırasıyla gerçekleştirebilmelidir. [S]
 - Yer Kontrol istasyonu, işletim sistemindeki mikrofonları listeleyebilmeli ve operatörün mikrofon seçebilmesini sağlamalıdır. [S]
-- Yer Kontrol istasyonu, yakalanan ses verilerine açılıp kapatılabilen ve seviyesi seçilebilen gürültü filtreleme uygulayabilmelidir. [S]
+- Yer Kontrol istasyonu, yakalanan ses verilerine açılıp kapatılabilen, algoritması (DSP veya RNNoise) ve seviyesi seçilebilen gürültü filtreleme uygulayabilmelidir. [S]
 - Yer Kontrol istasyonu, sesli komut oturumu açık unutulduğunda belirlenen maksimum süre sonunda kaydı otomatik durdurmalı ve operatöre uyarı vermelidir. [S]
 - Yer Kontrol istasyonu, mikrofonun donanım formatından bağımsız olarak ses verilerini otomatik olarak 16 kHz Mono PCM formatına dönüştürebilmelidir. [M]
 - Yer Kontrol istasyonu, mikrofon testi devam ederken sesli komut kaydı başlatıldığında testi otomatik sonlandırmalı ve operatöre bildirim vermelidir. [S]
@@ -205,7 +205,7 @@
 **Tanım:** Yer Kontrol İstasyonu, işletim sisteminde algılanan mikrofonları listelemeli ve operatörün sesli komutlar için kullanılacak mikrofonu seçebilmesini sağlamalıdır.
 
 **REQ-CORE-072** <br>
-**Tanım:** Yer Kontrol İstasyonu, gürültü filtrelemenin açılıp kapatılabilmesini ve filtre açıkken filtreleme seviyesinin (Düşük, Orta, Yüksek) seçilebilmesini sağlamalıdır.
+**Tanım:** Yer Kontrol İstasyonu, Sesli Komut Ayarları üzerinden gürültü filtrelemenin açılıp kapatılabilmesini, filtre açıkken gürültü bastırma algoritmasının (DSP veya RNNoise, varsayılan: DSP) ve filtreleme seviyesinin (Düşük, Orta, Yüksek) seçilebilmesini sağlamalı ve bu tercihleri kalıcı olarak saklamalıdır.
 
 **REQ-CORE-073** <br>
 **Tanım:** Yer Kontrol İstasyonu, canlı ses akışını anlık olarak dinleyicilere aktarabilmeli ve gerektiğinde durdurabilmelidir.
@@ -307,7 +307,7 @@ Pencerede ayrıca bir temizleme (`Clear`) butonu bulunmalı; bu buton yalnızca 
 **Tanım:** Sistem, doğal dil anlama (NLU) aşamasını devre dışı bırakarak Türkçe ve İngilizce temiz, gürültülü, İHA alan terminolojili ve konuşma-dışı örnekleri içeren standart bir ses kıyaslama veri seti üzerinden yerel konuşma tanıma motorlarının kelime/karakter hata oranı (WER/CER), alan terimi doğruluğu, halüsinasyon oranı, gecikme (RTF, p50/p95) ve bellek tüketimi metriklerini tekrarlanabilir biçimde ölçebilmelidir.
 
 **REQ-CORE-112** [M] <br>
-**Tanım:** Yer Kontrol İstasyonu, konuşma tanıma öncesinde ses kaydındaki başlangıç ve bitiş sessizliklerini yerel ses etkinliği algılama (VAD) ile kırpmalı, ses seviyesini normalize etmeli ve konuşma içermeyen kayıtları konuşma tanıma motoruna iletmeden reddederek halüsinasyon üretimini önlemelidir.
+**Tanım:** Yer Kontrol İstasyonu, konuşma tanıma öncesinde ses kaydındaki başlangıç ve bitiş sessizliklerini yerel ses etkinliği algılama (VAD) ile kırpmalı, ses seviyesini normalize etmeli ve konuşma içermeyen kayıtları konuşma tanıma motoruna iletmeden reddederek halüsinasyon üretimini önlemelidir. VAD sessizlik kırpma işlemi sonrasında kısa konuşma parçaları için `REQ-CORE-004`'teki ham 500 ms kayıt alt sınırı yeniden uygulanmaz; hiç konuşma algılanmadığında ise konuşma tanıma çalıştırılmaz ve `REQ-CORE-007` uyarısı verilir.
 
 **REQ-CORE-113** [M] <br>
 **Tanım:** Yer Kontrol İstasyonu, Sesli Komut Ayarları içerisinde konuşma tanıma model seçimine paralel bir Doğal Dil Anlama (NLU) yapılandırma bölümü sunmalıdır. Sistem, model dizinindeki desteklenen yerel doğal dil anlama modellerini yerleşik kural tabanlı eşleyici seçeneğiyle birlikte otomatik listelemeli, operatörün seçtiği modele uygun ayrıştırma motorunu çalışma zamanında yeniden başlatma gerektirmeden devreye almalı ve model seçimi, bellek boşta kalma süresi, donanım hızlandırma (CPU geri dönüşlü) ile güven eşiği ayarlarını kalıcı olarak saklamalıdır.
