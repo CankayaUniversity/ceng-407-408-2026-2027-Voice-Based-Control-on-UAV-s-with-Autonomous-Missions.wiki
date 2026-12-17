@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-17 16:27 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-17 19:18 UTC*
 
 ## 1. Milestone Özeti
 
@@ -9,9 +9,9 @@
 | **#1** Handling Basic Commands with Voice | `2026-10-20` | `2026-12-20` | 43 / 46 |
 | **#2** Swarm Basic Formation Control and Mode Synchronicity | `2026-10-20` | `2027-02-15` | 1 / 26 |
 | **#3** Basic Object Tracking with Drone | `2027-01-01` | `2027-02-15` | 0 / 2 |
-| **#4** Local NLU & Advanced Intent Parsing | `2026-12-17` | `2027-02-28` | 2 / 35 |
+| **#4** Local NLU & Advanced Intent Parsing | `2026-12-17` | `2027-02-28` | 2 / 36 |
 | **#5** Swarm Obstacle Avoidance, Autonomous Missions & Sub-Swarms | `2027-02-16` | `2027-04-30` | 0 / 11 |
-| **#6** Voice-to-Swarm Command Integration | `2027-03-15` | `2027-05-15` | 0 / 6 |
+| **#6** Voice-to-Swarm Command Integration | `2027-03-15` | `2027-05-15` | 0 / 7 |
 | **#7** Voice (STT & NLU) Datasets & Comparative Benchmarking | `2027-02-01` | `2027-05-15` | 0 / 15 |
 
 ## 2. Gantt Şemaları
@@ -185,6 +185,7 @@ gantt
     #166 Implement RnNoiseFilter backend behind Noise… :t166, 2027-01-08, 2027-01-17
     #167 Optimize WhisperEngine decoding parameters a… :t167, 2027-01-16, 2027-01-22
     section REQ #80 Native C++ Local NLU Parser Backend…
+    #187 Integrate shared CTranslate2 C++ via CMake (… :t187, 2027-01-06, 2027-01-12
     #87 Integrate shared ONNX Runtime C++ via CMake (… :done, t87, 2027-01-06, 2027-01-14
     #88 Define UAV DSL grammar, C++ DslToIntentConver… :t88, 2027-01-06, 2027-01-14
     #89 Integrate llama.cpp via CMake with shared ggm… :t89, 2027-01-06, 2027-01-14
@@ -238,6 +239,7 @@ gantt
     axisFormat %Y-%m-%d
     section REQ #148 Voice Command Routing to Swarm Orch…
     #149 Generalize VoiceCommandInterface and QueueRu… :t149, 2027-03-15, 2027-03-28
+    #188 Extend MissionIntent, NLU schemas (GLiNER2/D… :t188, 2027-03-15, 2027-03-28
     #150 Implement Phase 1 swarm voice commands (SetS… :t150, 2027-03-29, 2027-04-12
     #151 Implement Phase 2 swarm voice commands (Spli… :t151, 2027-04-20, 2027-05-04
     #152 End-to-end multi-UAV SITL verification of vo… :t152, 2027-05-05, 2027-05-15
@@ -452,3 +454,5 @@ gantt
 | [#183](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/183) | Epic | Bilingual UAV Speech & NLU Datasets, Comparative Benchmarking & Tiered Evaluation | - | Atanacak | M#7 | `2027-02-01` | `2027-05-15` | Açık |
 | [#184](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/184) | Task | Implement NluModelManager and Voice Command Settings UI for model-driven NLU selection | 3 | Bartu Özcan | [#77](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/77) / REQ-CORE-101, REQ-CORE-102, REQ-CORE-103, REQ-CORE-113 | `2027-01-06` | `2027-01-12` | Açık |
 | [#185](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/185) | Task | Refactor VoiceCommandManager into layered STT, NLU, PTT, Confirmation, and Execution services with dedicated worker threads | 5 | Bartu Özcan | [#76](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/76) / REQ-CORE-113 | `2026-12-17` | `2026-12-20` | Açık |
+| [#187](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/187) | Task | Integrate shared CTranslate2 C++ via CMake (QGC::CTranslate2 / QGC_ENABLE_NLU_CT2) | 3 | Atanacak | [#80](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/80) / REQ-CORE-089, REQ-CORE-090, REQ-CORE-102 | `2027-01-06` | `2027-01-12` | Açık |
+| [#188](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/188) | Task | Extend MissionIntent, NLU schemas (GLiNER2/DSL/GBNF), and GoalExpander for Swarm voice commands | 3 | Atanacak | [#148](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/148) / REQ-CORE-100 | `2027-03-15` | `2027-03-28` | Açık |
