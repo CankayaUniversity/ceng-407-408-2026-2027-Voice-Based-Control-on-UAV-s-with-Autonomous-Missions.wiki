@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-16 19:21 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-17 00:21 UTC*
 
 ## 1. Milestone Özeti
 
