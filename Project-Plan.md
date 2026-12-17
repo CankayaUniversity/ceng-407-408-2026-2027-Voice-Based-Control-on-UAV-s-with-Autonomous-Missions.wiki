@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-17 00:21 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-17 16:07 UTC*
 
 ## 1. Milestone Özeti
 
@@ -9,7 +9,7 @@
 | **#1** Handling Basic Commands with Voice | `2026-10-20` | `2026-12-20` | 43 / 46 |
 | **#2** Swarm Basic Formation Control and Mode Synchronicity | `2026-10-20` | `2027-02-15` | 1 / 26 |
 | **#3** Basic Object Tracking with Drone | `2027-01-01` | `2027-02-15` | 0 / 2 |
-| **#4** Local NLU & Advanced Intent Parsing | `2026-12-21` | `2027-02-28` | 2 / 34 |
+| **#4** Local NLU & Advanced Intent Parsing | `2026-12-17` | `2027-02-28` | 2 / 35 |
 | **#5** Swarm Obstacle Avoidance, Autonomous Missions & Sub-Swarms | `2027-02-16` | `2027-04-30` | 0 / 11 |
 | **#6** Voice-to-Swarm Command Integration | `2027-03-15` | `2027-05-15` | 0 / 6 |
 | **#7** Voice (STT & NLU) Datasets & Comparative Benchmarking | `2027-02-01` | `2027-05-15` | 0 / 15 |
@@ -199,6 +199,7 @@ gantt
     #171 Build TR/EN UAV speech fine-tuning dataset (… :t171, 2027-01-20, 2027-01-31
     #172 Fine-tune Whisper (small / large-v3-turbo) w… :t172, 2027-02-01, 2027-02-14
     section Bağımsız Görevler / Bug / Araştırma
+    #185 Refactor VoiceCommandManager into layered ST… :active, t185, 2026-12-17, 2026-12-20
     #95 Define MissionIntent GBNF grammar, system pro… :t95, 2027-01-15, 2027-01-22
     #93 Implement GLiNER2 C++ tokenizer and ONNX enco… :t93, 2027-01-15, 2027-01-25
     #94 Build synthetic TR/EN Utterance->DSL dataset… :t94, 2027-01-15, 2027-01-25
@@ -450,3 +451,4 @@ gantt
 | [#182](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/182) | Task | Preparing System Architecture & Design Decisions | - | Bartu Özcan, Mehmet Ekin Yıldırım | - | `2026-12-10` | `2026-12-13` | Tamamlandı |
 | [#183](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/183) | Epic | Bilingual UAV Speech & NLU Datasets, Comparative Benchmarking & Tiered Evaluation | - | Atanacak | M#7 | `2027-02-01` | `2027-05-15` | Açık |
 | [#184](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/184) | Task | Implement NluModelManager and Voice Command Settings UI for model-driven NLU selection | 3 | Bartu Özcan | [#77](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/77) / REQ-CORE-101, REQ-CORE-102, REQ-CORE-103, REQ-CORE-113 | `2027-01-06` | `2027-01-12` | Açık |
+| [#185](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/185) | Task | Refactor VoiceCommandManager into layered STT, NLU, PTT, Confirmation, and Execution services with dedicated worker threads | 5 | Bartu Özcan | [#76](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/76) / REQ-CORE-113 | `2026-12-17` | `2026-12-20` | Açık |
