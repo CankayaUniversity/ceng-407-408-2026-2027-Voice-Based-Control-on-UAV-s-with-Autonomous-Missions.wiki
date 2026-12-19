@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-19 00:21 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-19 14:18 UTC*
 
 ## 1. Milestone Özeti
 
@@ -9,7 +9,7 @@
 | **#1** Handling Basic Commands with Voice | `2026-10-20` | `2026-12-20` | 43 / 46 |
 | **#2** Swarm Basic Formation Control and Mode Synchronicity | `2026-10-20` | `2027-02-15` | 1 / 26 |
 | **#3** Basic Object Tracking with Drone | `2027-01-01` | `2027-02-15` | 0 / 2 |
-| **#4** Local NLU & Advanced Intent Parsing | `2026-12-17` | `2027-02-28` | 10 / 36 |
+| **#4** Local NLU & Advanced Intent Parsing | `2026-12-17` | `2027-02-28` | 10 / 37 |
 | **#5** Swarm Obstacle Avoidance, Autonomous Missions & Sub-Swarms | `2027-02-16` | `2027-04-30` | 0 / 11 |
 | **#6** Voice-to-Swarm Command Integration | `2027-03-15` | `2027-05-15` | 0 / 7 |
 | **#7** Voice (STT & NLU) Datasets & Comparative Benchmarking | `2027-02-01` | `2027-05-15` | 0 / 15 |
@@ -37,7 +37,7 @@ gantt
     #129 Phase 1 Swarm Flight Modes, Geometric Form… :o129, 2027-01-12, 2027-02-15
     M#2 Hedef Teslim :milestone, m2, 2027-02-15, 0d
     section M#4 Local NLU & Advanced Intent Parsing
-    #78 Neuro-Symbolic Deterministic HTN / Goal Exp… :done, o78, 2026-12-18, 2027-01-05
+    #78 Neuro-Symbolic Deterministic HTN / Goal Exp… :done, o78, 2026-12-18, 2027-02-28
     #77 NLU Parser Lifecycle, Model-Driven Selectio… :done, o77, 2026-12-21, 2027-01-12
     #158 Audio Signal Preprocessing, Neural Noise S… :o158, 2026-12-28, 2027-01-22
     #159 Multi-Engine Native C++ STT Backends (ONNX… :o159, 2027-01-06, 2027-02-14
@@ -177,6 +177,7 @@ gantt
     #84 Move intent parsing onto NluWorker (QThread)… :done, t84, 2026-12-29, 2027-01-05
     #184 Implement NluModelManager and Voice Command… :done, t184, 2027-01-06, 2027-01-12
     section REQ #78 Neuro-Symbolic Deterministic HTN /…
+    #190 Implement voice-controlled waypoint navigati… :active, t190, 2026-12-18, 2027-02-28
     #82 Extend MissionIntent schema for Phase 2 param… :done, t82, 2026-12-21, 2026-12-26
     #85 Implement deterministic C++ GoalExpander (Neu… :done, t85, 2026-12-27, 2027-01-05
     section REQ #158 Audio Signal Preprocessing, Neural…
@@ -292,7 +293,6 @@ gantt
     #35 Define Command interface with pre/post-condit… :done, t35, 2026-11-01, 1d
     #66 Preparing Product Vision & Scope :done, t66, 2026-11-16, 2026-12-06
     #182 Preparing System Architecture & Design Decis… :done, t182, 2026-12-10, 2026-12-13
-    #190 Implement voice-controlled waypoint navigati… :active, t190, 2026-12-18, 1d
 ```
 
 ## 3. Tüm İş Paketleri ve Görevler
@@ -457,4 +457,4 @@ gantt
 | [#185](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/185) | Task | Refactor VoiceCommandManager into layered STT, NLU, PTT, Confirmation, and Execution services with dedicated worker threads | 5 | Bartu Özcan | [#76](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/76) / REQ-CORE-113 | `2026-12-17` | `2026-12-20` | Tamamlandı |
 | [#187](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/187) | Task | Integrate shared CTranslate2 C++ via CMake (QGC::CTranslate2 / QGC_ENABLE_NLU_CT2) | 3 | Sümeyye Gültekin | [#80](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/80) / REQ-CORE-089, REQ-CORE-090, REQ-CORE-102 | `2027-01-26` | `2027-02-02` | Açık |
 | [#188](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/188) | Task | Extend MissionIntent, NLU schemas (GLiNER2/DSL/GBNF), and GoalExpander for Swarm voice commands | 3 | Atanacak | [#148](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/148) / REQ-CORE-100 | `2027-03-15` | `2027-03-28` | Açık |
-| [#190](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/190) | Task | Implement voice-controlled waypoint navigation and orbit execution with GoalExpander integration | 5 | Aybars Tecimer | [#78](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/78) / REQ-CORE-018, REQ-CORE-105 | `2026-12-18` | `2026-12-18` | Açık |
+| [#190](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/190) | Task | Implement voice-controlled waypoint navigation and orbit execution with GoalExpander integration | 5 | Aybars Tecimer | [#78](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/78) / REQ-CORE-018, REQ-CORE-105 | `2026-12-18` | `2027-02-28` | Açık |
