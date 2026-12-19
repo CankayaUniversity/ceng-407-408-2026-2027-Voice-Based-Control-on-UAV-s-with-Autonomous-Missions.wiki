@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-19 15:23 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-19 15:24 UTC*
 
 ## 1. Milestone Özeti
 
@@ -40,7 +40,7 @@ gantt
     #78 Neuro-Symbolic Deterministic HTN / Goal Exp… :done, o78, 2026-12-21, 2027-01-05
     #77 NLU Parser Lifecycle, Model-Driven Selectio… :done, o77, 2026-12-21, 2027-01-12
     #158 Audio Signal Preprocessing, Neural Noise S… :o158, 2026-12-28, 2027-01-22
-    #159 Multi-Engine Native C++ STT Backends (ONNX… :active, o159, 2026-12-19, 2027-02-28
+    #159 Multi-Engine Native C++ STT Backends (ONNX… :o159, 2026-12-20, 2027-02-14
     #80 Native C++ Local NLU Parser Backends (GLiNE… :o80, 2027-01-06, 2027-02-02
     #160 UAV-Domain Whisper LoRA Fine-Tuning & Quan… :o160, 2027-01-20, 2027-02-14
     M#4 Hedef Teslim :milestone, m4, 2027-02-28, 0d
@@ -194,7 +194,7 @@ gantt
     #92 Implement LlamaIntentParser (Tool-Use / Extra… :t92, 2027-01-15, 2027-02-02
     #187 Integrate shared CTranslate2 C++ via CMake (… :t187, 2027-01-26, 2027-02-02
     section REQ #159 Multi-Engine Native C++ STT Backend…
-    #193 Metadata-first STT language resolution casca… :active, t193, 2026-12-19, 2027-02-28
+    #193 Metadata-first STT language resolution casca… :t193, 2026-12-20, 2026-12-26
     #168 Extend SttEngineType, SttEngineFactory, and… :t168, 2027-01-06, 2027-01-12
     #169 Implement FasterWhisperEngine (CTranslate2 C… :t169, 2027-01-13, 2027-02-02
     #170 Implement OnnxSttEngine (ONNX Runtime / Sher… :done, t170, 2027-02-06, 2027-02-14
@@ -459,4 +459,4 @@ gantt
 | [#187](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/187) | Task | Integrate shared CTranslate2 C++ via CMake (QGC::CTranslate2 / QGC_ENABLE_NLU_CT2) | 3 | Sümeyye Gültekin | [#80](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/80) / REQ-CORE-089, REQ-CORE-090, REQ-CORE-102 | `2027-01-26` | `2027-02-02` | Açık |
 | [#188](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/188) | Task | Extend MissionIntent, NLU schemas (GLiNER2/DSL/GBNF), and GoalExpander for Swarm voice commands | 3 | Atanacak | [#148](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/148) / REQ-CORE-100 | `2027-03-15` | `2027-03-28` | Açık |
 | [#190](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/190) | Task | Implement voice-controlled waypoint navigation and orbit execution with GoalExpander integration | 5 | Aybars Tecimer | [#78](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/78) / REQ-CORE-018, REQ-CORE-105 | `2026-12-27` | `2027-01-05` | Açık |
-| [#193](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/193) | Task | Metadata-first STT language resolution cascade in SttModelResolver | - | Atanacak | [#159](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/159) / REQ-CORE-006, REQ-CORE-082, REQ-CORE-083… | `2026-12-19` | `2027-02-28` | Açık |
+| [#193](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/193) | Task | Metadata-first STT language resolution cascade in SttModelResolver | - | Bartu Özcan | [#159](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/159) / REQ-CORE-006, REQ-CORE-082, REQ-CORE-083… | `2026-12-20` | `2026-12-26` | Açık |
