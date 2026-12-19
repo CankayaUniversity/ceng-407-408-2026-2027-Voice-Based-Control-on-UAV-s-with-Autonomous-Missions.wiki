@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-19 14:18 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-19 14:55 UTC*
 
 ## 1. Milestone Özeti
 
@@ -37,7 +37,7 @@ gantt
     #129 Phase 1 Swarm Flight Modes, Geometric Form… :o129, 2027-01-12, 2027-02-15
     M#2 Hedef Teslim :milestone, m2, 2027-02-15, 0d
     section M#4 Local NLU & Advanced Intent Parsing
-    #78 Neuro-Symbolic Deterministic HTN / Goal Exp… :done, o78, 2026-12-18, 2027-02-28
+    #78 Neuro-Symbolic Deterministic HTN / Goal Exp… :done, o78, 2026-12-21, 2027-01-05
     #77 NLU Parser Lifecycle, Model-Driven Selectio… :done, o77, 2026-12-21, 2027-01-12
     #158 Audio Signal Preprocessing, Neural Noise S… :o158, 2026-12-28, 2027-01-22
     #159 Multi-Engine Native C++ STT Backends (ONNX… :o159, 2027-01-06, 2027-02-14
@@ -177,9 +177,9 @@ gantt
     #84 Move intent parsing onto NluWorker (QThread)… :done, t84, 2026-12-29, 2027-01-05
     #184 Implement NluModelManager and Voice Command… :done, t184, 2027-01-06, 2027-01-12
     section REQ #78 Neuro-Symbolic Deterministic HTN /…
-    #190 Implement voice-controlled waypoint navigati… :active, t190, 2026-12-18, 2027-02-28
     #82 Extend MissionIntent schema for Phase 2 param… :done, t82, 2026-12-21, 2026-12-26
     #85 Implement deterministic C++ GoalExpander (Neu… :done, t85, 2026-12-27, 2027-01-05
+    #190 Implement voice-controlled waypoint navigati… :t190, 2026-12-27, 2027-01-05
     section REQ #158 Audio Signal Preprocessing, Neural…
     #164 Audit existing DspNoiseFilter A/B impact and… :t164, 2026-12-28, 2027-01-03
     #165 Integrate local neural VAD (Silero VAD) for… :t165, 2027-01-04, 2027-01-12
@@ -457,4 +457,4 @@ gantt
 | [#185](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/185) | Task | Refactor VoiceCommandManager into layered STT, NLU, PTT, Confirmation, and Execution services with dedicated worker threads | 5 | Bartu Özcan | [#76](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/76) / REQ-CORE-113 | `2026-12-17` | `2026-12-20` | Tamamlandı |
 | [#187](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/187) | Task | Integrate shared CTranslate2 C++ via CMake (QGC::CTranslate2 / QGC_ENABLE_NLU_CT2) | 3 | Sümeyye Gültekin | [#80](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/80) / REQ-CORE-089, REQ-CORE-090, REQ-CORE-102 | `2027-01-26` | `2027-02-02` | Açık |
 | [#188](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/188) | Task | Extend MissionIntent, NLU schemas (GLiNER2/DSL/GBNF), and GoalExpander for Swarm voice commands | 3 | Atanacak | [#148](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/148) / REQ-CORE-100 | `2027-03-15` | `2027-03-28` | Açık |
-| [#190](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/190) | Task | Implement voice-controlled waypoint navigation and orbit execution with GoalExpander integration | 5 | Aybars Tecimer | [#78](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/78) / REQ-CORE-018, REQ-CORE-105 | `2026-12-18` | `2027-02-28` | Açık |
+| [#190](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/190) | Task | Implement voice-controlled waypoint navigation and orbit execution with GoalExpander integration | 5 | Aybars Tecimer | [#78](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/78) / REQ-CORE-018, REQ-CORE-105 | `2026-12-27` | `2027-01-05` | Açık |
