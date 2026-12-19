@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-19 16:24 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-19 16:32 UTC*
 
 ## 1. Milestone Özeti
 
@@ -459,4 +459,4 @@ gantt
 | [#187](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/187) | Task | Integrate shared CTranslate2 C++ via CMake (QGC::CTranslate2 / QGC_ENABLE_NLU_CT2) | 3 | Sümeyye Gültekin | [#80](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/80) / REQ-CORE-089, REQ-CORE-090, REQ-CORE-102 | `2027-01-26` | `2027-02-02` | Açık |
 | [#188](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/188) | Task | Extend MissionIntent, NLU schemas (GLiNER2/DSL/GBNF), and GoalExpander for Swarm voice commands | 3 | Atanacak | [#148](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/148) / REQ-CORE-100 | `2027-03-15` | `2027-03-28` | Açık |
 | [#190](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/190) | Task | Implement voice-controlled waypoint navigation and orbit execution with GoalExpander integration | 5 | Aybars Tecimer | [#78](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/78) / REQ-CORE-018, REQ-CORE-105 | `2026-12-27` | `2027-01-05` | Açık |
-| [#193](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/193) | Task | Metadata-first STT language resolution cascade in SttModelResolver | - | Bartu Özcan | [#159](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/159) / REQ-CORE-006, REQ-CORE-082, REQ-CORE-083… | `2026-12-20` | `2026-12-26` | Açık |
+| [#193](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/193) | Task | Metadata-first STT language resolution cascade in SttModelResolver | - | Aybars Tecimer | [#159](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/159) / REQ-CORE-006, REQ-CORE-082, REQ-CORE-083… | `2026-12-20` | `2026-12-26` | Açık |
