@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-20 14:23 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-20 16:02 UTC*
 
 ## 1. Milestone Özeti
 
@@ -41,7 +41,7 @@ gantt
     #77 NLU Parser Lifecycle, Model-Driven Selectio… :done, o77, 2026-12-21, 2027-01-12
     #158 Audio Signal Preprocessing, Neural Noise S… :o158, 2026-12-28, 2027-01-22
     #159 Multi-Engine Native C++ STT Backends (ONNX… :active, o159, 2026-12-20, 2027-02-14
-    #80 Native C++ Local NLU Parser Backends (GLiNE… :active, o80, 2026-12-20, 2027-02-28
+    #80 Native C++ Local NLU Parser Backends (GLiNE… :o80, 2027-01-06, 2027-02-13
     #160 UAV-Domain Whisper LoRA Fine-Tuning & Quan… :o160, 2027-01-20, 2027-02-14
     M#4 Hedef Teslim :milestone, m4, 2027-02-28, 0d
     section M#5 Swarm Obstacle Avoidance, Autonomou…
@@ -186,7 +186,6 @@ gantt
     #166 Implement RnNoiseFilter backend behind Noise… :t166, 2027-01-08, 2027-01-17
     #167 Optimize WhisperEngine decoding parameters a… :t167, 2027-01-16, 2027-01-22
     section REQ #80 Native C++ Local NLU Parser Backend…
-    #196 Add optional cross-platform GPU runtime inst… :active, t196, 2026-12-20, 2027-02-28
     #87 Integrate shared ONNX Runtime C++ via CMake (… :done, t87, 2027-01-06, 2027-01-14
     #88 Define UAV DSL grammar and implement C++ DslT… :t88, 2027-01-06, 2027-01-14
     #89 Integrate llama.cpp via CMake with shared ggm… :t89, 2027-01-06, 2027-01-14
@@ -194,6 +193,7 @@ gantt
     #91 Implement Seq2SeqDslIntentParser (mT5 / Flan-… :t91, 2027-01-15, 2027-02-02
     #92 Implement LlamaIntentParser (Tool-Use / Extra… :t92, 2027-01-15, 2027-02-02
     #187 Integrate shared CTranslate2 C++ via CMake (… :t187, 2027-01-26, 2027-02-02
+    #196 Add optional cross-platform GPU runtime inst… :t196, 2027-02-02, 2027-02-13
     section REQ #159 Multi-Engine Native C++ STT Backend…
     #193 Metadata-first STT language resolution casca… :active, t193, 2026-12-20, 2026-12-26
     #168 Extend SttEngineType, SttEngineFactory, and… :done, t168, 2027-01-06, 2027-01-12
@@ -204,7 +204,7 @@ gantt
     #172 Fine-tune Whisper (small / large-v3-turbo) w… :t172, 2027-02-01, 2027-02-14
     section Bağımsız Görevler / Bug / Araştırma
     #185 Refactor VoiceCommandManager into layered ST… :done, t185, 2026-12-17, 2026-12-20
-    #197 Customize Ground Control Station UI theme an… :active, t197, 2026-12-20, 2027-02-28
+    #197 Customize Ground Control Station UI theme an… :active, t197, 2026-12-20, 2026-12-27
     #95 Define MissionIntent GBNF grammar, system pro… :t95, 2027-01-15, 2027-01-22
     #93 Implement GLiNER2 C++ tokenizer and ONNX enco… :t93, 2027-01-15, 2027-01-25
     #94 Build synthetic TR/EN Utterance->DSL dataset… :t94, 2027-01-15, 2027-01-25
@@ -462,5 +462,5 @@ gantt
 | [#188](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/188) | Task | Extend MissionIntent, NLU schemas (GLiNER2/DSL/GBNF), and GoalExpander for Swarm voice commands | 3 | Atanacak | [#148](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/148) / REQ-CORE-100 | `2027-03-15` | `2027-03-28` | Açık |
 | [#190](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/190) | Task | Implement voice-controlled waypoint navigation and orbit execution with GoalExpander integration | 5 | Aybars Tecimer | [#78](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/78) / REQ-CORE-018, REQ-CORE-105 | `2026-12-27` | `2027-01-05` | Açık |
 | [#193](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/193) | Task | Metadata-first STT language resolution cascade in SttModelResolver | - | Aybars Tecimer | [#159](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/159) / REQ-CORE-006, REQ-CORE-082, REQ-CORE-083… | `2026-12-20` | `2026-12-26` | Açık |
-| [#196](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/196) | Task | Add optional cross-platform GPU runtime installer component for local ML backends | 3 | Atanacak | [#80](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/80) / REQ-CORE-089, REQ-CORE-090, REQ-CORE-102 | `2026-12-20` | `2027-02-28` | Açık |
-| [#197](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/197) | Task | Customize Ground Control Station UI theme and visual styling | 3 | Atanacak | M#4 | `2026-12-20` | `2027-02-28` | Açık |
+| [#196](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/196) | Task | Add optional cross-platform GPU runtime installer component for local ML backends | 3 | Atanacak | [#80](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/80) / REQ-CORE-089, REQ-CORE-090, REQ-CORE-102 | `2027-02-02` | `2027-02-13` | Açık |
+| [#197](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/197) | Task | Customize Ground Control Station UI theme and visual styling | 3 | Atanacak | M#4 | `2026-12-20` | `2026-12-27` | Açık |
