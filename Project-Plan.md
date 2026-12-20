@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-20 13:30 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-20 14:01 UTC*
 
 ## 1. Milestone Özeti
 
@@ -9,7 +9,7 @@
 | **#1** Handling Basic Commands with Voice | `2026-10-20` | `2026-12-20` | 43 / 46 |
 | **#2** Swarm Basic Formation Control and Mode Synchronicity | `2026-10-20` | `2027-02-15` | 1 / 26 |
 | **#3** Basic Object Tracking with Drone | `2027-01-01` | `2027-02-15` | 0 / 2 |
-| **#4** Local NLU & Advanced Intent Parsing | `2026-12-17` | `2027-02-28` | 11 / 38 |
+| **#4** Local NLU & Advanced Intent Parsing | `2026-12-17` | `2027-02-28` | 11 / 39 |
 | **#5** Swarm Obstacle Avoidance, Autonomous Missions & Sub-Swarms | `2027-02-16` | `2027-04-30` | 0 / 11 |
 | **#6** Voice-to-Swarm Command Integration | `2027-03-15` | `2027-05-15` | 0 / 7 |
 | **#7** Voice (STT & NLU) Datasets & Comparative Benchmarking | `2027-02-01` | `2027-05-15` | 0 / 15 |
@@ -41,7 +41,7 @@ gantt
     #77 NLU Parser Lifecycle, Model-Driven Selectio… :done, o77, 2026-12-21, 2027-01-12
     #158 Audio Signal Preprocessing, Neural Noise S… :o158, 2026-12-28, 2027-01-22
     #159 Multi-Engine Native C++ STT Backends (ONNX… :active, o159, 2026-12-20, 2027-02-14
-    #80 Native C++ Local NLU Parser Backends (GLiNE… :o80, 2027-01-06, 2027-02-02
+    #80 Native C++ Local NLU Parser Backends (GLiNE… :active, o80, 2026-12-20, 2027-02-28
     #160 UAV-Domain Whisper LoRA Fine-Tuning & Quan… :o160, 2027-01-20, 2027-02-14
     M#4 Hedef Teslim :milestone, m4, 2027-02-28, 0d
     section M#5 Swarm Obstacle Avoidance, Autonomou…
@@ -186,6 +186,7 @@ gantt
     #166 Implement RnNoiseFilter backend behind Noise… :t166, 2027-01-08, 2027-01-17
     #167 Optimize WhisperEngine decoding parameters a… :t167, 2027-01-16, 2027-01-22
     section REQ #80 Native C++ Local NLU Parser Backend…
+    #196 Add optional cross-platform GPU runtime inst… :active, t196, 2026-12-20, 2027-02-28
     #87 Integrate shared ONNX Runtime C++ via CMake (… :done, t87, 2027-01-06, 2027-01-14
     #88 Define UAV DSL grammar and implement C++ DslT… :t88, 2027-01-06, 2027-01-14
     #89 Integrate llama.cpp via CMake with shared ggm… :t89, 2027-01-06, 2027-01-14
@@ -460,3 +461,4 @@ gantt
 | [#188](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/188) | Task | Extend MissionIntent, NLU schemas (GLiNER2/DSL/GBNF), and GoalExpander for Swarm voice commands | 3 | Atanacak | [#148](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/148) / REQ-CORE-100 | `2027-03-15` | `2027-03-28` | Açık |
 | [#190](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/190) | Task | Implement voice-controlled waypoint navigation and orbit execution with GoalExpander integration | 5 | Aybars Tecimer | [#78](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/78) / REQ-CORE-018, REQ-CORE-105 | `2026-12-27` | `2027-01-05` | Açık |
 | [#193](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/193) | Task | Metadata-first STT language resolution cascade in SttModelResolver | - | Aybars Tecimer | [#159](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/159) / REQ-CORE-006, REQ-CORE-082, REQ-CORE-083… | `2026-12-20` | `2026-12-26` | Açık |
+| [#196](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/196) | Task | Add optional cross-platform GPU runtime installer component for local ML backends | 3 | Atanacak | [#80](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/80) / REQ-CORE-089, REQ-CORE-090, REQ-CORE-102 | `2026-12-20` | `2027-02-28` | Açık |
