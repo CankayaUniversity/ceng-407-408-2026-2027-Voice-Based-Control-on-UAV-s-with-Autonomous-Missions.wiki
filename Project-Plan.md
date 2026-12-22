@@ -1,12 +1,12 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-22 00:22 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-22 16:19 UTC*
 
 ## 1. Milestone Özeti
 
 | Milestone | Başlangıç | Bitiş (Due) | Durum (Kapalı / Toplam) |
 | :--- | :---: | :---: | :---: |
-| **#1** Handling Basic Commands with Voice | `2026-10-20` | `2026-12-20` | 43 / 46 |
+| **#1** Handling Basic Commands with Voice | `2026-10-20` | `2026-12-20` | 44 / 46 |
 | **#2** Swarm Basic Formation Control and Mode Synchronicity | `2026-10-20` | `2027-02-15` | 1 / 26 |
 | **#3** Basic Object Tracking with Drone | `2027-01-01` | `2027-02-15` | 0 / 2 |
 | **#4** Local NLU & Advanced Intent Parsing | `2026-12-17` | `2027-02-28` | 11 / 40 |
@@ -97,7 +97,7 @@ gantt
     #155 Add collapsible bottom-left voice command ex… :done, t155, 2026-12-08, 2026-12-12
     #112 Return descriptive failure reasons from Voic… :done, t112, 2026-12-09, 2026-12-13
     #113 Add explicit cancellation/stop contract to V… :done, t113, 2026-12-10, 2026-12-15
-    #56 End-to-End SITL verification test for Phase 1… :active, t56, 2026-12-14, 2026-12-20
+    #56 End-to-End SITL verification test for Phase 1… :done, t56, 2026-12-14, 2026-12-20
     section Bağımsız Görevler / Bug / Araştırma
     #1 Research on Voice Command Process :done, t1, 2026-10-20, 2026-11-06
     #2 Research on Decision of Using MCP and LangGrap… :done, t2, 2026-10-20, 2026-11-06
@@ -350,7 +350,7 @@ gantt
 | [#52](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/52) | Task | Implement voice level test for Voice Command Settings page | 2 | Bartu Özcan | [#31](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/31) / REQ-CORE-001, REQ-CORE-002, REQ-CORE-003… | `2026-11-02` | `2026-11-04` | Tamamlandı |
 | [#54](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/54) | Task | Implement safety timeout and memory limits for audio recording | 2 | Bartu Özcan | [#31](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/31) / REQ-CORE-001, REQ-CORE-002, REQ-CORE-003… | `2026-11-03` | `2026-11-04` | Tamamlandı |
 | [#55](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/55) | Task | Audio streaming interface and frame emission for real-time consumers | 3 | Bartu Özcan | [#31](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/31) / REQ-CORE-001, REQ-CORE-002, REQ-CORE-003… | `2026-11-03` | `2026-11-04` | Tamamlandı |
-| [#56](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/56) | Task | End-to-End SITL verification test for Phase 1 voice takeoff | 5 | Efe Çekiç, Aybars Tecimer | [#34](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/34) / REQ-CORE-004, REQ-CORE-007, REQ-CORE-009… | `2026-12-14` | `2026-12-20` | Açık |
+| [#56](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/56) | Task | End-to-End SITL verification test for Phase 1 voice takeoff | 5 | Efe Çekiç, Aybars Tecimer | [#34](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/34) / REQ-CORE-004, REQ-CORE-007, REQ-CORE-009… | `2026-12-14` | `2026-12-20` | Tamamlandı |
 | [#57](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/57) | Task | Implement software resampling, channel downmix, conflict pre-emption, and test stream injection in AudioCapture | 3 | Bartu Özcan | [#31](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/31) / REQ-CORE-001, REQ-CORE-002, REQ-CORE-003… | `2026-11-04` | `2026-11-05` | Tamamlandı |
 | [#58](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/58) | Task | Extend VoiceCommandManager with background STT worker thread and pipeline orchestration | 5 | Bartu Özcan | [#32](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/32) / REQ-CORE-083 | `2026-11-04` | `2026-11-06` | Tamamlandı |
 | [#61](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/61) | Task | Implement SttModelResolver and VoiceCommandSettings STT model/memory configuration | 5 | Bartu Özcan | [#32](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/32) / REQ-CORE-081, REQ-CORE-082, REQ-CORE-083 | `2026-11-05` | `2026-11-06` | Tamamlandı |
