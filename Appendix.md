@@ -82,7 +82,7 @@ We did not have any changes on project proposal document.
 
 > Explain how each member of the project team contributed to the project (specify each member's name, role, completed tasks, and deliverables).
 
-**Aybars Tecimer — speech/intent-model research:** Researched MCP/LangGraph use and speech-to-text and language-model selection; contributed to the team requirements. Deliverables recorded as completed research and requirements tasks (Project Plan issues #2–4, #29).
+**Aybars Tecimer — speech/intent-model research:** Researched  speech-to-text and language-model selection; contributed to the literature and technology review. Implemented orbiting and going to a waypoint feature using voice. Made customizations on the Ground Control Station UI. Deliverables recorded as completed research and requirements tasks (Project Plan issues #2–4, #29, #191,#197 ).
 
 **Bartu Özcan — ground-station and voice-pipeline implementation:** Selected and configured the PX4/QGC foundations and MAVLink build integration; implemented audio capture, microphone/settings and push-to-talk controls, the whisper.cpp backend, operator confirmation UI, execution feedback and tracker; contributed to the system-architecture document. Deliverables include those completed code/UI components and architecture documentation (e.g., issues #7–9, #12–14, #36–40, #43–44, #50, #57–58, #62–63, #155, #182, #185).
 
@@ -92,4 +92,3 @@ We did not have any changes on project proposal document.
 
 **Sümeyye Gültekin — speech-processing research:** Researched the voice-command process and speech-to-text and language-model choices, and contributed to the team requirements. Deliverables are the completed research and requirements tasks (issues #1, #3–4, #29).
 
-(As of 22 December 2026)
