@@ -11,3 +11,9 @@ Homepage of the Voice Based Control on UAVs with Autonomous Missions wiki!
 | Sümeyye Gültekin     | 202211029  |
 
 **Advisor:** Serdar Arslan
+
+## CENG 407 Final Report
+
+📄 [View CENG 407 Report](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/blob/main/CENG%20407%20Final%20Report.pdf)
+
+📥 [Download CENG 407 Report (PDF)](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/raw/refs/heads/main/CENG%20407%20Final%20Report.pdf)
