@@ -1,6 +1,6 @@
 # Project Plan
 
-> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-26 00:22 UTC*
+> *GitHub Actions tarafından issue ve milestone verilerinden otomatik üretilmiştir — Son güncelleme: 2026-12-26 17:16 UTC*
 
 ## 1. Milestone Özeti
 
@@ -41,7 +41,7 @@ gantt
     #77 NLU Parser Lifecycle, Model-Driven Selectio… :done, o77, 2026-12-21, 2027-01-12
     #158 Audio Signal Preprocessing, Neural Noise S… :o158, 2026-12-28, 2027-01-22
     #159 Multi-Engine Native C++ STT Backends (ONNX… :active, o159, 2026-12-20, 2027-02-14
-    #80 Native C++ Local NLU Parser Backends (GLiNE… :o80, 2027-01-06, 2027-02-13
+    #80 Native C++ Local NLU Parser Backends (GLiNE… :active, o80, 2026-12-26, 2027-02-13
     #160 UAV-Domain Whisper LoRA Fine-Tuning & Quan… :o160, 2027-01-20, 2027-02-14
     M#4 Hedef Teslim :milestone, m4, 2027-02-28, 0d
     section M#5 Swarm Obstacle Avoidance, Autonomou…
@@ -296,6 +296,7 @@ gantt
     #35 Define Command interface with pre/post-condit… :done, t35, 2026-11-01, 1d
     #66 Preparing Product Vision & Scope :done, t66, 2026-11-16, 2026-12-06
     #182 Preparing System Architecture & Design Decis… :done, t182, 2026-12-10, 2026-12-13
+    #200 Cross-platform GCS release workflow (gcs/v*)… :active, t200, 2026-12-26, 1d
 ```
 
 ## 3. Tüm İş Paketleri ve Görevler
@@ -464,3 +465,4 @@ gantt
 | [#193](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/193) | Task | Metadata-first STT language resolution cascade in SttModelResolver | - | Bartu Özcan | [#159](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/159) / REQ-CORE-006, REQ-CORE-082, REQ-CORE-083… | `2026-12-20` | `2026-12-26` | Açık |
 | [#196](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/196) | Task | Add optional cross-platform GPU runtime installer component for local ML backends | 3 | Atanacak | [#80](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/80) / REQ-CORE-089, REQ-CORE-090, REQ-CORE-102 | `2027-02-02` | `2027-02-13` | Açık |
 | [#197](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/197) | Task | Customize Ground Control Station UI theme and visual styling | 3 | Aybars Tecimer | M#4 | `2026-12-20` | `2026-12-27` | Açık |
+| [#200](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/200) | Task | Cross-platform GCS release workflow (gcs/v*) and interactive STT model installer | 5 | Bartu Özcan | [#80](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Voice-Based-Control-on-UAV-s-with-Autonomous-Missions/issues/80) / REQ-CORE-103, REQ-CORE-104, REQ-CORE-106… | `2026-12-26` | `2026-12-26` | Açık |
